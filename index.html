@@ -183,6 +183,13 @@ margin-left: 6px;
 margin-top: 4px;
 }
 
+.chip.diag-badge {
+background: rgba(34, 197, 94, 0.14);
+border-color: rgba(34, 197, 94, 0.4);
+color: var(--ok);
+font-weight: 700;
+}
+
 .nav-pages {
 display: flex;
 flex-wrap: wrap;
@@ -228,14 +235,25 @@ cursor: pointer;
 border-color: var(--accent);
 }
 
-.part-img {
+.part-img-wrap {
 width: 100%;
-height: 135px;
-object-fit: cover;
+height: 145px;
 border-radius: 10px;
 margin-bottom: 10px;
 border: 1px solid var(--border);
 background: var(--surface);
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+padding: 8px;
+}
+
+.part-img-wrap svg {
+width: 100%;
+height: 100%;
+max-width: 190px;
+max-height: 125px;
 }
 
 .part-more {
@@ -382,7 +400,7 @@ font-size: 0.9rem;
 
 <!-- 3. صفحة التشخيص -->
 <section id="page-diagnostics" class="page-section hidden">
-<h2>دليل تشخيص الأعطال</h2>
+<h2>دليل تشخيص الأعطال (الأساسي + المشاكل المفلترة من تجارب المستخدمين)</h2>
 <div class="grid-cards" id="diagnosticsContainer"></div>
 </section>
 
@@ -396,6 +414,9 @@ font-size: 0.9rem;
 <!-- 5. صفحة الآراء والمجتمع -->
 <section id="page-opinions" class="page-section hidden">
 <h2>الآراء والمجتمع (تعليق مجهول بدون حساب أو كلمة سر)</h2>
+<div class="note" style="margin-top:0; margin-bottom:14px;">
+يتم حفظ التعليقات محلياً في متصفحك (<code>localStorage</code>) لتبقى حتى بعد التحديث. إذا كتبت مشكلة أو عطل مع شرح/حل، يقوم النظام بفلترتها وإضافتها تلقائياً إلى <strong>صفحة التشخيص</strong>، بينما تبقى التعليقات العامة في صفحة الآراء فقط.
+</div>
 <form id="opinionForm" class="selector-panel" style="padding:14px; margin-bottom:14px;">
 <div class="field">
 <label for="opCategory">التصنيف</label>
@@ -407,11 +428,12 @@ font-size: 0.9rem;
 </select>
 </div>
 <div class="field" style="grid-column: 1 / -1;">
-<label for="opInput">اكتب رأيك (يظهر باسم: مجهول)</label>
-<textarea id="opInput" rows="3" placeholder="اكتب ملاحظتك أو رأيك هنا..." required></textarea>
+<label for="opInput">اكتب رأيك أو وصف المشكلة والحل (يظهر باسم: مجهول)</label>
+<textarea id="opInput" rows="3" placeholder="مثال: كان عندي تقطيع وحرارة مع صرفية عالية، والحل طلع تنظيف البخاخات وتبديل البواجي..." required></textarea>
 </div>
-<div>
+<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
 <button type="submit" class="active">إرسال كمجهول</button>
+<span id="opinionStatus" style="font-size:0.86rem; color:var(--ok); font-weight:600;"></span>
 </div>
 </form>
 <div id="opinionsContainer"></div>
@@ -424,10 +446,10 @@ font-size: 0.9rem;
 <strong>الملكية:</strong> هذا المشروع والمنطق والبيانات المجمّعة ملك لـ <strong>إسماعيل ماهر (ki.ral.89)</strong>.
 </div>
 <div class="info-card" style="margin-bottom:10px;">
-<strong>الخصوصية:</strong> لا يوجد تسجيل دخول ولا كلمات سر، ولا تُطلب صلاحيات حساسة من المتصفح.
+<strong>الخصوصية:</strong> لا يوجد تسجيل دخول ولا كلمات سر، ولا تُطلب صلاحيات حساسة من المتصفح، والتعليقات تُخزّن محلياً في متصفح المستخدم.
 </div>
 <div class="note">
-تنويه: ملف HTML/JS الذي يشتغل داخل متصفح الزائر يكون قابلاً للمعاينة في المتصفح ولا يمكن قفله كلياً داخل صفحة ويب عامة. للحماية الأعلى عند النشر العام، يُفضّل وضع المنطق الحساس أو قواعد البيانات على خادم خلفي (Backend).
+تنويه: ملف HTML/JS الذي يشتغل داخل متصفح الزائر يكون قابلاً للمعاينة في المتصفح ولا يمكن قفله كلياً داخل صفحة ويب عامة. للحماية الأعلى أو مشاركة التعليقات بين جميع الأجهزة، يُفضّل استخدام خادم خلفي أو قاعدة بيانات خارجية.
 </div>
 </section>
 
@@ -439,6 +461,11 @@ font-size: 0.9rem;
 
 <script>
 "use strict";
+
+const STORAGE_KEYS = {
+opinions: "smart_auto_lab_opinions_v1",
+userDiagnostics: "smart_auto_lab_user_diagnostics_v1"
+};
 
 // حماية واجهة قدر الإمكان
 document.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -492,6 +519,94 @@ document.documentElement.removeAttribute("data-theme");
 document.documentElement.setAttribute("data-theme", "light");
 }
 });
+
+// رسومات توضيحية مطابقة لكل قطعة من القطع الثمانية
+function getPartSvg(partKey) {
+const map = {
+spark: `
+<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="86" y="10" width="28" height="22" rx="4" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2"/>
+<path d="M84 32H116L112 58H88L84 32Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<line x1="88" y1="40" x2="112" y2="40" stroke="#38bdf8" stroke-width="2"/>
+<line x1="88" y1="48" x2="112" y2="48" stroke="#38bdf8" stroke-width="2"/>
+<rect x="82" y="58" width="36" height="26" rx="2" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M87 64H113M87 71H113M87 78H113" stroke="#1e293b" stroke-width="2"/>
+<path d="M92 84V98H108V93H98" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="104" cy="96" r="2.5" fill="#f59e0b"/>
+</svg>`,
+pads: `
+<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M35 36C35 28 42 22 50 22H86V94H50C42 94 35 88 35 80V36Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+<path d="M72 26H86V90H72V26Z" fill="#38bdf8" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5"/>
+<path d="M165 36C165 28 158 22 150 22H114V94H150C158 94 165 88 165 80V36Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+<path d="M114 26H128V90H114V26Z" fill="#38bdf8" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="52" cy="40" r="5" fill="#cbd5e1"/>
+<circle cx="52" cy="76" r="5" fill="#cbd5e1"/>
+<circle cx="148" cy="40" r="5" fill="#cbd5e1"/>
+<circle cx="148" cy="76" r="5" fill="#cbd5e1"/>
+</svg>`,
+rotors: `
+<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="100" cy="60" r="46" fill="#475569" stroke="#cbd5e1" stroke-width="3"/>
+<circle cx="100" cy="60" r="36" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="100" cy="60" r="22" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+<circle cx="100" cy="60" r="9" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"/>
+<circle cx="100" cy="44" r="2.5" fill="#e2e8f0"/>
+<circle cx="114" cy="54" r="2.5" fill="#e2e8f0"/>
+<circle cx="109" cy="72" r="2.5" fill="#e2e8f0"/>
+<circle cx="91" cy="72" r="2.5" fill="#e2e8f0"/>
+<circle cx="86" cy="54" r="2.5" fill="#e2e8f0"/>
+</svg>`,
+shock: `
+<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="93" y="10" width="14" height="32" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+<rect x="78" y="42" width="44" height="54" rx="6" fill="#334155" stroke="#38bdf8" stroke-width="2.2"/>
+<path d="M74 52L126 58M74 62L126 68M74 72L126 78M74 82L126 88" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="100" cy="105" r="7" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+</svg>`,
+arm: `
+<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M36 42L148 34L164 62L118 82L44 74L36 42Z" fill="#334155" stroke="#cbd5e1" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="46" cy="48" r="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="52" cy="70" r="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="152" cy="58" r="11" fill="#475569" stroke="#f59e0b" stroke-width="2.5"/>
+<circle cx="152" cy="58" r="4" fill="#e2e8f0"/>
+</svg>`,
+axle: `
+<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="38" cy="60" r="22" fill="#334155" stroke="#38bdf8" stroke-width="2.5"/>
+<circle cx="38" cy="60" r="9" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="60" y="54" width="80" height="12" rx="3" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="74" y="49" width="14" height="22" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+<rect x="112" y="49" width="14" height="22" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="162" cy="60" r="20" fill="#334155" stroke="#38bdf8" stroke-width="2.5"/>
+<circle cx="162" cy="60" r="8" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+</svg>`,
+tierod: `
+<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="24" y="50" width="22" height="20" rx="4" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="46" y="47" width="24" height="26" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<line x1="70" y1="60" x2="146" y2="60" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+<rect x="102" y="52" width="18" height="16" rx="3" fill="#64748b" stroke="#f59e0b" stroke-width="1.8"/>
+<circle cx="158" cy="60" r="14" fill="#334155" stroke="#38bdf8" stroke-width="2.2"/>
+<line x1="158" y1="74" x2="158" y2="98" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+</svg>`,
+bearing: `
+<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="100" cy="60" r="44" fill="none" stroke="#cbd5e1" stroke-width="9"/>
+<circle cx="100" cy="60" r="22" fill="none" stroke="#38bdf8" stroke-width="8"/>
+<circle cx="100" cy="27" r="5" fill="#f8fafc"/>
+<circle cx="123" cy="37" r="5" fill="#f8fafc"/>
+<circle cx="133" cy="60" r="5" fill="#f8fafc"/>
+<circle cx="123" cy="83" r="5" fill="#f8fafc"/>
+<circle cx="100" cy="93" r="5" fill="#f8fafc"/>
+<circle cx="77" cy="83" r="5" fill="#f8fafc"/>
+<circle cx="67" cy="60" r="5" fill="#f8fafc"/>
+<circle cx="77" cy="37" r="5" fill="#f8fafc"/>
+</svg>`
+};
+return map[partKey] || map.bearing;
+}
 
 // بيانات الشركات الـ 69 مع تركيز موسّع على: Peugeot, Toyota, Hyundai, Kia, Citroën, Renault, Dodge, Cadillac
 const CAR_DATA = [
@@ -624,7 +739,6 @@ models: [
 });
 });
 
-// محركات الشركة مع اللزوجة والسعات الفعلية التقريبية حسب السيارة والمنظومة والسنة
 function getCompanyEnginesForSelection(makeName, modelName, systemType, year) {
 const m = makeName.toLowerCase();
 const mod = modelName.toLowerCase();
@@ -759,7 +873,6 @@ severeKm: 5000
 ];
 }
 
-// بنزين (Gasoline) مخصص حسب الشركة والموديل
 if (m === "peugeot") {
 if (mod.includes("206")) {
 return [
@@ -914,79 +1027,149 @@ severeKm: 5000
 
 const PARTS_CATALOG = [
 {
+partKey: "spark",
 name: "البواجي / شمعات الإشعال (Spark Plugs)",
 brands4: "1) أصلية (OEM الشركة) — 2) NGK — 3) Denso — 4) Bosch",
-img: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=60",
 inspect: "كل 20,000 – 30,000 كم أو عند تقطيع/تفتفة.",
 soundSymptom: "تفتفة ورجّة في المحرك، تأخر التشغيل، وزيادة صرفية البنزين.",
 badCondition: "تآكل القطب، تشقق العازل، أو تراكم زيت/كربون كثيف."
 },
 {
+partKey: "pads",
 name: "تيل الفرامل الأمامي والخلفي (Brake Pads)",
 brands4: "1) أصلية (OEM الشركة) — 2) Bosch — 3) Brembo — 4) TRW",
-img: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=60",
 inspect: "كل 10,000 – 15,000 كم أو مع تبديل الزيت.",
 soundSymptom: "صفير حاد عند الكبح أو حكة معدنية عند وصولها للنهاية.",
 badCondition: "وصول البطانة لحد التآكل أو تشقق/انفصال المادة الاحتكاكية."
 },
 {
+partKey: "rotors",
 name: "هوبات / أقراص الفرامل (Brake Rotors)",
 brands4: "1) أصلية (OEM الشركة) — 2) Brembo — 3) ATE — 4) Zimmermann",
-img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=60",
 inspect: "عند تبديل التيل أو ظهور رجّة أثناء الكبح.",
 soundSymptom: "نفضة/رجّة في المقود أو دواسة الفرامل عند الفرملة من سرعات متوسطة.",
 badCondition: "اعوجاج، شقوق حرارية، أو نزول السماكة عن الحد المسموح."
 },
 {
+partKey: "shock",
 name: "المساعدات الأمامية والخلفية (Shock Absorbers)",
 brands4: "1) أصلية (OEM الشركة) — 2) KYB — 3) Sachs — 4) Bilstein",
-img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=60",
 inspect: "كل 25,000 كم أو بعد المطبات القاسية.",
 soundSymptom: "خبطة مكتومة فوق المطبات، ارتداد متكرر للسيارة، أو ميلان زائد في المنعطفات.",
 badCondition: "تهريب زيت على جسم المساعد أو ضعف التخميد."
 },
 {
+partKey: "arm",
 name: "المقصات / الكفات الأمامية والخلفية (Control Arms)",
 brands4: "1) أصلية (OEM الشركة) — 2) Lemförder — 3) Meyle — 4) CTR",
-img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=60",
 inspect: "كل 20,000 كم أو عند سماع أصوات في الهيئة.",
 soundSymptom: "طقطقة أو خبطة عند المطبات أو الفرملة أو الانطلاق، وعدم ثبات على الطريق.",
 badCondition: "تلف الجلب (البوشات) أو الجوزة أو وجود خلوص/التواء."
 },
 {
+partKey: "axle",
 name: "الأكواع / العكوس (CV Axles & Joints)",
 brands4: "1) أصلية (OEM الشركة) — 2) GKN Lobro — 3) SKF — 4) NTN",
-img: "https://images.unsplash.com/photo-1530046339160-ce3e530c7a2f?auto=format&fit=crop&w=600&q=60",
 inspect: "كل 15,000 – 20,000 كم وفحص جلد الأكواع دورياً.",
 soundSymptom: "طقطقة متتالية عند لف المقود بالكامل أثناء المشي أو التسارع.",
 badCondition: "تمزق الجلدة وخروج الشحم أو وجود خلوص في الكوع."
 },
 {
+partKey: "tierod",
 name: "أذرعة الدركسون والجوزات والربلات (Tie Rods & Ball Joints)",
 brands4: "1) أصلية (OEM الشركة) — 2) Lemförder — 3) CTR — 4) Febi Bilstein",
-img: "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=600&q=60",
 inspect: "كل 15,000 كم أو عند ضبط الميزان.",
 soundSymptom: "طقة عند لف المقود في المكان أو فوق الحفر، وفراغ في المقود.",
 badCondition: "وجود بوش/خلوص عند الفحص أو تآكل غير متساوٍ للإطارات."
 },
 {
+partKey: "bearing",
 name: "الرولمان بلي / محامل العجلات (Wheel Bearings)",
 brands4: "1) أصلية (OEM الشركة) — 2) SKF — 3) FAG — 4) Timken",
-img: "https://images.unsplash.com/photo-1542362567-891b3e28b40f?auto=format&fit=crop&w=600&q=60",
 inspect: "كل 30,000 كم أو عند ظهور صوت أزيز.",
 soundSymptom: "صوت أزيز أو طنين مستمر يزداد مع السرعة ويتغير عند الالتفاف.",
 badCondition: "خشونة أو بوش في المحمل أو ارتفاع حرارة الصرة."
 }
 ];
 
-const DIAGNOSTICS = [
-{ title: "ارتفاع الحرارة", detail: "نقص سائل التبريد، ثرموستات عالق، رديتر متسخ/مسدود، طرمبة مياه، مراوح أو حساس حرارة، أو تسريب في الخراطيم/الغطاء." },
-{ title: "صرفية البنزين العالية", detail: "بواجي مستهلكة، فلتر هواء/وقود متسخ، حساس MAF/MAP أو O2، ضغط إطارات منخفض، أو مشاكل بخاخات/احتراق." },
-{ title: "تقطيع وتفتفة المحرك", detail: "بواجي أو كويلات إشعال، ضعف ضغط وقود، تسريب هواء بعد الفلتر، أو مشكلة في البخاخات." },
-{ title: "ضعف العزم", detail: "انسداد فلتر هواء أو وقود أو دبة التلوث، مشكلة تيربو/ضغط وقود، أو دخول المنظومة في وضع الحماية." },
-{ title: "أصوات الهيئة الأمامية والخلفية", detail: "تلف جلب المقصات، الجوزات، أذرعة الدركسون، الأكواع، المساعدات، أو الرولمان بلي." },
-{ title: "أعطال وملاحظات الهايبرد والإنفيرتر", detail: "اتساخ فلتر تبريد البطارية، نقص سائل تبريد الإنفيرتر، أو ضعف حزمة البطارية الهجينة." }
+const BASE_DIAGNOSTICS = [
+{ title: "ارتفاع الحرارة", detail: "نقص سائل التبريد، ثرموستات عالق، رديتر متسخ/مسدود، طرمبة مياه، مراوح أو حساس حرارة، أو تسريب في الخراطيم/الغطاء.", isCommunity: false },
+{ title: "صرفية البنزين العالية", detail: "بواجي مستهلكة، فلتر هواء/وقود متسخ، حساس MAF/MAP أو O2، ضغط إطارات منخفض، أو مشاكل بخاخات/احتراق.", isCommunity: false },
+{ title: "تقطيع وتفتفة المحرك", detail: "بواجي أو كويلات إشعال، ضعف ضغط وقود، تسريب هواء بعد الفلتر، أو مشكلة في البخاخات.", isCommunity: false },
+{ title: "ضعف العزم", detail: "انسداد فلتر هواء أو وقود أو دبة التلوث، مشكلة تيربو/ضغط وقود، أو دخول المنظومة في وضع الحماية.", isCommunity: false },
+{ title: "أصوات الهيئة الأمامية والخلفية", detail: "تلف جلب المقصات، الجوزات، أذرعة الدركسون، الأكواع، المساعدات، أو الرولمان بلي.", isCommunity: false },
+{ title: "أعطال وملاحظات الهايبرد والإنفيرتر", detail: "اتساخ فلتر تبريد البطارية، نقص سائل تبريد الإنفيرتر، أو ضعف حزمة البطارية الهجينة.", isCommunity: false }
 ];
+
+const DEFAULT_OPINIONS = [
+{ cat: "صيانة وزيوت", text: "تبديل الزيت في وقته حسب نوع المحرك وحرارة الجو يفرق كثير في عمر الماتور.", addedToDiag: false },
+{ cat: "قطع وهيئة", text: "فحص المقصات والأكواع وتيل الفرامل بانتظام يمنع الأعطال الكبيرة والغالية.", addedToDiag: false }
+];
+
+function loadJsonStorage(key, fallback) {
+try {
+const raw = localStorage.getItem(key);
+if (!raw) return fallback;
+const parsed = JSON.parse(raw);
+return Array.isArray(parsed) ? parsed : fallback;
+} catch (_) {
+return fallback;
+}
+}
+
+function saveJsonStorage(key, val) {
+try {
+localStorage.setItem(key, JSON.stringify(val));
+} catch (_) {}
+}
+
+let opinionsData = loadJsonStorage(STORAGE_KEYS.opinions, DEFAULT_OPINIONS);
+let userDiagnosticsData = loadJsonStorage(STORAGE_KEYS.userDiagnostics, []);
+
+// فلترة ذكية لتحديد ما إذا كان التعليق يمثل مشكلة/عطل مع حل أو ملاحظة تقنية لتضاف للتشخيص
+function evaluateDiagnosticComment(cat, text) {
+const clean = text.trim();
+const lower = clean.toLowerCase();
+if (clean.length < 12) return null;
+
+const faultKeywords = [
+"مشكلة", "عطل", "خراب", "خربان", "تقطيع", "تفتفة", "حرارة", "سخونة", "صرفية",
+"صوت", "طقطقة", "أزيز", "طنين", "رجة", "نفضة", "ضعف عزم", "عزم", "تهريب",
+"إنفيرتر", "بطارية", "هايبرد", "جير", "قير", "بريك", "فرامل", "بواجي", "كويل",
+"بخاخ", "حساس", "راديتر", "ثرموستات", "مقص", "كوع", "مساعد", "رولمان", "دخان",
+"لمبة", "تأخير تشغيل", "يطفئ", "ينتفض"
+];
+
+const solutionKeywords = [
+"الحل", "حليتها", "انحلت", "صلحت", "إصلاح", "بدلت", "غيرت", "تبديل", "تغيير",
+"نظفت", "تنظيف", "فحصت", "طلع من", "السبب", "ضبط", "برمجة", "شحن", "تعبئة"
+];
+
+const hasFault = faultKeywords.some((k) => lower.includes(k));
+const hasSolutionOrDetail = solutionKeywords.some((k) => lower.includes(k)) || clean.length >= 28;
+
+if (cat === "أعطال" && (hasFault || clean.length >= 16)) {
+return {
+title: `مشكلة مجتمعية: ${clean.slice(0, 48)}${clean.length > 48 ? "..." : ""}`,
+detail: clean,
+isCommunity: true
+};
+}
+
+if (hasFault && hasSolutionOrDetail) {
+return {
+title: `تجربة عطل وحل: ${clean.slice(0, 48)}${clean.length > 48 ? "..." : ""}`,
+detail: clean,
+isCommunity: true
+};
+}
+
+return null;
+}
+
+function getAllDiagnostics() {
+return [...BASE_DIAGNOSTICS, ...userDiagnosticsData];
+}
 
 const makeSelect = document.getElementById("makeSelect");
 const modelSelect = document.getElementById("modelSelect");
@@ -1052,6 +1235,17 @@ const eng = engines[Number(engineSelect.value) || 0] || engines[0];
 const usage = usageSelect.value;
 const oilInterval = usage === "severe" ? eng.severeKm : eng.normalKm;
 return { make: makeObj.make, model: modObj.name, year, sys, eng, usage, oilInterval };
+}
+
+function renderDiagnostics() {
+const allDiag = getAllDiagnostics();
+document.getElementById("diagnosticsContainer").innerHTML = allDiag.map((d) => `
+<div class="info-card">
+${d.isCommunity ? `<span class="chip diag-badge">مُضاف من تجربة مجتمعية</span>` : ""}
+<h3 style="${d.isCommunity ? "margin-top:8px;" : ""}">${esc(d.title)}</h3>
+<p style="margin:0;">${esc(d.detail)}</p>
+</div>
+`).join("");
 }
 
 function renderAll() {
@@ -1142,7 +1336,7 @@ document.getElementById("coolingContainer").innerHTML = coolingHtml;
 
 document.getElementById("partsContainer").innerHTML = PARTS_CATALOG.map((p, idx) => `
 <div class="part-box" data-pidx="${idx}">
-<img class="part-img" src="${p.img}" alt="${esc(p.name)}" onerror="this.style.display='none'" />
+<div class="part-img-wrap" aria-label="${esc(p.name)}">${getPartSvg(p.partKey)}</div>
 <div style="font-weight:700;">${esc(p.name)}</div>
 <div style="font-size:0.83rem; color:var(--muted); margin-top:4px;">${esc(p.brands4)}</div>
 <div class="part-more hidden" id="pmore-${idx}">
@@ -1161,13 +1355,7 @@ if (el) el.classList.toggle("hidden");
 });
 });
 
-document.getElementById("diagnosticsContainer").innerHTML = DIAGNOSTICS.map((d) => `
-<div class="info-card">
-<h3>${esc(d.title)}</h3>
-<p style="margin:0;">${esc(d.detail)}</p>
-</div>
-`).join("");
-
+renderDiagnostics();
 renderHistory();
 renderSearch();
 }
@@ -1226,8 +1414,9 @@ kmRange.addEventListener("input", renderHistory);
 const searchBox = document.getElementById("searchBox");
 function renderSearch() {
 const q = (searchBox.value || "").trim().toLowerCase();
+const allDiag = getAllDiagnostics();
 const items = [
-...DIAGNOSTICS.map((d) => ({ tag: "تشخيص", title: d.title, body: d.detail })),
+...allDiag.map((d) => ({ tag: d.isCommunity ? "تشخيص مجتمعي" : "تشخيص", title: d.title, body: d.detail })),
 ...PARTS_CATALOG.map((p) => ({ tag: "قطعة", title: p.name, body: `${p.brands4} — ${p.inspect} — ${p.soundSymptom} — ${p.badCondition}` })),
 { tag: "زيوت وتبريد", title: "الزيوت والإنفيرتر", body: "زيت الماتور، زيت الجير، زيت البريك، 5,000 كم و10,000 كم، تبريد الراديتر والإنفيرتر." }
 ];
@@ -1247,16 +1436,14 @@ searchBox.addEventListener("input", renderSearch);
 
 const opinionForm = document.getElementById("opinionForm");
 const opinionsContainer = document.getElementById("opinionsContainer");
-const opinionsData = [
-{ cat: "صيانة وزيوت", text: "تبديل الزيت في وقته حسب نوع المحرك وحرارة الجو يفرق كثير في عمر الماتور." },
-{ cat: "قطع وهيئة", text: "فحص المقصات والأكواع وتيل الفرامل بانتظام يمنع الأعطال الكبيرة والغالية." }
-];
+const opinionStatus = document.getElementById("opinionStatus");
 
 function renderOpinions() {
 opinionsContainer.innerHTML = opinionsData.map((o) => `
 <div class="opinion-card">
 <div style="font-size:0.85rem; color:var(--accent); margin-bottom:4px;">
 <strong>مجهول</strong> • <span class="chip">${esc(o.cat)}</span>
+${o.addedToDiag ? `<span class="chip diag-badge">تمت إضافته للتشخيص</span>` : ""}
 </div>
 <div>${esc(o.text)}</div>
 </div>
@@ -1268,9 +1455,30 @@ e.preventDefault();
 const cat = document.getElementById("opCategory").value;
 const txt = document.getElementById("opInput").value.trim();
 if (!txt) return;
-opinionsData.unshift({ cat, text: txt });
+
+const diagMatch = evaluateDiagnosticComment(cat, txt);
+let addedToDiag = false;
+
+if (diagMatch) {
+userDiagnosticsData.unshift(diagMatch);
+saveJsonStorage(STORAGE_KEYS.userDiagnostics, userDiagnosticsData);
+addedToDiag = true;
+}
+
+opinionsData.unshift({ cat, text: txt, addedToDiag });
+saveJsonStorage(STORAGE_KEYS.opinions, opinionsData);
+
 document.getElementById("opInput").value = "";
 renderOpinions();
+renderDiagnostics();
+renderSearch();
+
+if (opinionStatus) {
+opinionStatus.textContent = addedToDiag
+? "تم حفظ التعليق وإضافته تلقائياً إلى صفحة التشخيص بعد الفلترة."
+: "تم حفظ التعليق في صفحة الآراء والمجتمع (لا يمثل عطل/مشكلة للتشخيص).";
+setTimeout(() => { opinionStatus.textContent = ""; }, 4000);
+}
 });
 
 document.querySelectorAll(".page-btn").forEach((btn) => {
