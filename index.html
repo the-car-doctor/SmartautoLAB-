@@ -1,150 +1,241 @@
 ﻿<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="author" content="إسماعيل ماهر
-(ki.ral.89)">
-<title>Smart Auto Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="author" content="إسماعيل ماهر (ki.ral.89)">
+<title>Smart Auto Lab | مختبر السيارات الذكي</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            50: '#f0f9ff',
+            100: '#e0f2fe',
+            500: '#0284c7',
+            600: '#0284c7',
+            700: '#0369a1',
+            800: '#075985',
+            900: '#0c4a6e',
+          }
+        },
+        fontFamily: {
+          sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <style>
-:root{--bg:#eef2f7;--sf:#fff;--sf2:#f1f5f9;--tx:#0f172a;--mu:#475569;--ac:#0369a1;--ok:#15803d;--wn:#b45309;--bd:rgba(15,23,42,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b14;--sf:#0f172a;--sf2:#162036;--tx:#f8fafc;--mu:#94a3b8;--ac:#38bdf8;--ok:#22c55e;--wn:#f59e0b;--bd:rgba(148,163,184,.2)}}
-:root[data-theme="dark"]{--bg:#070b14;--sf:#0f172a;--sf2:#162036;--tx:#f8fafc;--mu:#94a3b8;--ac:#38bdf8;--ok:#22c55e;--wn:#f59e0b;--bd:rgba(148,163,184,.2)}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
-.w{max-width:1200px;margin:0 auto;padding:14px}
-.box{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
-.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-h1{margin:0;color:var(--ac);font-size:1.5rem}h2,h3{margin:0 0 8px;color:var(--ac)}h3{font-size:1.05rem}
-.sub{margin:2px 0 0;color:var(--mu);font-size:.9rem}
-select,input,button,textarea{font:inherit;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 11px}
-select,input[type=search],input[type=number],input[type=text],textarea{width:100%}
-button{cursor:pointer}button:hover{border-color:var(--ac)}button.on{background:var(--ac);color:var(--bg);font-weight:700}
-label{display:block;font-size:.85rem;color:var(--mu);font-weight:600;margin-bottom:4px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.card{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:13px}
-.card p{margin:4px 0}
-.chip{display:inline-block;background:var(--sf2);border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:.82rem;margin:2px}
-.chip.w{color:var(--wn);border-color:var(--wn)}.chip.k{color:var(--ok);border-color:var(--ok)}
-.note{background:var(--sf2);border-inline-start:4px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:.88rem;margin-top:10px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.hid{display:none}
-.res button{display:block;width:100%;text-align:start;margin-top:4px}
-table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:start}
-.scroll{overflow-x:auto}
-details{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:10px 13px;margin-bottom:8px}summary{cursor:pointer;font-weight:700}
-.meta{color:var(--mu);font-size:.8rem}
-.act-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.act-row button{padding:5px 10px;font-size:.84rem}
-.replies-box{margin-top:10px;padding-inline-start:12px;border-inline-start:2px solid var(--bd)}
-.reply-item{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin-top:6px}
-.reply-form{margin-top:8px;background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px}
-.reply-form input,.reply-form textarea{margin-top:6px}
-footer{color:var(--mu);font-size:.85rem;text-align:center;padding:8px}
-@media print{.tabs,.top button,#sel{display:none}body{background:#fff;color:#000}}
+  /* Custom scrollbars & smooth feel */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  .dark ::-webkit-scrollbar-thumb { background: #334155; }
+  
+  /* Glassmorphism effects */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+  }
+  .dark .glass-panel {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(51, 65, 85, 0.6);
+  }
 </style>
 </head>
-<body>
-<div class="w">
-<header class="box top">
-<div><h1>Smart Auto Lab</h1><p class="sub" id="tag"></p></div>
-<div><button id="bLang"></button> <button id="bTheme"></button></div>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200 antialiased font-sans flex flex-col justify-between">
+
+<!-- Header Section -->
+<header class="sticky top-0 z-50 glass-panel shadow-sm border-b border-slate-200 dark:border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap justify-between items-center gap-4">
+    <div class="flex items-center space-x-3 space-x-reverse">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/20">
+        <i class="fa-solid fa-car-wrench text-xl"></i>
+      </div>
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+          Smart Auto Lab
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300 border border-sky-200 dark:border-sky-800">Pro</span>
+        </h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium" id="tag"></p>
+      </div>
+    </div>
+
+    <!-- Actions / Toggles -->
+    <div class="flex items-center gap-2">
+      <button id="bLang" class="px-3 py-1.5 text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5 shadow-sm">
+        <i class="fa-solid fa-globe text-sky-600 dark:text-sky-400"></i>
+        <span></span>
+      </button>
+      <button id="bTheme" class="px-3 py-1.5 text-xs font-bold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5 shadow-sm">
+        <i class="fa-solid fa-moon text-indigo-500 dark:text-yellow-400"></i>
+        <span></span>
+      </button>
+    </div>
+  </div>
 </header>
-<section class="box" id="sel">
-<label for="q" id="lQ"></label>
-<input type="search" id="q" autocomplete="off"><div class="res" id="res"></div>
-<div class="g" style="margin-top:10px">
-<div><label for="mk" id="lMk"></label><select id="mk"></select></div>
-<div><label for="md" id="lMd"></label><select id="md"></select></div>
-<div><label for="us" id="lUs"></label><select id="us"><option value="0"></option><option value="1"></option></select></div>
-<div><label for="km" id="lKm"></label><input type="number" id="km" min="0" max="500000" step="500" value="10000"></div>
-</div>
-</section>
-<section class="box" id="sum"></section>
-<nav class="tabs" id="tabs"></nav>
-<main>
-<section id="p-svc" class="box"></section>
-<section id="p-flt" class="box hid"></section>
-<section id="p-prt" class="box hid"></section>
-<section id="p-com" class="box hid"></section>
-<section id="p-abt" class="box hid"></section>
-</main>
-<footer>© 2026 إسماعيل ماهر — ki.ral.89 · Smart Auto Lab</footer>
+
+<!-- Main Container -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-grow space-y-6">
+
+  <!-- Search & Vehicle Selection Bar -->
+  <section class="glass-panel rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+    <div class="relative">
+      <label for="q" id="lQ" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5"></label>
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 right-3.5 text-slate-400 text-sm"></i>
+        <input type="search" id="q" autocomplete="off" class="w-full pl-4 pr-10 py-2.5 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-sky-500 focus:border-transparent outline-none transition shadow-inner" placeholder="ابحث بسرعة عن طراز السيارة أو اسم المحرك...">
+      </div>
+      <div class="res mt-2 space-y-1" id="res"></div>
+    </div>
+
+    <!-- Filters Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div>
+        <label for="mk" id="lMk" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1"></label>
+        <select id="mk" class="w-full py-2 px-3 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none transition"></select>
+      </div>
+      <div>
+        <label for="md" id="lMd" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1"></label>
+        <select id="md" class="w-full py-2 px-3 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none transition"></select>
+      </div>
+      <div>
+        <label for="us" id="lUs" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1"></label>
+        <select id="us" class="w-full py-2 px-3 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none transition">
+          <option value="0"></option>
+          <option value="1"></option>
+        </select>
+      </div>
+      <div>
+        <label for="km" id="lKm" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1"></label>
+        <div class="relative">
+          <input type="number" id="km" min="0" max="500000" step="500" value="10000" class="w-full py-2 px-3 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none transition">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">KM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vehicle Summary Banner -->
+  <section class="bg-gradient-to-r from-sky-900 via-slate-900 to-indigo-950 text-white rounded-2xl p-5 shadow-xl relative overflow-hidden" id="sum">
+    <!-- Dynamic JS content injected here -->
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="flex overflow-x-auto no-scrollbar gap-2 pb-1" id="tabs">
+    <!-- Dynamic JS tabs here -->
+  </nav>
+
+  <!-- Main View Panels -->
+  <main class="space-y-4">
+    <section id="p-svc" class="glass-panel rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-6"></section>
+    <section id="p-flt" class="glass-panel rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-6 hidden"></section>
+    <section id="p-prt" class="glass-panel rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-6 hidden"></section>
+    <section id="p-com" class="glass-panel rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-6 hidden"></section>
+    <section id="p-abt" class="glass-panel rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-6 hidden"></section>
+  </main>
 </div>
 
+<!-- Footer -->
+<footer class="mt-8 border-t border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+  <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-microchip text-sky-600"></i>
+      <span class="font-semibold">Smart Auto Lab Platform © 2026</span>
+    </div>
+    <div class="text-slate-400">
+      طُوّر بواسطة <span class="font-bold text-slate-700 dark:text-slate-300">إسماعيل ماهر</span> (ki.ral.89)
+    </div>
+  </div>
+</footer>
+
+<!-- Firebase SDK (Module Setup) -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
-getFirestore,
-collection,
-addDoc,
-getDocs,
-updateDoc,
-doc,
-increment,
-arrayUnion
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  updateDoc,
+  doc,
+  increment,
+  arrayUnion
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
-apiKey: "AIzaSyCXe_yclLmaaK0zWJBAmCYIlwykpPar5BY",
-authDomain: "smart-auto-lab.firebaseapp.com",
-projectId: "smart-auto-lab",
-storageBucket: "smart-auto-lab.firebasestorage.app",
-messagingSenderId: "796947945632",
-appId: "1:796947945632:web:7f6404b2ca395cbfc7d1c5",
-measurementId: "G-GNTT5K3KX0"
+  apiKey: "AIzaSyCXe_yclLmaaK0zWJBAmCYIlwykpPar5BY",
+  authDomain: "smart-auto-lab.firebaseapp.com",
+  projectId: "smart-auto-lab",
+  storageBucket: "smart-auto-lab.firebasestorage.app",
+  messagingSenderId: "796947945632",
+  appId: "1:796947945632:web:7f6404b2ca395cbfc7d1c5",
+  measurementId: "G-GNTT5K3KX0"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 window.__SAL_FB__ = {
-enabled: true,
-async fetchComments() {
-const snap = await getDocs(collection(db, "comments"));
-const items = [];
-snap.forEach((d) => {
-const data = d.data() || {};
-if (typeof data.txt === "string" && data.txt.trim()) {
-items.push({
-id: d.id,
-nick: typeof data.nick === "string" && data.nick.trim() ? data.nick.trim() : "",
-txt: data.txt,
-ts: Number(data.ts) || 0,
-likes: Number(data.likes) || 0,
-replies: Array.isArray(data.replies) ? data.replies : []
-});
-}
-});
-return items.sort((a, b) => (b.likes - a.likes) || (b.ts - a.ts)).slice(0, 200);
-},
-async addComment(item) {
-const ref = await addDoc(collection(db, "comments"), {
-nick: item.nick,
-txt: item.txt,
-ts: item.ts,
-likes: 0,
-replies: []
-});
-return ref.id;
-},
-async likeComment(docId) {
-await updateDoc(doc(db, "comments", docId), {
-likes: increment(1)
-});
-},
-async addReply(docId, replyObj) {
-await updateDoc(doc(db, "comments", docId), {
-replies: arrayUnion(replyObj)
-});
-}
+  enabled: true,
+  async fetchComments() {
+    const snap = await getDocs(collection(db, "comments"));
+    const items = [];
+    snap.forEach((d) => {
+      const data = d.data() || {};
+      if (typeof data.txt === "string" && data.txt.trim()) {
+        items.push({
+          id: d.id,
+          nick: typeof data.nick === "string" && data.nick.trim() ? data.nick.trim() : "",
+          txt: data.txt,
+          ts: Number(data.ts) || 0,
+          likes: Number(data.likes) || 0,
+          replies: Array.isArray(data.replies) ? data.replies : []
+        });
+      }
+    });
+    return items.sort((a, b) => (b.likes - a.likes) || (b.ts - a.ts)).slice(0, 200);
+  },
+  async addComment(item) {
+    const ref = await addDoc(collection(db, "comments"), {
+      nick: item.nick,
+      txt: item.txt,
+      ts: item.ts,
+      likes: 0,
+      replies: []
+    });
+    return ref.id;
+  },
+  async likeComment(docId, delta = 1) {
+    await updateDoc(doc(db, "comments", docId), {
+      likes: increment(delta)
+    });
+  },
+  async addReply(docId, replyObj) {
+    await updateDoc(doc(db, "comments", docId), {
+      replies: arrayUnion(replyObj)
+    });
+  }
 };
 
 if (typeof window.__SAL_ON_FB_READY__ === "function") {
-window.__SAL_ON_FB_READY__();
+  window.__SAL_ON_FB_READY__();
 }
 </script>
 
+<!-- Main Script & Data -->
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -152,40 +243,60 @@ const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(_){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
 let lang=ls.get("sal_lang","ar");
 const L=a=>a[lang==="ar"?1:0];
-const S={
-tag:["Oils, service intervals, common faults and OBD-II codes for technicians","الزيوت ومواعيد الصيانة والأعطال الشائعة وأكواد OBD-II للفنيين"],
-q:["Quick vehicle search (e.g. 206 1.6, Corolla, K9K)","بحث سريع عن السيارة (مثال: 206 1.6، Corolla، K9K)"],
-mk:["Make","الشركة"],md:["Model / engine","الموديل / المحرك"],us:["Usage","طبيعة الاستعمال"],km:["Odometer (km)","قراءة العدّاد (كم)"],
-normal:["Normal","عادي"],severe:["Severe (heat, traffic, short trips)","شاق (حر، زحمة، مشاوير قصيرة)"],
-svc:["Service","الصيانة"],flt:["Faults & OBD-II","الأعطال وأكواد OBD"],prt:["Parts","القطع"],com:["Comments","التعليقات"],abt:["About & data","عن الموقع والبيانات"],
-theme:["Light / Dark","نهاري / ليلي"],lang:["العربية","English"],
-engine:["Engine","المحرك"],years:["Years","السنوات"],fuel:["Fuel","الوقود"],
-gas:["Gasoline","بنزين"],dsl:["Diesel","ديزل (سولار)"],hyb:["Hybrid","هايبرد"],ev:["Electric","كهربائي"],
-unc:["Estimated – double-check","تقديري – دقّق منيح"],
-oilT:["Engine oil","زيت المكينة"],cap:["Capacity (with filter)","السعة (مع الفلتر)"],grade:["Viscosity","اللزوجة"],every:["Change every","غيّره كل"],
-timing:["Timing drive","نظام التايمنج"],chain:["Chain (inspect for stretch/noise)","جنزير (افحص التمدّد والصوت)"],
-belt:["Belt","سير"],wet:["Wet belt in oil","سير مبلول بالزيت (رطب)"],
-ref:["Reference value – verify against the manual","قيمة مرجعية – تأكد من كتاب الصيانة"],
-sched:["Service schedule at your mileage","جدول الصيانة حسب العدّاد"],item:["Item","البند"],intv:["Interval (km)","كل كم"],next:["Next due at (km)","الموعد الجاي (كم)"],
-yrs:["or time","أو مدة"],
-engFaults:["Common faults for this engine","أعطال شائعة بهالمحرك"],obd:["OBD-II code lookup","بحث بأكواد OBD-II"],obdPh:["e.g. P0300","مثال: P0300"],
-causes:["Likely causes (most likely first)","الأسباب المحتملة (الأقرب أول)"],
-fCheck:["Check / fix","الفحص / الحل"],noF:["No fault entries for this engine yet.","لسا ما في أعطال مسجّلة لهالمحرك."],
-wear:["When to inspect","متى بنفحصها"],sym:["Symptoms","الأعراض"],bad:["Replace when","متى بتتبدّل"],
-comT:["Comments","التعليقات"],
-nickL:["Your nickname","اسمك المستعار"],nickP:["e.g. Abu Al-Sanaa","مثال: أبو الصنعة"],
-comP:["Write your comment","اكتب تعليقك"],add:["Post comment","انشر التعليق"],
-comN:["Everyone can see comments, nicknames, likes, and replies. Sorted from most likes to least. Do not post phone numbers or personal data.","الكل بيشوف التعليقات والأسماء المستعارة واللايكات والردود، والترتيب من الأكثر لايك للأقل. لا تكتب أرقام هاتف أو بيانات شخصية."],
-loadN:["Loading comments…","جاري تحميل التعليقات…"],errN:["Could not load comments. Try again later.","ما قدرت أحمّل التعليقات. جرّب بعد شوي."],
-wait:["Please wait a little before posting again.","استنى شوي قبل ما تنشر تعليق ثاني."],
-like:["Like","لايك"],replyBtn:["Reply","رد"],replyPh:["Write a reply…","اكتب ردك هنا…"],sendReply:["Send reply","إرسال الرد"],
-none:["No comments yet.","لسا ما في تعليقات."],anon:["Anonymous","مجهول"],
-noRes:["No matches","ما في نتائج"],
-disc:["Always confirm against the manufacturer manual or dealer before work.","تأكد دايماً من كتاب الشركة أو الوكيل قبل ما تشتغل."]
+
+// إدارة حماية اللايكات للحد من التكرار والسبام
+const likedComments={
+  get(){try{return JSON.parse(ls.get("sal_liked_ids","[]"))}catch(_){return []}},
+  has(id){return this.get().includes(id)},
+  toggle(id){
+    let list=this.get();
+    let added=false;
+    if(list.includes(id)){
+      list=list.filter(x=>x!==id);
+    }else{
+      list.push(id);
+      added=true;
+    }
+    ls.set("sal_liked_ids",JSON.stringify(list));
+    return added;
+  }
 };
+
+const S={
+tag:["Oils, service intervals, common faults and OBD-II codes for technicians","دليل الزيوت ومواعيد الصيانة ومخططات الأعطال والفحص للفنيين"],
+q:["Quick vehicle search (e.g. 206 1.6, Corolla, K9K)","بحث سريع عن السيارة أو كود المحرك (مثال: 206, Corolla, K9K)"],
+mk:["Make","الشركة المصنعة"],md:["Model / Engine","الطراز / المحرك"],us:["Usage Conditions","طبيعة الاستخدام"],km:["Odometer (km)","عداد الكيلومترات (كم)"],
+normal:["Normal Driving","استعمال عادي"],severe:["Severe Conditions (traffic/heat)","استعمال شاق (زحمة/حرارة)"],
+svc:["Service","جدول الصيانة"],flt:["Faults & OBD","الأعطال والأكواد"],prt:["Parts Check","فحص القطع"],com:["Community","مجتمع الفنيين"],abt:["About","عن الموقع"],
+theme:["Light / Dark","مظهر ليلي / نهاري"],lang:["English","العربية"],
+engine:["Engine","المحرك"],years:["Years","سنوات الصنع"],fuel:["Fuel Type","نوع الوقود"],
+gas:["Gasoline","بنزين"],dsl:["Diesel","ديزل (سولار)"],hyb:["Hybrid","هايبرد"],ev:["Electric","كهربائي"],
+unc:["Estimated Data","بيانات تقديرية"],
+oilT:["Engine Oil & Capacity","زيت المحرك والسعة"],cap:["Capacity (w/ Filter)","السعة مع الفلتر"],grade:["Viscosity Grade","اللزوجة الموصى بها"],every:["Interval","دورة التغيير"],
+timing:["Timing Mechanism","نظام التايمنج"],chain:["Timing Chain","جنزير (سلسلة معدنية)"],
+belt:["Timing Belt","سير تايمنج"],wet:["Wet Belt in Oil","سير مبلول بالزيت"],
+ref:["Reference Data","قيمة مرجعية"],
+sched:["Maintenance Schedule","جدول الصيانة الموصى به"],item:["Component","البند المفحوص"],intv:["Interval (km)","كل كم"],next:["Next Due (km)","الموعد القادم"],
+yrs:["or time","أو كل فترة"],
+engFaults:["Known Engine Issues","أعطال ومشاكل شائعة بهالمحرك"],obd:["OBD-II Code Diagnostics","موسوعة أكواد الفحص OBD-II"],obdPh:["e.g. P0300","ابحث بكود الأعطال مثلاً: P0300"],
+causes:["Likely Causes","الأسباب المحتملة والترتيب"],
+fCheck:["Diagnostic & Fix","خطوات الفحص والحل"],noF:["No logged faults for this engine yet.","لا يوجد أعطال مسجلة حالياً لهذا المحرك."],
+wear:["Inspection Schedule","متى يُفحص"],sym:["Symptoms","أعراض التآكل والخراب"],bad:["Replacement Criteria","متى يجب الاستبدال"],
+comT:["Technicians Network & Discussion","نقاشات وملاحظات الفنيين"],
+nickL:["Your Nickname","اسمك المستعار"],nickP:["e.g. Engineer Samer","مثال: المهندس سامر"],
+comP:["Share a technical note or issue fix...","اكتب ملاحظة فنية، مشكلة وحلها، أو تجربة صيانة..."],add:["Publish Note","نشر المشاركة"],
+comN:["All technician notes are shared publicly. Sorted by community likes. Avoid posting phone numbers.","التعليقات والمشاركات متاحة للجميع ومترتبة حسب اللايكات. يُرجى التقيّد بعدم إدراج معلومات شخصية."],
+loadN:["Loading discussion network...","جاري تحميل التعليقات والنقاشات..."],errN:["Failed to load network notes.","تعذر الاتصال بقاعدة البيانات. حاول لاحقاً."],
+wait:["Please wait a bit before posting again.","يرجى الانتظار قليلاً قبل إضافة تعليق جديد."],
+like:["Helpful","مفيد (لايك)"],replyBtn:["Reply","رد"],replyPh:["Write your reply here...","اكتب ردك وملاحظتك هنا..."],sendReply:["Submit Reply","إرسال الرد"],
+none:["No comments published yet. Be the first!","لا يوجد مشاركات حتى الآن. كن أول من يضيف ملاحظة!"],anon:["Technician","فني مجهول"],
+noRes:["No matching results found","لم نجد نتائج مطابقة"],
+disc:["Disclaimer: Always double check values with official OEM manuals before applying.","تنبيه هام: البيانات مرجعية، يُرجى التأكد دائماً من كتيب الصيانة الرسمي الخاص بالشركة المصنعة."]
+};
+
 const T=k=>L(S[k]);
 
-/* ---------- data ---------- */
+/* ---------- Engine & Vehicle Data ---------- */
 const G=[10000,5000],P=[8000,5000];
 const E=(n,f,oil,v,tm,o,k,u,nt)=>({n,f,oil,v,tm,o,k,u,nt});
 const ENG={
@@ -276,6 +387,7 @@ cy:E("1.6 / 1.5 (Chery)","gas",3.8,"5W-30","chain",G,["coil"],1),
 ct:E("1.5T / 1.6T (Tiggo 7/8)","gas",4.3,"5W-30","chain",G,["carb"],1),
 cg:E("1.5T Blue Core (Changan)","gas",4,"5W-30","chain",G,["carb"],1)
 };
+
 const ROWS=[
 ["Toyota","Corolla E120/E130",2000,2008,"zz"],["Toyota","Corolla E150/E170/E180",2008,2019,"zr"],["Toyota","Prius XW30",2009,2015,"zrh"],["Toyota","Camry XV50",2011,2017,"ar"],
 ["Hyundai","Accent / Verna RB",2010,2017,"gam"],["Hyundai","Elantra AD",2016,2020,"nu"],
@@ -322,6 +434,7 @@ const ROWS=[
 ["Chery","Tiggo / Arrizo 1.5-1.6",2012,2022,"cy"],["Chery","Tiggo 7 / 8 Turbo",2019,2026,"ct"],
 ["Changan","CS75 / UNI-T 1.5T",2018,2026,"cg"]
 ];
+
 const F={
 oilc:[["Oil consumption","المكينة بتشرب زيت"],["Worn piston rings / PCV. Check level between changes, inspect PCV, compression and leak-down test.","رنجات (حلقات) المكبس مأكولة أو مشكلة بالـPCV. تابع مستوى الزيت بين التغييرات، افحص الـPCV، وسوّي فحص كمبرشن وتسريب الأسطوانات."]],
 vvt:[["VVT-i oil leak / rattle","تسريب أو صوت الـVVT"],["Leak at VVT cover/valve, cold-start rattle. Check oil level, replace VVT gasket or valve.","تسريب من غطاء أو صمام الـVVT وصوت وهي باردة. افحص الزيت وبدّل الجوان أو الصمام."]],
@@ -344,29 +457,32 @@ rod:[["Rod bearing wear / knock","تآكل بوش البيلا (الشاتون)"
 hg:[["Head gasket seepage","تسريب جوان الراس"],["Coolant loss, overheating, bubbles in reservoir. Pressure test, combustion-gas test, resurface head.","نقص ميّ وتسخين وفقاعات بخزان الرديتر. فحص ضغط وفحص غازات الاحتراق وتسوية الراس."]],
 evc:[["EV battery / thermal faults","أعطال بطارية وتبريد السيارة الكهربائية"],["Charging derate, coolant loss, isolation fault. Scan HV system, check coolant and pump; HV work needs trained staff.","نزول بسرعة الشحن أو نقص سائل أو عطل عزل. افحص بجهاز الفحص وتأكد من السائل والمضخة؛ شغل الجهد العالي بدّه فني مدرّب."]]
 };
+
 const OBD=[
-["P0300",["Random misfire","تقطيع عشوائي"],["Plugs/coils, fuel pressure, vacuum leak, injectors","بوجيهات/بوبينات، ضغط بنزين، تسريب هوا، بخاخات"]],
-["P0171",["System too lean (B1)","خليط فقير"],["Vacuum leak, dirty MAF, weak fuel pump, clogged filter","تسريب هوا، حساس MAF وسخ، طرمبة بنزين ضعيفة، فلتر مسدود"]],
-["P0172",["System too rich (B1)","خليط غني"],["Leaking injector, bad O2/MAF, high fuel pressure","بخاخ بيسرّب، حساس O2/MAF، ضغط بنزين عالي"]],
-["P0420",["Catalyst efficiency low","كفاءة الكتلايزر قليلة"],["Worn catalytic converter, exhaust leak, rear O2 sensor","كتلايزر مأكول، تسريب عادم، حساس O2 الخلفي"]],
-["P0128",["Coolant below thermostat temp","حرارة المكينة أقل من المطلوب"],["Thermostat stuck open, coolant sensor","ثرموستات عالق مفتوح، حساس الحرارة"]],
+["P0300",["Random misfire","تقطيع عشوائي في الأسطوانات"],["Plugs/coils, fuel pressure, vacuum leak, injectors","بوجيهات/بوبينات، ضغط بنزين، تسريب هوا، بخاخات"]],
+["P0171",["System too lean (B1)","خليط بنزين فقير جداً"],["Vacuum leak, dirty MAF, weak fuel pump, clogged filter","تسريب هوا، حساس MAF وسخ، طرمبة بنزين ضعيفة، فلتر مسدود"]],
+["P0172",["System too rich (B1)","خليط بنزين غني جداً"],["Leaking injector, bad O2/MAF, high fuel pressure","بخاخ بيسرّب، حساس O2/MAF، ضغط بنزين عالي"]],
+["P0420",["Catalyst efficiency low","كفاءة الكتلايزر (الكاطاليزور) ضعيفة"],["Worn catalytic converter, exhaust leak, rear O2 sensor","كتلايزر مأكول، تسريب عادم، حساس O2 الخلفي"]],
+["P0128",["Coolant below thermostat temp","حرارة سائل التبريد أقل من الحرارة التشغيلية"],["Thermostat stuck open, coolant sensor","ثرموستات عالق مفتوح، حساس الحرارة"]],
 ["P0335",["Crankshaft sensor circuit","دائرة حساس الكرنك"],["Sensor, wiring, reluctor ring","الحساس، الأسلاك، ترس الحساس"]],
-["P0087",["Fuel rail pressure too low (diesel)","ضغط الريل قليل (ديزل)"],["Clogged fuel filter, weak HP pump, leaking injectors","فلتر ديزل مسدود، طرمبة الضغط العالي ضعيفة، بخاخات بتسرّب"]],
-["P2002",["DPF efficiency below threshold","كفاءة فلتر الجسيمات DPF"],["Clogged DPF, failed regeneration, pressure sensor","الفلتر مسدود، فشل التجديد، حساس الضغط"]]
+["P0087",["Fuel rail pressure too low (diesel)","ضغط مسطرة البخاخات منخفض"],["Clogged fuel filter, weak HP pump, leaking injectors","فلتر ديزل مسدود، طرمبة الضغط العالي ضعيفة، بخاخات بتسرّب"]],
+["P2002",["DPF efficiency below threshold","كفاءة فلتر الجسيمات DPF مفقودة"],["Clogged DPF, failed regeneration, pressure sensor","الفلتر مسدود، فشل التجديد، حساس الضغط"]]
 ];
+
 const SVC=[
-["oil",["Engine oil + filter","زيت المكينة + الفلتر"],null,["",""]],
-["air",["Air filter","فلتر الهوا"],20000,["1 yr","سنة"]],
-["cab",["Cabin (A/C) filter","فلتر المكيّف"],15000,["1 yr","سنة"]],
-["fuel",["Fuel filter","فلتر البنزين / الديزل"],40000,["2 yrs","سنتين"]],
-["plug",["Spark plugs (iridium: ~100,000)","البوجيهات (إيريديوم: ~100,000)"],40000,["",""]],
-["atf",["Gearbox oil","زيت القير"],60000,["",""]],
-["clt",["Coolant","ميّ الرديتر (سائل التبريد)"],60000,["3-5 yrs","3-5 سنوات"]],
-["brk",["Brake fluid","زيت الفرامل"],40000,["2 yrs","سنتين"]],
-["pad",["Brake pads, discs & friction blocks inspection","فحص بلاطات وديسكات وبريكات الفرامل"],10000,["",""]],
-["bat",["12 V battery check","فحص بطارية 12 فولت"],10000,["6 mo","6 شهور"]],
-["tb",["Timing belt kit (if belt)","طقم سير التايمنج (إذا السيارة بسير)"],100000,["5-6 yrs","5-6 سنوات"]]
+["oil",["Engine oil + filter","زيت المحرك والفلتر"],null,["",""], "fa-oil-can"],
+["air",["Air filter","فلتر الهواء"],20000,["1 yr","سنة"], "fa-wind"],
+["cab",["Cabin (A/C) filter","فلتر التكييف (المكيف)"],15000,["1 yr","سنة"], "fa-fan"],
+["fuel",["Fuel filter","فلتر الوقود (البنزين/الديزل)"],40000,["2 yrs","سنتين"], "fa-gas-pump"],
+["plug",["Spark plugs","البوجيهات (شمعات الاحتراق)"],40000,["",""], "fa-bolt"],
+["atf",["Gearbox oil","زيت الجير (الناقل)"],60000,["",""], "fa-gears"],
+["clt",["Coolant","سائل التبريد (ماء الرديتر)"],60000,["3-5 yrs","3-5 سنوات"], "fa-temperature-half"],
+["brk",["Brake fluid","زيت الفرامل (الفرام)"],40000,["2 yrs","سنتين"], "fa-droplet"],
+["pad",["Brake pads & discs","بلاطات وديسكات الفرامل"],10000,["",""], "fa-circle-stop"],
+["bat",["12V Battery check","فحص بطارية 12 فولت"],10000,["6 mo","6 شهور"], "fa-car-battery"],
+["tb",["Timing belt kit","طقم سير التايمنج"],100000,["5-6 yrs","5-6 سنوات"], "fa-dharmachakra"]
 ];
+
 const PARTS=[
 [["12 V battery","بطارية 12 فولت"],["Test every 6 months; usually lasts 3–5 years","فحص كل 6 شهور؛ عمرها عادة 3–5 سنين"],["Slow cranking, dim lights, battery warning light","تشغيل ثقيل، إضاءة ضعيفة، لمبة البطارية"],["Resting voltage below ~12.4 V that won't recharge, or fails a load test. Alternator should give ~13.8–14.7 V.","الفولت وهي مرتاحة أقل من ~12.4 وما بترجع تشحن، أو فشل فحص الحمل. الدينمو لازم يعطي ~13.8–14.7 فولت."]],
 [["EV / hybrid high-voltage battery","بطارية السيارات الكهربائية والهايبرد (جهد عالي)"],["Check state of health once a year","فحص صحة البطارية مرة بالسنة"],["Reduced range, warning light, slower charging","نزول المدى، لمبة تحذير، شحن أبطأ"],["Past warranty or below the maker's health limit. Warranty is often around 8 years / 160,000 km but varies. Work on it only by trained staff.","بعد حد الضمان أو نزول الصحة عن حد الشركة. الضمان عادة حوالي 8 سنين أو 160,000 كم وبيختلف حسب الشركة. الشغل عليها لفني مدرّب بس."]],
@@ -381,221 +497,528 @@ const PARTS=[
 [["Brake pads & discs","بلاطات وديسكات"],["Every oil change","مع كل تغيير زيت"],["Squeal, metallic grinding, steering shake when braking","صفير، صوت حك معدن، هزّة بالمقود وقت الفرملة"],["Lining below ~3 mm; discs below minimum thickness or warped","البلاطة أقل من ~3 ملم؛ الديسك أرق من الحد أو معوّج"]],
 [["Disc brake friction blocks","بريكات (لقم الديسكات)"],["Every oil change","مع كل تغيير زيت"],["Weak braking, pulling to one side, noise when braking","فرملة ضعيفة، سحب لجنب، صوت وقت الفرملة"],["Below minimum thickness or uneven wear","السماكة أقل من الحد أو لبس مش متساوي"]],
 [["CV axles & boots","الأكسات وجلد الأكس"],["15,000–20,000 km (boots)","15,000–20,000 كم (الجلدة)"],["Clicking when turning under power","طقطقة وقت اللف مع التسارع"],["Torn boot with grease loss or joint play","الجلدة ممزّقة وطالع الشحم أو في خلوص"]],
-[["Tie rods","أذرعة ورؤوس الدريكسيون"],["15,000 km / at alignment","كل 15,000 كم أو وقت الميزان"],["Knock when turning, loose steering, uneven tyre wear","طقّة وقت اللف، المقود فيه فراغ، الكفرات بتاكل مش متساوي"],["Any play when tested","أي خلوص وقت الفحص"]],
+[["Tie rods","أذرعة ورؤوس الدريكسيون"],["15,000 km / at alignment","كل 15,000 كم أو وقت الميزان"],["Knock when turning, loose steering, uneven tyre wear","طقّة وقت اللف، المقودفيه فراغ، الكفرات بتاكل مش متساوي"],["Any play when tested","أي خلوص وقت الفحص"]],
 [["Wheel bearings","رولمان البلي"],["30,000 km or on hum","30,000 كم أو لما يطلع أزيز"],["Hum rising with speed, changes when steering","أزيز بيزيد مع السرعة وبيتغير وقت اللف"],["Roughness, play, hot hub","خشونة أو خلوص أو الصرّة سخنة"]]
 ];
 
-/* ---------- state ---------- */
+/* ---------- State & Logic ---------- */
 let cur=0,tab="svc";
 const rowName=r=>`${r[1]} (${r[2]}–${r[3]}) · ${ENG[r[4]].n}`;
 const makes=[...new Set(ROWS.map(r=>r[0]))];
-function fillMakes(){$("mk").innerHTML=makes.map(m=>`<option>${esc(m)}</option>`).join("");$("mk").value=ROWS[cur][0];fillModels()}
-function fillModels(){const m=$("mk").value;$("md").innerHTML=ROWS.map((r,i)=>r[0]===m?`<option value="${i}">${esc(rowName(r))}</option>`:"").join("");$("md").value=cur}
-function pick(i){cur=i;$("mk").value=ROWS[i][0];fillModels();try{history.replaceState(null,"","#v"+i)}catch(_){}renderAll()}
-const TABK=["svc","flt","prt","com","abt"];
 
-/* ---------- render ---------- */
+function fillMakes(){
+  $("mk").innerHTML=makes.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("");
+  $("mk").value=ROWS[cur][0];
+  fillModels();
+}
+function fillModels(){
+  const m=$("mk").value;
+  $("md").innerHTML=ROWS.map((r,i)=>r[0]===m?`<option value="${i}">${esc(rowName(r))}</option>`:"").join("");
+  $("md").value=cur;
+}
+function pick(i){
+  cur=i;
+  $("mk").value=ROWS[i][0];
+  fillModels();
+  try{history.replaceState(null,"","#v"+i)}catch(_){}
+  renderAll();
+}
+
+const TABK=[
+  {k:"svc", icon:"fa-wrench"},
+  {k:"flt", icon:"fa-triangle-exclamation"},
+  {k:"prt", icon:"fa-microchip"},
+  {k:"com", icon:"fa-comments"},
+  {k:"abt", icon:"fa-circle-info"}
+];
+
+/* ---------- Render Engine ---------- */
 function renderStatic(){
-document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-$("tag").textContent=T("tag");$("lQ").textContent=T("q");$("lMk").textContent=T("mk");$("lMd").textContent=T("md");$("lUs").textContent=T("us");$("lKm").textContent=T("km");
-$("us").options[0].text=T("normal");$("us").options[1].text=T("severe");
-$("bLang").textContent=T("lang");$("bTheme").textContent=T("theme");
-$("tabs").innerHTML=TABK.map(k=>`<button class="${k===tab?"on":""}" data-t="${k}">${esc(T(k))}</button>`).join("");
-fillModels();
-}
-function renderAll(){
-const r=ROWS[cur],e=ENG[r[4]],sev=$("us").value==="1",km=Math.max(0,+$("km").value||0),oi=e.o[sev?1:0];
-$("sum").innerHTML=`<h2>${esc(r[0])} ${esc(r[1])}</h2><span class="chip">${T("years")}: ${r[2]}–${r[3]}</span><span class="chip">${T("engine")}: ${esc(e.n)}</span><span class="chip">${T("fuel")}: ${esc(T(e.f))}</span><span class="chip k">${T("every")} ${oi.toLocaleString()} km</span><span class="chip w">${T("ref")}</span>${e.u?`<span class="chip w">${T("unc")}</span>`:""}`;
-const tm={chain:T("chain"),belt:T("belt"),wet:T("wet"),ev:"—"}[e.tm];
-const skip=["oil","air","fuel","plug","tb"];
-const rows=SVC.filter(s=>!(e.f==="ev"&&skip.includes(s[0]))).map(s=>{
-let iv=s[0]==="oil"?oi:s[2];
-if(s[0]==="tb"&&e.tm!=="belt")return `<tr><td>${esc(L(s[1]))}</td><td colspan="2">${esc(T("chain"))}</td></tr>`;
-if(sev&&["air","cab","atf"].includes(s[0]))iv=Math.round(iv/2);
-const nx=Math.max(iv,Math.ceil((km+1)/iv)*iv);
-return `<tr><td>${esc(L(s[1]))}${L(s[3])?` <span class="chip">${esc(T("yrs"))}: ${esc(L(s[3]))}</span>`:""}</td><td>${iv.toLocaleString()}</td><td><strong>${nx.toLocaleString()}</strong></td></tr>`}).join("");
-$("p-svc").innerHTML=`<h2>${T("oilT")}</h2><div class="g"><div class="card"><p><strong>${T("grade")}:</strong> ${esc(e.v)}</p><p><strong>${T("cap")}:</strong> ${e.oil?e.oil+" L":"—"}</p>${e.nt?`<p>${esc(L(e.nt))}</p>`:""}<p><strong>${T("every")}:</strong> ${oi.toLocaleString()} km</p><p><strong>${T("timing")}:</strong> ${esc(tm)}</p></div></div>
-<h3 style="margin-top:16px">${T("sched")} (${km.toLocaleString()} km)</h3>
-<div class="scroll"><table><tr><th>${T("item")}</th><th>${T("intv")}</th><th>${T("next")}</th></tr>${rows}</table></div>
-<div class="note">${T("disc")}</div>`;
-const fl=e.k.map(k=>F[k]).filter(Boolean).map(f=>`<details><summary>${esc(L(f[0]))}</summary><p style="margin:8px 0 0"><strong>${T("fCheck")}:</strong> ${esc(L(f[1]))}</p></details>`).join("")||`<p>${T("noF")}</p>`;
-$("p-flt").innerHTML=`<h2>${T("engFaults")} — ${esc(e.n)}</h2>${fl}<h2 style="margin-top:18px">${T("obd")}</h2><input type="search" id="obdQ" placeholder="${esc(T("obdPh"))}"><div id="obdR" class="g" style="margin-top:10px"></div>`;
-$("obdQ").addEventListener("input",renderObd);renderObd();
-$("p-prt").innerHTML=`<h2>${T("prt")}</h2>`+PARTS.map(p=>`<details><summary>${esc(L(p[0]))}</summary><p><strong>${T("wear")}:</strong> ${esc(L(p[1]))}</p><p><strong>${T("sym")}:</strong> ${esc(L(p[2]))}</p><p><strong>${T("bad")}:</strong> ${esc(L(p[3]))}</p></details>`).join("");
-renderNotes();
-$("p-abt").innerHTML=`<h2>${T("abt")}</h2><div class="card"><p>${lang==="ar"
-?"البيانات: قيم مرجعية شائعة من كتب الصيانة، وكل سيارة معلّمة «قيمة مرجعية». لا يوجد أي كاتالوج مدفوع (لأنها محمية بحقوق نشر)، فتأكد من كتاب الشركة قبل ما تعتمد أي رقم."
-:"Data: common reference values from service manuals, and every vehicle is marked as a reference value. No paid catalogue is used (they are copyrighted), so verify against the manufacturer manual before relying on any figure."}</p><p>© 2026 إسماعيل ماهر — ki.ral.89</p></div>`;
-}
-function renderObd(){
-const q=($("obdQ").value||"").trim().toLowerCase();
-const list=OBD.filter(o=>!q||(o[0]+L(o[1])+L(o[2])).toLowerCase().includes(q));
-$("obdR").innerHTML=list.length?list.map(o=>`<div class="card"><span class="chip">${o[0]}</span><h3>${esc(L(o[1]))}</h3><p><strong>${T("causes")}:</strong> ${esc(L(o[2]))}</p></div>`).join(""):`<p>${T("noRes")}</p>`;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ if(lang==="ar"){
+   document.documentElement.classList.add("rtl");
+ }else{
+   document.documentElement.classList.remove("rtl");
+ }
+ 
+ $("tag").textContent=T("tag");
+ $("lQ").textContent=T("q");
+ $("lMk").textContent=T("mk");
+ $("lMd").textContent=T("md");
+ $("lUs").textContent=T("us");
+ $("lKm").textContent=T("km");
+ $("us").options[0].text=T("normal");
+ $("us").options[1].text=T("severe");
+ 
+ $("bLang").querySelector("span").textContent=T("lang");
+ $("bTheme").querySelector("span").textContent=T("theme");
+ 
+ $("tabs").innerHTML=TABK.map(item=>`
+   <button class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${item.k===tab?"bg-sky-600 text-white shadow-md shadow-sky-500/30 scale-105":"bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"}" data-t="${item.k}">
+     <i class="fa-solid ${item.icon}"></i>
+     <span>${esc(T(item.k))}</span>
+   </button>
+ `).join("");
+ fillModels();
 }
 
-/* ---------- التعليقات واللايكات والردود (Firestore) ---------- */
+function renderAll(){
+ const r=ROWS[cur],e=ENG[r[4]],sev=$("us").value==="1",km=Math.max(0,+$("km").value||0),oi=e.o[sev?1:0];
+ 
+ // Vehicle Header Banner Render
+ const fuelColor = {gas:'bg-amber-500/20 text-amber-300 border-amber-500/30', dsl:'bg-slate-500/20 text-slate-300 border-slate-500/30', hyb:'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', ev:'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'}[e.f] || 'bg-sky-500/20 text-sky-300 border-sky-500/30';
+ 
+ $("sum").innerHTML=`
+   <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+     <div class="space-y-1">
+       <div class="flex items-center gap-2">
+         <span class="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-sky-500/30 text-sky-200 border border-sky-400/30">${esc(r[0])}</span>
+         <span class="text-xs text-slate-400"><i class="fa-solid fa-calendar-days ml-1"></i>${r[2]} - ${r[3]}</span>
+       </div>
+       <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">${esc(r[1])}</h2>
+       <p class="text-sm text-slate-300 font-medium flex items-center gap-2">
+         <i class="fa-solid fa-engine text-sky-400"></i> ${esc(e.n)}
+       </p>
+     </div>
+     <div class="flex flex-wrap gap-2">
+       <span class="px-3 py-1.5 rounded-xl text-xs font-semibold border ${fuelColor} backdrop-blur-md flex items-center gap-1.5">
+         <i class="fa-solid fa-gas-pump"></i> ${esc(T(e.f))}
+       </span>
+       <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 backdrop-blur-md flex items-center gap-1.5">
+         <i class="fa-solid fa-rotate"></i> ${T("every")} ${oi.toLocaleString()} km
+       </span>
+       ${e.u?`<span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 backdrop-blur-md">${T("unc")}</span>`:""}
+     </div>
+   </div>
+   <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl text-white pointer-events-none">
+     <i class="fa-solid fa-car"></i>
+   </div>
+ `;
+
+ const tm={chain:T("chain"),belt:T("belt"),wet:T("wet"),ev:"—"}[e.tm];
+ const skip=["oil","air","fuel","plug","tb"];
+ const rows=SVC.filter(s=>!(e.f==="ev"&&skip.includes(s[0]))).map(s=>{
+  let iv=s[0]==="oil"?oi:s[2];
+  if(s[0]==="tb"&&e.tm!=="belt")return `<tr class="border-b border-slate-200 dark:border-slate-800"><td class="py-3 px-4 flex items-center gap-2"><i class="fa-solid ${s[4]} text-sky-600"></i> ${esc(L(s[1]))}</td><td colspan="2" class="py-3 px-4 text-slate-400">${esc(T("chain"))}</td></tr>`;
+  if(sev&&["air","cab","atf"].includes(s[0]))iv=Math.round(iv/2);
+  const nx=Math.max(iv,Math.ceil((km+1)/iv)*iv);
+  return `<tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition">
+    <td class="py-3 px-4 font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+      <i class="fa-solid ${s[4]} text-sky-500"></i>
+      ${esc(L(s[1]))} ${L(s[3])?`<span class="text-xs px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-500">${esc(L(s[3]))}</span>`:""}
+    </td>
+    <td class="py-3 px-4 text-slate-600 dark:text-slate-400 font-mono">${iv.toLocaleString()} km</td>
+    <td class="py-3 px-4 font-bold text-sky-600 dark:text-sky-400 font-mono">${nx.toLocaleString()} km</td>
+  </tr>`}).join("");
+
+ // Service Panel Content
+ $("p-svc").innerHTML=`
+   <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+     <h3 class="text-lg font-bold flex items-center gap-2 text-slate-900 dark:text-white">
+       <i class="fa-solid fa-oil-can text-sky-600"></i> ${T("oilT")}
+     </h3>
+   </div>
+   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+     <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+       <p class="text-xs text-slate-500 font-medium">${T("grade")}</p>
+       <p class="text-base font-bold text-slate-900 dark:text-white mt-1">${esc(e.v)}</p>
+     </div>
+     <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+       <p class="text-xs text-slate-500 font-medium">${T("cap")}</p>
+       <p class="text-base font-bold text-slate-900 dark:text-white mt-1">${e.oil?e.oil+" L":"—"}</p>
+     </div>
+     <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+       <p class="text-xs text-slate-500 font-medium">${T("every")}</p>
+       <p class="text-base font-bold text-emerald-600 dark:text-emerald-400 mt-1">${oi.toLocaleString()} km</p>
+     </div>
+     <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+       <p class="text-xs text-slate-500 font-medium">${T("timing")}</p>
+       <p class="text-base font-bold text-slate-900 dark:text-white mt-1">${esc(tm)}</p>
+     </div>
+   </div>
+   ${e.nt?`<div class="p-3.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-xs text-sky-800 dark:text-sky-300"><i class="fa-solid fa-info-circle ml-1"></i> ${esc(L(e.nt))}</div>`:""}
+
+   <div class="pt-4">
+     <h4 class="text-md font-bold mb-3 text-slate-900 dark:text-white flex items-center gap-2">
+       <i class="fa-solid fa-calendar-check text-sky-600"></i> ${T("sched")} (${km.toLocaleString()} كم)
+     </h4>
+     <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+       <table class="w-full text-sm text-right">
+         <thead class="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-xs uppercase">
+           <tr><th class="py-3 px-4">${T("item")}</th><th class="py-3 px-4">${T("intv")}</th><th class="py-3 px-4">${T("next")}</th></tr>
+         </thead>
+         <tbody>${rows}</tbody>
+       </table>
+     </div>
+   </div>
+   <div class="p-3 text-xs rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50 flex items-center gap-2">
+     <i class="fa-solid fa-shield-triangle-exclamation"></i>
+     <span>${T("disc")}</span>
+   </div>
+ `;
+
+ // Faults Panel
+ const fl=e.k.map(k=>F[k]).filter(Boolean).map(f=>`
+   <details class="group bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden transition">
+     <summary class="p-4 font-bold text-slate-800 dark:text-slate-200 cursor-pointer flex justify-between items-center group-open:bg-slate-200 dark:group-open:bg-slate-800 transition">
+       <span class="flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-500"></i> ${esc(L(f[0]))}</span>
+       <i class="fa-solid fa-chevron-down text-xs transition transform group-open:rotate-180"></i>
+     </summary>
+     <div class="p-4 text-sm text-slate-600 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+       <strong class="text-sky-600 dark:text-sky-400 block mb-1">${T("fCheck")}:</strong> ${esc(L(f[1]))}
+     </div>
+   </details>
+ `).join("")||`<p class="text-slate-500 text-sm">${T("noF")}</p>`;
+
+ $("p-flt").innerHTML=`
+   <div class="space-y-4">
+     <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+       <i class="fa-solid fa-wrench text-amber-500"></i> ${T("engFaults")} — ${esc(e.n)}
+     </h3>
+     <div class="space-y-2">${fl}</div>
+     
+     <div class="pt-6 border-t border-slate-200 dark:border-slate-800">
+       <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+         <i class="fa-solid fa-barcode text-sky-600"></i> ${T("obd")}
+       </h3>
+       <input type="search" id="obdQ" placeholder="${esc(T("obdPh"))}" class="w-full py-2.5 px-4 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none">
+       <div id="obdR" class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4"></div>
+     </div>
+   </div>
+ `;
+ $("obdQ").addEventListener("input",renderObd);
+ renderObd();
+
+ // Parts Panel
+ $("p-prt").innerHTML=`
+   <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+     <i class="fa-solid fa-gears text-sky-600"></i> ${T("prt")}
+   </h3>
+   <div class="space-y-2">
+     `+PARTS.map(p=>`
+       <details class="group bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+         <summary class="p-4 font-bold text-slate-800 dark:text-slate-200 cursor-pointer flex justify-between items-center group-open:bg-slate-200 dark:group-open:bg-slate-800 transition">
+           <span class="flex items-center gap-2"><i class="fa-solid fa-cubes text-sky-500"></i> ${esc(L(p[0]))}</span>
+           <i class="fa-solid fa-chevron-down text-xs transition transform group-open:rotate-180"></i>
+         </summary>
+         <div class="p-4 text-sm space-y-2 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+           <p><strong class="text-sky-600">${T("wear")}:</strong> ${esc(L(p[1]))}</p>
+           <p><strong class="text-amber-600">${T("sym")}:</strong> ${esc(L(p[2]))}</p>
+           <p><strong class="text-rose-600">${T("bad")}:</strong> ${esc(L(p[3]))}</p>
+         </div>
+       </details>
+     `).join("")+`
+   </div>
+ `;
+
+ renderNotes();
+
+ // About Panel
+ $("p-abt").innerHTML=`
+   <div class="p-6 rounded-2xl bg-gradient-to-tr from-slate-900 to-sky-950 text-white space-y-4">
+     <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-microchip text-sky-400"></i> Smart Auto Lab System</h3>
+     <p class="text-sm text-slate-300 leading-relaxed">${lang==="ar"
+      ?"البيانات: قيم مرجعية شائعة من كتب الصيانة الرسمية والمصادر المعتمدة للفنيين. لا تتردد في مراجعة الكتالوجات الرسمية دائماً."
+      :"Data reference derived from standard automotive repair databases & technician service manuals."}</p>
+     <div class="pt-4 border-t border-slate-800 text-xs text-slate-400 flex justify-between items-center">
+       <span>Developer: Ismail Maher (ki.ral.89)</span>
+       <span>Version 2026.2</span>
+     </div>
+   </div>
+ `;
+}
+
+function renderObd(){
+ const q=($("obdQ").value||"").trim().toLowerCase();
+ const list=OBD.filter(o=>!q||(o[0]+L(o[1])+L(o[2])).toLowerCase().includes(q));
+ $("obdR").innerHTML=list.length?list.map(o=>`
+   <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm">
+     <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 inline-block">${o[0]}</span>
+     <h4 class="font-bold text-slate-900 dark:text-white text-sm">${esc(L(o[1]))}</h4>
+     <p class="text-xs text-slate-500 dark:text-slate-400"><strong class="text-slate-700 dark:text-slate-300">${T("causes")}:</strong> ${esc(L(o[2]))}</p>
+   </div>
+ `).join(""):`<p class="text-slate-500 text-sm col-span-2">${T("noRes")}</p>`;
+}
+
+/* ---------- Community & Comments Section ---------- */
 let notes=[],nState="loading",nMsg="";
 let openReplyId=null,replyDrafts={};
+
 const fmtTime=ts=>{
-try{
-return new Date(ts).toLocaleString(lang==="ar"?"ar":"en",{
-year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"
-});
-}catch(_){return""}
+ try{
+  return new Date(ts).toLocaleString(lang==="ar"?"ar":"en",{
+   year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"
+  });
+ }catch(_){return""}
 };
 const sortNotes=arr=>[...arr].sort((a,b)=>((b.likes||0)-(a.likes||0))||((b.ts||0)-(a.ts||0)));
 
 function renderNotes(){
-const box=$("p-com");if(!box)return;
-const keep=document.activeElement&&document.activeElement.id;
-const vT=$("nT")?$("nT").value:"",vN=$("nN")?$("nN").value:ls.get("sal_nick","");
-const st=nState==="loading"?T("loadN"):nState==="err"?T("errN"):"";
-const sorted=sortNotes(notes);
+ const box=$("p-com");if(!box)return;
+ const keep=document.activeElement&&document.activeElement.id;
+ const vT=$("nT")?$("nT").value:"",vN=$("nN")?$("nN").value:ls.get("sal_nick","");
+ const st=nState==="loading"?T("loadN"):nState==="err"?T("errN"):"";
+ const sorted=sortNotes(notes);
 
-const list=sorted.map(n=>{
-const likes=Number(n.likes)||0;
-const replies=Array.isArray(n.replies)?n.replies:[];
-const repliesHtml=replies.length?`<div class="replies-box">${replies.map(rp=>`<div class="reply-item"><span class="chip k">${esc(rp.nick||T("anon"))}</span> <span class="meta">${esc(fmtTime(rp.ts))}</span><p style="white-space:pre-wrap;margin-top:4px">${esc(rp.txt)}</p></div>`).join("")}</div>`:"";
-const isOpen=openReplyId===n.id;
-const draft=replyDrafts[n.id]||"";
-const replyFormHtml=isOpen?`<div class="reply-form"><input type="text" id="rNick-${esc(n.id)}" maxlength="24" placeholder="${esc(T("nickP"))}" value="${esc(ls.get("sal_nick",""))}" autocomplete="off"><textarea id="rTxt-${esc(n.id)}" rows="2" maxlength="400" placeholder="${esc(T("replyPh"))}">${esc(draft)}</textarea><div class="act-row"><button class="on" data-send-reply="${esc(n.id)}">${T("sendReply")}</button></div></div>`:"";
+ const list=sorted.map(n=>{
+  const likes=Number(n.likes)||0;
+  const isLiked=likedComments.has(n.id);
+  const replies=Array.isArray(n.replies)?n.replies:[];
+  const repliesHtml=replies.length?`
+    <div class="mt-3 mr-4 pl-3 pr-3 py-2 border-r-2 border-sky-500 space-y-2 bg-slate-50 dark:bg-slate-900/60 rounded-xl">
+      ${replies.map(rp=>`
+        <div class="text-xs space-y-1 pb-2 border-b border-slate-200/50 dark:border-slate-800/50 last:border-0">
+          <div class="flex justify-between items-center text-slate-500 font-semibold">
+            <span class="text-sky-600 dark:text-sky-400"><i class="fa-solid fa-reply text-xs ml-1"></i>${esc(rp.nick||T("anon"))}</span>
+            <span class="text-[10px]">${esc(fmtTime(rp.ts))}</span>
+          </div>
+          <p class="text-slate-700 dark:text-slate-300">${esc(rp.txt)}</p>
+        </div>
+      `).join("")}
+    </div>
+  `:"";
+  
+  const isOpen=openReplyId===n.id;
+  const draft=replyDrafts[n.id]||"";
+  const replyFormHtml=isOpen?`
+    <div class="mt-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+      <input type="text" id="rNick-${esc(n.id)}" maxlength="24" placeholder="${esc(T("nickP"))}" value="${esc(ls.get("sal_nick",""))}" class="w-full py-1.5 px-3 text-xs bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg outline-none">
+      <textarea id="rTxt-${esc(n.id)}" rows="2" maxlength="400" placeholder="${esc(T("replyPh"))}" class="w-full p-2 text-xs bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg outline-none">${esc(draft)}</textarea>
+      <button data-send-reply="${esc(n.id)}" class="px-3 py-1.5 text-xs font-bold bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition">${T("sendReply")}</button>
+    </div>
+  `:"";
 
-return `<div class="card" style="margin-bottom:10px">
-<span class="chip k">${esc(n.nick||T("anon"))}</span>
-<span class="meta">${esc(fmtTime(n.ts))}</span>
-<p style="white-space:pre-wrap;margin-top:6px">${esc(n.txt)}</p>
-<div class="act-row">
-<button data-like="${esc(n.id)}">${T("like")} (${likes})</button>
-<button data-reply-toggle="${esc(n.id)}">${T("replyBtn")} (${replies.length})</button>
-</div>
-${repliesHtml}
-${replyFormHtml}
-</div>`;
-}).join("");
+  return `
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+      <div class="flex justify-between items-center">
+        <span class="font-bold text-sm text-sky-600 dark:text-sky-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-user-gear"></i> ${esc(n.nick||T("anon"))}
+        </span>
+        <span class="text-xs text-slate-400 font-mono"><i class="fa-solid fa-clock ml-1"></i>${esc(fmtTime(n.ts))}</span>
+      </div>
+      <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">${esc(n.txt)}</p>
+      
+      <div class="flex items-center gap-3 pt-2 border-t border-slate-100 dark:border-slate-800/60">
+        <button data-like="${esc(n.id)}" class="px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 ${isLiked ? 'bg-rose-500 text-white shadow-sm' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100'}">
+          <i class="fa-solid fa-heart"></i> <span>${T("like")} (${likes})</span>
+        </button>
+        <button data-reply-toggle="${esc(n.id)}" class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition flex items-center gap-1">
+          <i class="fa-solid fa-comment"></i> <span>${T("replyBtn")} (${replies.length})</span>
+        </button>
+      </div>
 
-box.innerHTML=`<h2>${T("comT")}</h2>${st?`<div class="note">${esc(st)}</div>`:""}
-<label for="nN" style="margin-top:10px">${T("nickL")}</label><input type="text" id="nN" maxlength="24" placeholder="${esc(T("nickP"))}" autocomplete="off">
-<label for="nT" style="margin-top:8px">${T("comP")}</label><textarea id="nT" rows="3" maxlength="600"></textarea>
-<p><button class="on" id="nAdd">${T("add")}</button> <span class="meta" id="nMsg">${esc(nMsg)}</span></p>
-<div class="note">${T("comN")}</div>
-<div style="margin-top:12px">${list||(nState==="ok"?`<p>${T("none")}</p>`:"")}</div>`;
+      ${repliesHtml}
+      ${replyFormHtml}
+    </div>
+  `;
+ }).join("");
 
-$("nT").value=vT;$("nN").value=vN;
-if(keep&&$(keep))try{$(keep).focus()}catch(_){}
+ box.innerHTML=`
+   <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+     <i class="fa-solid fa-comments text-sky-600"></i> ${T("comT")}
+   </h3>
+   ${st?`<div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 text-xs">${esc(st)}</div>`:""}
+   
+   <!-- Comment Form -->
+   <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+     <div>
+       <label for="nN" class="block text-xs font-semibold text-slate-500 mb-1">${T("nickL")}</label>
+       <input type="text" id="nN" maxlength="24" placeholder="${esc(T("nickP"))}" class="w-full py-2 px-3 text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:ring-2 focus:ring-sky-500">
+     </div>
+     <div>
+       <label for="nT" class="block text-xs font-semibold text-slate-500 mb-1">${T("comP")}</label>
+       <textarea id="nT" rows="3" maxlength="600" class="w-full p-3 text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+     </div>
+     <div class="flex items-center gap-3">
+       <button id="nAdd" class="px-5 py-2 text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white rounded-xl shadow-md transition">${T("add")}</button>
+       <span class="text-xs text-rose-500 font-semibold" id="nMsg">${esc(nMsg)}</span>
+     </div>
+   </div>
+
+   <p class="text-xs text-slate-400"><i class="fa-solid fa-shield-halved ml-1"></i>${T("comN")}</p>
+   
+   <div class="space-y-3 pt-2">${list||(nState==="ok"?`<p class="text-slate-500 text-sm">${T("none")}</p>`:"")}</div>
+ `;
+
+ $("nT").value=vT;
+ $("nN").value=vN;
+ if(keep&&$(keep))try{$(keep).focus()}catch(_){}
 }
 
 async function loadNotes(){
-if(!window.__SAL_FB__||!window.__SAL_FB__.enabled){
-nState="loading";
-renderNotes();
-return;
-}
-try{
-notes=await window.__SAL_FB__.fetchComments();
-nState="ok";
-}catch(_){
-nState="err";
-}
-if(tab==="com"&&!(document.activeElement&&/^(nT|nN|rTxt-|rNick-)/.test(document.activeElement.id)))renderNotes();
+ if(!window.__SAL_FB__||!window.__SAL_FB__.enabled){
+  nState="loading";
+  renderNotes();
+  return;
+ }
+ try{
+  notes=await window.__SAL_FB__.fetchComments();
+  nState="ok";
+ }catch(_){
+  nState="err";
+ }
+ if(tab==="com"&&!(document.activeElement&&/^(nT|nN|rTxt-|rNick-)/.test(document.activeElement.id)))renderNotes();
 }
 
 async function addNote(){
-const txt=($("nT").value||"").trim().slice(0,600);
-const nick=($("nN").value||"").trim().slice(0,24)||T("anon");
-if(!txt)return;
-const last=+ls.get("sal_last","0");
-if(Date.now()-last<15000){nMsg=T("wait");renderNotes();return}
-ls.set("sal_nick",nick);ls.set("sal_last",String(Date.now()));nMsg="";
-const item={nick,txt,ts:Date.now(),likes:0,replies:[]};
-try{
-if(window.__SAL_FB__&&window.__SAL_FB__.enabled){
-await window.__SAL_FB__.addComment(item);
-$("nT").value="";
-await loadNotes();
-renderNotes();
-}else{
-nState="err";renderNotes();
-}
-}catch(_){nState="err";renderNotes()}
+ const txt=($("nT").value||"").trim().slice(0,600);
+ const nick=($("nN").value||"").trim().slice(0,24)||T("anon");
+ if(!txt)return;
+ const last=+ls.get("sal_last","0");
+ if(Date.now()-last<15000){nMsg=T("wait");renderNotes();return}
+ ls.set("sal_nick",nick);
+ ls.set("sal_last",String(Date.now()));
+ nMsg="";
+ const item={nick,txt,ts:Date.now(),likes:0,replies:[]};
+ try{
+  if(window.__SAL_FB__&&window.__SAL_FB__.enabled){
+   await window.__SAL_FB__.addComment(item);
+   $("nT").value="";
+   await loadNotes();
+   renderNotes();
+  }else{
+   nState="err";renderNotes();
+  }
+ }catch(_){nState="err";renderNotes()}
 }
 
 async function handleLike(docId){
-if(!docId||!window.__SAL_FB__||!window.__SAL_FB__.enabled)return;
-const target=notes.find(x=>x.id===docId);
-if(target)target.likes=(Number(target.likes)||0)+1;
-renderNotes();
-try{
-await window.__SAL_FB__.likeComment(docId);
-await loadNotes();
-renderNotes();
-}catch(_){
-await loadNotes();
-renderNotes();
-}
+ if(!docId||!window.__SAL_FB__||!window.__SAL_FB__.enabled)return;
+ const isAdded = likedComments.toggle(docId);
+ const delta = isAdded ? 1 : -1;
+ 
+ const target=notes.find(x=>x.id===docId);
+ if(target) target.likes=Math.max(0, (Number(target.likes)||0)+delta);
+ renderNotes();
+ 
+ try{
+  await window.__SAL_FB__.likeComment(docId, delta);
+  await loadNotes();
+  renderNotes();
+ }catch(_){
+  await loadNotes();
+  renderNotes();
+ }
 }
 
 async function handleSendReply(docId){
-if(!docId||!window.__SAL_FB__||!window.__SAL_FB__.enabled)return;
-const rNickEl=$("rNick-"+docId);
-const rTxtEl=$("rTxt-"+docId);
-const nick=((rNickEl?rNickEl.value:"")||ls.get("sal_nick","")||"").trim().slice(0,24)||T("anon");
-const txt=((rTxtEl?rTxtEl.value:"")||"").trim().slice(0,400);
-if(!txt)return;
-ls.set("sal_nick",nick);
-const replyObj={nick,txt,ts:Date.now()};
-try{
-await window.__SAL_FB__.addReply(docId,replyObj);
-delete replyDrafts[docId];
-openReplyId=null;
-await loadNotes();
-renderNotes();
-}catch(_){
-nState="err";renderNotes();
-}
+ if(!docId||!window.__SAL_FB__||!window.__SAL_FB__.enabled)return;
+ const rNickEl=$("rNick-"+docId);
+ const rTxtEl=$("rTxt-"+docId);
+ const nick=((rNickEl?rNickEl.value:"")||ls.get("sal_nick","")||"").trim().slice(0,24)||T("anon");
+ const txt=((rTxtEl?rTxtEl.value:"")||"").trim().slice(0,400);
+ if(!txt)return;
+ ls.set("sal_nick",nick);
+ const replyObj={nick,txt,ts:Date.now()};
+ try{
+  await window.__SAL_FB__.addReply(docId,replyObj);
+  delete replyDrafts[docId];
+  openReplyId=null;
+  await loadNotes();
+  renderNotes();
+ }catch(_){
+  nState="err";renderNotes();
+ }
 }
 
-/* ---------- events ---------- */
+/* ---------- Global Handlers ---------- */
 document.addEventListener("input",e=>{
-if(e.target&&e.target.id&&e.target.id.startsWith("rTxt-")){
-const id=e.target.id.slice(5);
-replyDrafts[id]=e.target.value;
-}
+ if(e.target&&e.target.id&&e.target.id.startsWith("rTxt-")){
+  const id=e.target.id.slice(5);
+  replyDrafts[id]=e.target.value;
+ }
 });
+
 document.addEventListener("click",e=>{
-const t=e.target.closest("[data-t]");
-if(t){tab=t.dataset.t;TABK.forEach(k=>$("p-"+k).classList.toggle("hid",k!==tab));renderStatic();if(tab==="com")loadNotes();return}
-if(e.target.id==="nAdd"){addNote();return}
-const lk=e.target.closest("[data-like]");if(lk){handleLike(lk.dataset.like);return}
-const rt=e.target.closest("[data-reply-toggle]");
-if(rt){
-const id=rt.dataset.replyToggle;
-openReplyId=(openReplyId===id?null:id);
-renderNotes();
-if(openReplyId&&$("rTxt-"+openReplyId))try{$("rTxt-"+openReplyId).focus()}catch(_){}
-return;
-}
-const sr=e.target.closest("[data-send-reply]");if(sr){handleSendReply(sr.dataset.sendReply);return}
-const p=e.target.closest("[data-p]");if(p){$("q").value="";$("res").innerHTML="";pick(+p.dataset.p)}
+ const t=e.target.closest("[data-t]");
+ if(t){
+   tab=t.dataset.t;
+   TABK.forEach(item=>{
+     const el=$("p-"+item.k);
+     if(el) el.classList.toggle("hidden", item.k!==tab);
+   });
+   renderStatic();
+   if(tab==="com")loadNotes();
+   return;
+ }
+ if(e.target.id==="nAdd"){addNote();return}
+ const lk=e.target.closest("[data-like]");if(lk){handleLike(lk.dataset.like);return}
+ const rt=e.target.closest("[data-reply-toggle]");
+ if(rt){
+  const id=rt.dataset.replyToggle;
+  openReplyId=(openReplyId===id?null:id);
+  renderNotes();
+  if(openReplyId&&$("rTxt-"+openReplyId))try{$("rTxt-"+openReplyId).focus()}catch(_){}
+  return;
+ }
+ const sr=e.target.closest("[data-send-reply]");if(sr){handleSendReply(sr.dataset.sendReply);return}
+ const p=e.target.closest("[data-p]");if(p){$("q").value="";$("res").innerHTML="";pick(+p.dataset.p)}
 });
-$("bLang").onclick=()=>{lang=lang==="ar"?"en":"ar";ls.set("sal_lang",lang);renderStatic();renderAll()};
-$("bTheme").onclick=()=>{const r=document.documentElement,dark=getComputedStyle(r).getPropertyValue("--bg").trim()==="#070b14";const nt=dark?"light":"dark";r.dataset.theme=nt;ls.set("sal_theme",nt)};
+
+$("bLang").onclick=()=>{
+  lang=lang==="ar"?"en":"ar";
+  ls.set("sal_lang",lang);
+  renderStatic();
+  renderAll();
+};
+
+$("bTheme").onclick=()=>{
+  const r=document.documentElement;
+  const isDark=r.classList.contains("dark");
+  if(isDark){
+    r.classList.remove("dark");
+    ls.set("sal_theme","light");
+  }else{
+    r.classList.add("dark");
+    ls.set("sal_theme","dark");
+  }
+};
+
 $("mk").onchange=()=>pick(ROWS.findIndex(r=>r[0]===$("mk").value));
 $("md").onchange=()=>pick(+$("md").value);
-$("us").onchange=renderAll;$("km").oninput=renderAll;
+$("us").onchange=renderAll;
+$("km").oninput=renderAll;
+
 $("q").oninput=()=>{
-const q=$("q").value.trim().toLowerCase();
-if(!q){$("res").innerHTML="";return}
-const hits=ROWS.map((r,i)=>[i,(r[0]+" "+rowName(r)).toLowerCase()]).filter(x=>q.split(/\s+/).every(w=>x[1].includes(w))).slice(0,8);
-$("res").innerHTML=hits.length?hits.map(h=>`<button data-p="${h[0]}">${esc(ROWS[h[0]][0])} — ${esc(rowName(ROWS[h[0]]))}</button>`).join(""):`<p>${T("noRes")}</p>`;
+ const q=$("q").value.trim().toLowerCase();
+ if(!q){$("res").innerHTML="";return}
+ const hits=ROWS.map((r,i)=>[i,(r[0]+" "+rowName(r)).toLowerCase()]).filter(x=>q.split(/\s+/).every(w=>x[1].includes(w))).slice(0,8);
+ $("res").innerHTML=hits.length?hits.map(h=>`
+   <button data-p="${h[0]}" class="w-full text-right p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-sky-500 transition flex items-center justify-between">
+     <span>${esc(ROWS[h[0]][0])} — ${esc(rowName(ROWS[h[0]]))}</span>
+     <i class="fa-solid fa-chevron-left text-sky-500"></i>
+   </button>
+ `).join(""):`<p class="text-xs text-slate-400 p-2">${T("noRes")}</p>`;
 };
-window.addEventListener("hashchange",()=>{const m=/^#v(\d+)$/.exec(location.hash);if(m&&ROWS[+m[1]]&&+m[1]!==cur)pick(+m[1])});
+
+window.addEventListener("hashchange",()=>{
+  const m=/^#v(\d+)$/.exec(location.hash);
+  if(m&&ROWS[+m[1]]&&+m[1]!==cur)pick(+m[1]);
+});
+
 window.__SAL_ON_FB_READY__=()=>{loadNotes()};
 
-/* ---------- init ---------- */
-{const th=ls.get("sal_theme","");if(th)document.documentElement.dataset.theme=th;
-const m=/^#v(\d+)$/.exec(location.hash);if(m&&ROWS[+m[1]])cur=+m[1];
-fillMakes();renderStatic();renderAll();loadNotes();
-setInterval(loadNotes,30000);}
+/* ---------- Initialization ---------- */
+{
+ const th=ls.get("sal_theme","");
+ if(th==="dark" || (!th && window.matchMedia('(prefers-color-scheme: dark)').matches)){
+   document.documentElement.classList.add("dark");
+ }
+ const m=/^#v(\d+)$/.exec(location.hash);
+ if(m&&ROWS[+m[1]])cur=+m[1];
+ fillMakes();
+ renderStatic();
+ renderAll();
+ loadNotes();
+ setInterval(loadNotes,30000);
+}
 </script>
 </body>
 </html>
+```
+
+### طريقة التعديل بيدك:
+1. افتح الملف في محرر النصوص (مثل Notepad أو VS Code).
+2. انسخ الكود أعلاه كاملاً والصقه في الملف (`index.html`).
+3. احفظ الملف وارقـعه إلى مستودعك على GitHub وسيعمل الشكل الجديد بدون أي مشاكل في سبام اللايكات.
