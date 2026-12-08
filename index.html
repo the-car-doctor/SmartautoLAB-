@@ -1,1507 +1,601 @@
 ﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="author" content="إسماعيل ماهر (ki.ral.89)" />
-<meta name="copyright" content="© 2026 إسماعيل ماهر - ki.ral.89. جميع الحقوق محفوظة." />
-<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
-<title>Smart Auto Lab — إسماعيل ماهر (ki.ral.89)</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="إسماعيل ماهر
+(ki.ral.89)">
+<title>Smart Auto Lab</title>
 <style>
-:root {
---bg: #070b14;
---surface: #0f172a;
---surface-2: #162036;
---text: #f8fafc;
---muted: #94a3b8;
---accent: #38bdf8;
---accent-soft: rgba(56, 189, 248, 0.14);
---ok: #22c55e;
---warn: #f59e0b;
---border: rgba(148, 163, 184, 0.18);
---radius: 16px;
-}
-
-[data-theme="light"] {
---bg: #eef2f7;
---surface: #ffffff;
---surface-2: #f1f5f9;
---text: #0f172a;
---muted: #475569;
---accent: #0284c7;
---accent-soft: rgba(2, 132, 199, 0.12);
---ok: #16a34a;
---warn: #d97706;
---border: rgba(15, 23, 42, 0.12);
-}
-
-* { box-sizing: border-box; }
-body {
-margin: 0;
-font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-background: var(--bg);
-color: var(--text);
-line-height: 1.65;
-}
-
-.wrap {
-max-width: 1300px;
-margin: 0 auto;
-padding: 18px;
-}
-
-.topbar {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: var(--radius);
-padding: 18px 22px;
-display: flex;
-flex-wrap: wrap;
-justify-content: space-between;
-align-items: center;
-gap: 14px;
-margin-bottom: 18px;
-}
-
-.brand-title {
-margin: 0;
-font-size: 1.6rem;
-color: var(--accent);
-}
-
-.brand-sub {
-margin: 4px 0 0;
-color: var(--muted);
-font-size: 0.92rem;
-}
-
-.ig-box {
-display: inline-flex;
-align-items: center;
-gap: 10px;
-background: var(--surface-2);
-border: 1px solid var(--border);
-border-radius: 999px;
-padding: 9px 16px;
-cursor: pointer;
-user-select: none;
-}
-
-.ig-badge {
-width: 24px;
-height: 24px;
-border-radius: 7px;
-display: inline-flex;
-align-items: center;
-justify-content: center;
-color: #fff;
-font-weight: 700;
-font-size: 0.85rem;
-background: linear-gradient(45deg, #f59e0b, #ec4899, #8b5cf6);
-}
-
-.toast {
-font-size: 0.82rem;
-color: var(--ok);
-font-weight: 700;
-min-height: 18px;
-text-align: center;
-margin-top: 4px;
-}
-
-.selector-panel {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: var(--radius);
-padding: 18px;
-margin-bottom: 18px;
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-gap: 14px;
-}
-
-.field label {
-display: block;
-margin-bottom: 6px;
-font-size: 0.86rem;
-color: var(--muted);
-font-weight: 600;
-}
-
-select, input, textarea, button {
-font-family: inherit;
-background: var(--surface-2);
-color: var(--text);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 10px 12px;
-font-size: 0.94rem;
-outline: none;
-}
-
-.field select, .field input {
-width: 100%;
-}
-
-button {
-cursor: pointer;
-transition: 0.18s ease;
-}
-
-button:hover {
-border-color: var(--accent);
-}
-
-button.active {
-background: var(--accent);
-color: #041018;
-border-color: var(--accent);
-font-weight: 700;
-}
-
-.summary-strip {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: var(--radius);
-padding: 14px 18px;
-margin-bottom: 18px;
-display: flex;
-flex-wrap: wrap;
-justify-content: space-between;
-align-items: center;
-gap: 10px;
-}
-
-.chip {
-display: inline-block;
-background: var(--surface-2);
-border: 1px solid var(--border);
-border-radius: 999px;
-padding: 4px 11px;
-font-size: 0.84rem;
-margin-left: 6px;
-margin-top: 4px;
-}
-
-.chip.diag-badge {
-background: rgba(34, 197, 94, 0.14);
-border-color: rgba(34, 197, 94, 0.4);
-color: var(--ok);
-font-weight: 700;
-}
-
-.nav-pages {
-display: flex;
-flex-wrap: wrap;
-gap: 10px;
-margin-bottom: 18px;
-}
-
-.page-section {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: var(--radius);
-padding: 20px;
-margin-bottom: 18px;
-}
-
-.page-section h2, .page-section h3 {
-margin-top: 0;
-color: var(--accent);
-}
-
-.grid-cards {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-gap: 14px;
-}
-
-.info-card {
-background: var(--surface-2);
-border: 1px solid var(--border);
-border-radius: 14px;
-padding: 15px;
-}
-
-.part-box {
-background: var(--surface-2);
-border: 1px solid var(--border);
-border-radius: 14px;
-padding: 14px;
-cursor: pointer;
-}
-
-.part-box:hover {
-border-color: var(--accent);
-}
-
-.part-img-wrap {
-width: 100%;
-height: 145px;
-border-radius: 10px;
-margin-bottom: 10px;
-border: 1px solid var(--border);
-background: var(--surface);
-display: flex;
-align-items: center;
-justify-content: center;
-overflow: hidden;
-padding: 8px;
-}
-
-.part-img-wrap svg {
-width: 100%;
-height: 100%;
-max-width: 190px;
-max-height: 125px;
-}
-
-.part-more {
-margin-top: 10px;
-padding-top: 10px;
-border-top: 1px dashed var(--border);
-font-size: 0.9rem;
-}
-
-.note {
-background: var(--accent-soft);
-border-right: 4px solid var(--accent);
-border-radius: 10px;
-padding: 12px 14px;
-margin-top: 12px;
-font-size: 0.9rem;
-}
-
-.opinion-card {
-background: var(--surface-2);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 12px 14px;
-margin-bottom: 10px;
-}
-
-.hidden { display: none; }
-
-footer {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: var(--radius);
-padding: 16px 20px;
-display: flex;
-flex-wrap: wrap;
-justify-content: space-between;
-align-items: center;
-gap: 12px;
-color: var(--muted);
-font-size: 0.9rem;
-}
+:root{--bg:#eef2f7;--sf:#fff;--sf2:#f1f5f9;--tx:#0f172a;--mu:#475569;--ac:#0369a1;--ok:#15803d;--wn:#b45309;--bd:rgba(15,23,42,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b14;--sf:#0f172a;--sf2:#162036;--tx:#f8fafc;--mu:#94a3b8;--ac:#38bdf8;--ok:#22c55e;--wn:#f59e0b;--bd:rgba(148,163,184,.2)}}
+:root[data-theme="dark"]{--bg:#070b14;--sf:#0f172a;--sf2:#162036;--tx:#f8fafc;--mu:#94a3b8;--ac:#38bdf8;--ok:#22c55e;--wn:#f59e0b;--bd:rgba(148,163,184,.2)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+.w{max-width:1200px;margin:0 auto;padding:14px}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+h1{margin:0;color:var(--ac);font-size:1.5rem}h2,h3{margin:0 0 8px;color:var(--ac)}h3{font-size:1.05rem}
+.sub{margin:2px 0 0;color:var(--mu);font-size:.9rem}
+select,input,button,textarea{font:inherit;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 11px}
+select,input[type=search],input[type=number],input[type=text],textarea{width:100%}
+button{cursor:pointer}button:hover{border-color:var(--ac)}button.on{background:var(--ac);color:var(--bg);font-weight:700}
+label{display:block;font-size:.85rem;color:var(--mu);font-weight:600;margin-bottom:4px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:13px}
+.card p{margin:4px 0}
+.chip{display:inline-block;background:var(--sf2);border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:.82rem;margin:2px}
+.chip.w{color:var(--wn);border-color:var(--wn)}.chip.k{color:var(--ok);border-color:var(--ok)}
+.note{background:var(--sf2);border-inline-start:4px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:.88rem;margin-top:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.hid{display:none}
+.res button{display:block;width:100%;text-align:start;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:start}
+.scroll{overflow-x:auto}
+details{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:10px 13px;margin-bottom:8px}summary{cursor:pointer;font-weight:700}
+.meta{color:var(--mu);font-size:.8rem}
+.act-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.act-row button{padding:5px 10px;font-size:.84rem}
+.replies-box{margin-top:10px;padding-inline-start:12px;border-inline-start:2px solid var(--bd)}
+.reply-item{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin-top:6px}
+.reply-form{margin-top:8px;background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px}
+.reply-form input,.reply-form textarea{margin-top:6px}
+footer{color:var(--mu);font-size:.85rem;text-align:center;padding:8px}
+@media print{.tabs,.top button,#sel{display:none}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="topbar">
-<div>
-<h1 class="brand-title">Smart Auto Lab</h1>
-<p class="brand-sub">مرجع الصيانة، الزيوت، التبريد، القطع، سجل الممشى (History / KM)، التشخيص، والآراء (1980 – 2026)</p>
-</div>
-
-<div>
-<div id="igCopyTop" class="ig-box" title="اضغط لنسخ الاسم فقط">
-<span class="ig-badge">IG</span>
-<span><strong>إسماعيل ماهر</strong> — <code>ki.ral.89</code></span>
-</div>
-<div id="copyNotice" class="toast"></div>
-</div>
-
-<div>
-<button type="button" id="themeBtn">الوضع النهاري / الليلي</button>
-</div>
+<div class="w">
+<header class="box top">
+<div><h1>Smart Auto Lab</h1><p class="sub" id="tag"></p></div>
+<div><button id="bLang"></button> <button id="bTheme"></button></div>
 </header>
-
-<!-- اختيار الشركة، الموديل والفئة، السنة، المنظومة، وماتور الشركة -->
-<section class="selector-panel">
-<div class="field">
-<label for="makeSelect">1. الشركة المصنعة (69 شركة)</label>
-<select id="makeSelect"></select>
-</div>
-
-<div class="field">
-<label for="modelSelect">2. الموديل والفئة</label>
-<select id="modelSelect"></select>
-</div>
-
-<div class="field">
-<label for="yearSelect">3. سنة الصنع (1980 – 2026 حسب توفر الموديل)</label>
-<select id="yearSelect"></select>
-</div>
-
-<div class="field">
-<label for="systemSelect">4. المنظومة</label>
-<select id="systemSelect">
-<option value="gasoline">بنزين (Gasoline)</option>
-<option value="diesel">ديزل (Diesel)</option>
-<option value="hybrid">هايبرد / PHEV (Hybrid)</option>
-<option value="electric">كهربائي (Electric / EV)</option>
-</select>
-</div>
-
-<div class="field">
-<label for="engineSelect">5. محرك الشركة الخاص بالسيارة</label>
-<select id="engineSelect"></select>
-</div>
-
-<div class="field">
-<label for="usageSelect">6. طبيعة الاستخدام</label>
-<select id="usageSelect">
-<option value="normal">عادي</option>
-<option value="severe">شاق / حرارة أو ازدحام أو وقود متغير</option>
-</select>
+<section class="box" id="sel">
+<label for="q" id="lQ"></label>
+<input type="search" id="q" autocomplete="off"><div class="res" id="res"></div>
+<div class="g" style="margin-top:10px">
+<div><label for="mk" id="lMk"></label><select id="mk"></select></div>
+<div><label for="md" id="lMd"></label><select id="md"></select></div>
+<div><label for="us" id="lUs"></label><select id="us"><option value="0"></option><option value="1"></option></select></div>
+<div><label for="km" id="lKm"></label><input type="number" id="km" min="0" max="500000" step="500" value="10000"></div>
 </div>
 </section>
-
-<section class="summary-strip" id="summaryStrip"></section>
-
-<!-- صفحات وأقسام الموقع -->
-<nav class="nav-pages" aria-label="صفحات الموقع">
-<button type="button" class="page-btn active" data-page="catalog">صفحة الكاتالوج (الزيوت، التبريد، القطع)</button>
-<button type="button" class="page-btn" data-page="history">صفحة سجل الممشى (History / KM)</button>
-<button type="button" class="page-btn" data-page="diagnostics">صفحة التشخيص</button>
-<button type="button" class="page-btn" data-page="search">صفحة البحث الذكي</button>
-<button type="button" class="page-btn" data-page="opinions">صفحة الآراء والمجتمع</button>
-<button type="button" class="page-btn" data-page="security">الملكية والحماية</button>
-</nav>
-
-<!-- 1. صفحة الكاتالوج -->
-<section id="page-catalog" class="page-section">
-<h2>الكاتالوج الفني المخصص للسيارة والمحرك والسنة</h2>
-
-<h3>أولاً: الزيوت (زيت الماتور، زيت الجير، زيت البريك)</h3>
-<div class="grid-cards" id="oilsContainer"></div>
-<div class="note">
-ملاحظة: فترات التبديل (مثل 5,000 كم لبعض السيارات/الحالات و10,000 كم لسيارات/حالات أخرى) وسعات الزيت مع الفلتر وبدون فلتر تتكيّف حسب السيارة والمنظومة والمحرك والاستخدام، مع مراجعة الوكيل أو الشركة أو الكراج المختص دائماً.
+<section class="box" id="sum"></section>
+<nav class="tabs" id="tabs"></nav>
+<main>
+<section id="p-svc" class="box"></section>
+<section id="p-flt" class="box hid"></section>
+<section id="p-prt" class="box hid"></section>
+<section id="p-com" class="box hid"></section>
+<section id="p-abt" class="box hid"></section>
+</main>
+<footer>© 2026 إسماعيل ماهر — ki.ral.89 · Smart Auto Lab</footer>
 </div>
 
-<h3 style="margin-top:22px;">ثانياً: منظومة التبريد (الراديتر والإنفيرتر تلقائياً للهايبرد)</h3>
-<div class="grid-cards" id="coolingContainer"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {
+getFirestore,
+collection,
+addDoc,
+getDocs,
+updateDoc,
+doc,
+increment,
+arrayUnion
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-<h3 style="margin-top:22px;">ثالثاً: القطع الاستهلاكية والهيئة الأمامية والخلفية (اضغط على أي قطعة للتفاصيل)</h3>
-<div class="grid-cards" id="partsContainer"></div>
-</section>
+const firebaseConfig = {
+apiKey: "AIzaSyCXe_yclLmaaK0zWJBAmCYIlwykpPar5BY",
+authDomain: "smart-auto-lab.firebaseapp.com",
+projectId: "smart-auto-lab",
+storageBucket: "smart-auto-lab.firebasestorage.app",
+messagingSenderId: "796947945632",
+appId: "1:796947945632:web:7f6404b2ca395cbfc7d1c5",
+measurementId: "G-GNTT5K3KX0"
+};
 
-<!-- 2. صفحة سجل الممشى History / KM -->
-<section id="page-history" class="page-section hidden">
-<h2>سجل الممشى (History / KM: 500 كم – 400,000 كم)</h2>
-<div class="info-card" style="margin-bottom:14px;">
-<label for="kmRange">قراءة العداد: <strong id="kmText">10,000 كم</strong></label>
-<input type="range" id="kmRange" min="500" max="400000" step="500" value="10000" style="width:100%; margin-top:8px;" />
-</div>
-<div id="historyBox"></div>
-</section>
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-<!-- 3. صفحة التشخيص -->
-<section id="page-diagnostics" class="page-section hidden">
-<h2>دليل تشخيص الأعطال (الأساسي + المشاكل المفلترة من تجارب المستخدمين)</h2>
-<div class="grid-cards" id="diagnosticsContainer"></div>
-</section>
+window.__SAL_FB__ = {
+enabled: true,
+async fetchComments() {
+const snap = await getDocs(collection(db, "comments"));
+const items = [];
+snap.forEach((d) => {
+const data = d.data() || {};
+if (typeof data.txt === "string" && data.txt.trim()) {
+items.push({
+id: d.id,
+nick: typeof data.nick === "string" && data.nick.trim() ? data.nick.trim() : "",
+txt: data.txt,
+ts: Number(data.ts) || 0,
+likes: Number(data.likes) || 0,
+replies: Array.isArray(data.replies) ? data.replies : []
+});
+}
+});
+return items.sort((a, b) => (b.likes - a.likes) || (b.ts - a.ts)).slice(0, 200);
+},
+async addComment(item) {
+const ref = await addDoc(collection(db, "comments"), {
+nick: item.nick,
+txt: item.txt,
+ts: item.ts,
+likes: 0,
+replies: []
+});
+return ref.id;
+},
+async likeComment(docId) {
+await updateDoc(doc(db, "comments", docId), {
+likes: increment(1)
+});
+},
+async addReply(docId, replyObj) {
+await updateDoc(doc(db, "comments", docId), {
+replies: arrayUnion(replyObj)
+});
+}
+};
 
-<!-- 4. صفحة البحث الذكي -->
-<section id="page-search" class="page-section hidden">
-<h2>البحث الذكي</h2>
-<input type="text" id="searchBox" placeholder="ابحث عن: حرارة، صرفية بنزين، إنفيرتر، بواجي، مقصات، زيت..." style="width:100%; margin-bottom:14px;" />
-<div id="searchResults"></div>
-</section>
-
-<!-- 5. صفحة الآراء والمجتمع -->
-<section id="page-opinions" class="page-section hidden">
-<h2>الآراء والمجتمع (تعليق مجهول بدون حساب أو كلمة سر)</h2>
-<div class="note" style="margin-top:0; margin-bottom:14px;">
-يتم حفظ التعليقات محلياً في متصفحك (<code>localStorage</code>) لتبقى حتى بعد التحديث. إذا كتبت مشكلة أو عطل مع شرح/حل، يقوم النظام بفلترتها وإضافتها تلقائياً إلى <strong>صفحة التشخيص</strong>، بينما تبقى التعليقات العامة في صفحة الآراء فقط.
-</div>
-<form id="opinionForm" class="selector-panel" style="padding:14px; margin-bottom:14px;">
-<div class="field">
-<label for="opCategory">التصنيف</label>
-<select id="opCategory">
-<option value="رأي وتجربة">رأي وتجربة</option>
-<option value="صيانة وزيوت">صيانة وزيوت</option>
-<option value="قطع وهيئة">قطع وهيئة</option>
-<option value="أعطال">أعطال</option>
-</select>
-</div>
-<div class="field" style="grid-column: 1 / -1;">
-<label for="opInput">اكتب رأيك أو وصف المشكلة والحل (يظهر باسم: مجهول)</label>
-<textarea id="opInput" rows="3" placeholder="مثال: كان عندي تقطيع وحرارة مع صرفية عالية، والحل طلع تنظيف البخاخات وتبديل البواجي..." required></textarea>
-</div>
-<div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-<button type="submit" class="active">إرسال كمجهول</button>
-<span id="opinionStatus" style="font-size:0.86rem; color:var(--ok); font-weight:600;"></span>
-</div>
-</form>
-<div id="opinionsContainer"></div>
-</section>
-
-<!-- 6. صفحة الملكية والحماية -->
-<section id="page-security" class="page-section hidden">
-<h2>الملكية الفكرية وحماية البرنامج</h2>
-<div class="info-card" style="margin-bottom:10px;">
-<strong>الملكية:</strong> هذا المشروع والمنطق والبيانات المجمّعة ملك لـ <strong>إسماعيل ماهر (ki.ral.89)</strong>.
-</div>
-<div class="info-card" style="margin-bottom:10px;">
-<strong>الخصوصية:</strong> لا يوجد تسجيل دخول ولا كلمات سر، ولا تُطلب صلاحيات حساسة من المتصفح، والتعليقات تُخزّن محلياً في متصفح المستخدم.
-</div>
-<div class="note">
-تنويه: ملف HTML/JS الذي يشتغل داخل متصفح الزائر يكون قابلاً للمعاينة في المتصفح ولا يمكن قفله كلياً داخل صفحة ويب عامة. للحماية الأعلى أو مشاركة التعليقات بين جميع الأجهزة، يُفضّل استخدام خادم خلفي أو قاعدة بيانات خارجية.
-</div>
-</section>
-
-<footer>
-<div>Smart Auto Lab — ملك <strong>إسماعيل ماهر</strong> (<code>ki.ral.89</code>) © 2026</div>
-<div id="igCopyFooter" style="cursor:pointer; color:var(--accent);">إسماعيل ماهر | ki.ral.89 (نسخ الاسم فقط)</div>
-</footer>
-</div>
+if (typeof window.__SAL_ON_FB_READY__ === "function") {
+window.__SAL_ON_FB_READY__();
+}
+</script>
 
 <script>
 "use strict";
-
-const STORAGE_KEYS = {
-opinions: "smart_auto_lab_opinions_v1",
-userDiagnostics: "smart_auto_lab_user_diagnostics_v1"
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(_){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+let lang=ls.get("sal_lang","ar");
+const L=a=>a[lang==="ar"?1:0];
+const S={
+tag:["Oils, service intervals, common faults and OBD-II codes for technicians","الزيوت ومواعيد الصيانة والأعطال الشائعة وأكواد OBD-II للفنيين"],
+q:["Quick vehicle search (e.g. 206 1.6, Corolla, K9K)","بحث سريع عن السيارة (مثال: 206 1.6، Corolla، K9K)"],
+mk:["Make","الشركة"],md:["Model / engine","الموديل / المحرك"],us:["Usage","طبيعة الاستعمال"],km:["Odometer (km)","قراءة العدّاد (كم)"],
+normal:["Normal","عادي"],severe:["Severe (heat, traffic, short trips)","شاق (حر، زحمة، مشاوير قصيرة)"],
+svc:["Service","الصيانة"],flt:["Faults & OBD-II","الأعطال وأكواد OBD"],prt:["Parts","القطع"],com:["Comments","التعليقات"],abt:["About & data","عن الموقع والبيانات"],
+theme:["Light / Dark","نهاري / ليلي"],lang:["العربية","English"],
+engine:["Engine","المحرك"],years:["Years","السنوات"],fuel:["Fuel","الوقود"],
+gas:["Gasoline","بنزين"],dsl:["Diesel","ديزل (سولار)"],hyb:["Hybrid","هايبرد"],ev:["Electric","كهربائي"],
+unc:["Estimated – double-check","تقديري – دقّق منيح"],
+oilT:["Engine oil","زيت المكينة"],cap:["Capacity (with filter)","السعة (مع الفلتر)"],grade:["Viscosity","اللزوجة"],every:["Change every","غيّره كل"],
+timing:["Timing drive","نظام التايمنج"],chain:["Chain (inspect for stretch/noise)","جنزير (افحص التمدّد والصوت)"],
+belt:["Belt","سير"],wet:["Wet belt in oil","سير مبلول بالزيت (رطب)"],
+ref:["Reference value – verify against the manual","قيمة مرجعية – تأكد من كتاب الصيانة"],
+sched:["Service schedule at your mileage","جدول الصيانة حسب العدّاد"],item:["Item","البند"],intv:["Interval (km)","كل كم"],next:["Next due at (km)","الموعد الجاي (كم)"],
+yrs:["or time","أو مدة"],
+engFaults:["Common faults for this engine","أعطال شائعة بهالمحرك"],obd:["OBD-II code lookup","بحث بأكواد OBD-II"],obdPh:["e.g. P0300","مثال: P0300"],
+causes:["Likely causes (most likely first)","الأسباب المحتملة (الأقرب أول)"],
+fCheck:["Check / fix","الفحص / الحل"],noF:["No fault entries for this engine yet.","لسا ما في أعطال مسجّلة لهالمحرك."],
+wear:["When to inspect","متى بنفحصها"],sym:["Symptoms","الأعراض"],bad:["Replace when","متى بتتبدّل"],
+comT:["Comments","التعليقات"],
+nickL:["Your nickname","اسمك المستعار"],nickP:["e.g. Abu Al-Sanaa","مثال: أبو الصنعة"],
+comP:["Write your comment","اكتب تعليقك"],add:["Post comment","انشر التعليق"],
+comN:["Everyone can see comments, nicknames, likes, and replies. Sorted from most likes to least. Do not post phone numbers or personal data.","الكل بيشوف التعليقات والأسماء المستعارة واللايكات والردود، والترتيب من الأكثر لايك للأقل. لا تكتب أرقام هاتف أو بيانات شخصية."],
+loadN:["Loading comments…","جاري تحميل التعليقات…"],errN:["Could not load comments. Try again later.","ما قدرت أحمّل التعليقات. جرّب بعد شوي."],
+wait:["Please wait a little before posting again.","استنى شوي قبل ما تنشر تعليق ثاني."],
+like:["Like","لايك"],replyBtn:["Reply","رد"],replyPh:["Write a reply…","اكتب ردك هنا…"],sendReply:["Send reply","إرسال الرد"],
+none:["No comments yet.","لسا ما في تعليقات."],anon:["Anonymous","مجهول"],
+noRes:["No matches","ما في نتائج"],
+disc:["Always confirm against the manufacturer manual or dealer before work.","تأكد دايماً من كتاب الشركة أو الوكيل قبل ما تشتغل."]
 };
+const T=k=>L(S[k]);
 
-// حماية واجهة قدر الإمكان
-document.addEventListener("contextmenu", (e) => e.preventDefault());
-document.addEventListener("keydown", (e) => {
-if (
-(e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) ||
-(e.ctrlKey && e.key.toUpperCase() === "U")
-) {
-e.preventDefault();
-}
-});
-
-function esc(v) {
-const d = document.createElement("div");
-d.textContent = String(v ?? "");
-return d.innerHTML;
-}
-
-function copyNameOnly() {
-const name = "إسماعيل ماهر";
-const notice = document.getElementById("copyNotice");
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(name).catch(() => fallbackCopy(name));
-} else {
-fallbackCopy(name);
-}
-if (notice) {
-notice.textContent = "تم نسخ الاسم فقط: إسماعيل ماهر";
-setTimeout(() => { notice.textContent = ""; }, 2400);
-}
-}
-
-function fallbackCopy(txt) {
-const ta = document.createElement("textarea");
-ta.value = txt;
-ta.style.position = "fixed";
-ta.style.opacity = "0";
-document.body.appendChild(ta);
-ta.select();
-document.execCommand("copy");
-document.body.removeChild(ta);
-}
-
-document.getElementById("igCopyTop").addEventListener("click", copyNameOnly);
-document.getElementById("igCopyFooter").addEventListener("click", copyNameOnly);
-
-document.getElementById("themeBtn").addEventListener("click", () => {
-if (document.documentElement.getAttribute("data-theme") === "light") {
-document.documentElement.removeAttribute("data-theme");
-} else {
-document.documentElement.setAttribute("data-theme", "light");
-}
-});
-
-// رسومات توضيحية مطابقة لكل قطعة من القطع الثمانية
-function getPartSvg(partKey) {
-const map = {
-spark: `
-<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="86" y="10" width="28" height="22" rx="4" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2"/>
-<path d="M84 32H116L112 58H88L84 32Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-<line x1="88" y1="40" x2="112" y2="40" stroke="#38bdf8" stroke-width="2"/>
-<line x1="88" y1="48" x2="112" y2="48" stroke="#38bdf8" stroke-width="2"/>
-<rect x="82" y="58" width="36" height="26" rx="2" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
-<path d="M87 64H113M87 71H113M87 78H113" stroke="#1e293b" stroke-width="2"/>
-<path d="M92 84V98H108V93H98" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="104" cy="96" r="2.5" fill="#f59e0b"/>
-</svg>`,
-pads: `
-<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M35 36C35 28 42 22 50 22H86V94H50C42 94 35 88 35 80V36Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
-<path d="M72 26H86V90H72V26Z" fill="#38bdf8" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5"/>
-<path d="M165 36C165 28 158 22 150 22H114V94H150C158 94 165 88 165 80V36Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
-<path d="M114 26H128V90H114V26Z" fill="#38bdf8" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5"/>
-<circle cx="52" cy="40" r="5" fill="#cbd5e1"/>
-<circle cx="52" cy="76" r="5" fill="#cbd5e1"/>
-<circle cx="148" cy="40" r="5" fill="#cbd5e1"/>
-<circle cx="148" cy="76" r="5" fill="#cbd5e1"/>
-</svg>`,
-rotors: `
-<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="100" cy="60" r="46" fill="#475569" stroke="#cbd5e1" stroke-width="3"/>
-<circle cx="100" cy="60" r="36" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
-<circle cx="100" cy="60" r="22" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-<circle cx="100" cy="60" r="9" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"/>
-<circle cx="100" cy="44" r="2.5" fill="#e2e8f0"/>
-<circle cx="114" cy="54" r="2.5" fill="#e2e8f0"/>
-<circle cx="109" cy="72" r="2.5" fill="#e2e8f0"/>
-<circle cx="91" cy="72" r="2.5" fill="#e2e8f0"/>
-<circle cx="86" cy="54" r="2.5" fill="#e2e8f0"/>
-</svg>`,
-shock: `
-<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="93" y="10" width="14" height="32" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-<rect x="78" y="42" width="44" height="54" rx="6" fill="#334155" stroke="#38bdf8" stroke-width="2.2"/>
-<path d="M74 52L126 58M74 62L126 68M74 72L126 78M74 82L126 88" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-<circle cx="100" cy="105" r="7" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
-</svg>`,
-arm: `
-<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M36 42L148 34L164 62L118 82L44 74L36 42Z" fill="#334155" stroke="#cbd5e1" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="46" cy="48" r="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-<circle cx="52" cy="70" r="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-<circle cx="152" cy="58" r="11" fill="#475569" stroke="#f59e0b" stroke-width="2.5"/>
-<circle cx="152" cy="58" r="4" fill="#e2e8f0"/>
-</svg>`,
-axle: `
-<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="38" cy="60" r="22" fill="#334155" stroke="#38bdf8" stroke-width="2.5"/>
-<circle cx="38" cy="60" r="9" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="60" y="54" width="80" height="12" rx="3" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5"/>
-<rect x="74" y="49" width="14" height="22" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-<rect x="112" y="49" width="14" height="22" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-<circle cx="162" cy="60" r="20" fill="#334155" stroke="#38bdf8" stroke-width="2.5"/>
-<circle cx="162" cy="60" r="8" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
-</svg>`,
-tierod: `
-<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="24" y="50" width="22" height="20" rx="4" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
-<rect x="46" y="47" width="24" height="26" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-<line x1="70" y1="60" x2="146" y2="60" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
-<rect x="102" y="52" width="18" height="16" rx="3" fill="#64748b" stroke="#f59e0b" stroke-width="1.8"/>
-<circle cx="158" cy="60" r="14" fill="#334155" stroke="#38bdf8" stroke-width="2.2"/>
-<line x1="158" y1="74" x2="158" y2="98" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-</svg>`,
-bearing: `
-<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="100" cy="60" r="44" fill="none" stroke="#cbd5e1" stroke-width="9"/>
-<circle cx="100" cy="60" r="22" fill="none" stroke="#38bdf8" stroke-width="8"/>
-<circle cx="100" cy="27" r="5" fill="#f8fafc"/>
-<circle cx="123" cy="37" r="5" fill="#f8fafc"/>
-<circle cx="133" cy="60" r="5" fill="#f8fafc"/>
-<circle cx="123" cy="83" r="5" fill="#f8fafc"/>
-<circle cx="100" cy="93" r="5" fill="#f8fafc"/>
-<circle cx="77" cy="83" r="5" fill="#f8fafc"/>
-<circle cx="67" cy="60" r="5" fill="#f8fafc"/>
-<circle cx="77" cy="37" r="5" fill="#f8fafc"/>
-</svg>`
+/* ---------- data ---------- */
+const G=[10000,5000],P=[8000,5000];
+const E=(n,f,oil,v,tm,o,k,u,nt)=>({n,f,oil,v,tm,o,k,u,nt});
+const ENG={
+zz:E("1ZZ-FE 1.8","gas",4.2,"5W-30 / 0W-20","chain",G,["oilc"]),
+zr:E("2ZR-FE 1.8","gas",4.2,"0W-20","chain",G,["vvt","wp"]),
+zrh:E("2ZR-FXE 1.8 Hybrid","hyb",4.2,"0W-20","chain",G,["inv"]),
+ar:E("2AR-FE 2.5","gas",4.4,"0W-20","chain",G,["wp"]),
+gam:E("Gamma 1.6 (G4FC / GDI)","gas",3.6,"5W-20 / 5W-30","chain",G,["coil","oilc"]),
+nu:E("Nu 2.0 (G4NA)","gas",4.0,"5W-20 / 5W-30","chain",G,["oilc","rod"]),
+tu5:E("TU5JP4 1.6 16V","gas",3.25,"5W-30 / 5W-40","belt",[8000,5000],["coil","belt","thr"]),
+tu3:E("TU3JP 1.4 8V","gas",3.0,"10W-40 / 5W-40","belt",[8000,5000],["belt","thr"]),
+eb2:E("EB2 1.2 PureTech","gas",3.5,"0W-30 / 5W-30 (PSA B71 2312)","wet",[8000,5000],["wetb","oilc"]),
+ep6:E("EP6 1.6 THP","gas",4.25,"5W-30 / 5W-40","chain",[8000,5000],["chn","carb","oilc"]),
+dv6:E("DV6 1.6 HDi","dsl",3.75,"5W-30 (ACEA C2/C3)","belt",[8000,5000],["inj","egr","belt"]),
+k9k:E("K9K 1.5 dCi","dsl",4.5,"5W-30 (RN0720)","belt",[8000,5000],["inj","egr","fly"]),
+k4m:E("K4M 1.6 16V","gas",4.8,"5W-30 / 5W-40","belt",[8000,5000],["coil","belt"]),
+pen:E("3.6 Pentastar V6","gas",5.7,"0W-20 / 5W-20 (MS-6395)","chain",[8000,5000],["fh","lift"]),
+h57:E("5.7 HEMI V8","gas",6.6,"5W-20","chain",[8000,5000],["lift"]),
+h64:E("6.4 HEMI V8","gas",6.6,"0W-40","chain",[7000,5000],["lift"]),
+llt:E("3.6 V6 (LLT/LFX)","gas",5.7,"5W-30 (dexos1)","chain",[8000,5000],["chn"]),
+l86:E("6.2 V8 (L86)","gas",7.6,"0W-20 (dexos1)","chain",[8000,5000],["afm"]),
+tr:E("2TR-FE 2.7","gas",5.6,"5W-30 / 0W-20","chain",G,["oilc"],0,["4Runner (US): 5.8 L","4Runner (أمريكي): 5.8 لتر"]),
+kd:E("1KD-FTV 3.0 D-4D","dsl",7,"5W-30 (C2/C3)","chain",G,["inj","egr"],1,["Some non-official sources list 8.8–9.0 L – verify","بعض المصادر غير الرسمية بتذكر 8.8–9.0 لتر – دقّق"]),
+gr:E("1GR-FE 4.0 V6","gas",6.2,"5W-30 / 0W-20","chain",G,["wp"],0,["Hilux / Fortuner: 5.5 L","هايلكس / فورتشنر: 5.5 لتر"]),
+az:E("2AZ-FE 2.4","gas",4.3,"5W-30 / 0W-20","chain",G,["hg","oilc"],1),
+ur:E("1UR-FE 4.6 V8","gas",6.6,"5W-30 / 0W-20","chain",G,["wp"],1),
+nz:E("1NZ-FE 1.5","gas",3.7,"5W-30 / 0W-20","chain",G,["oilc"],1),
+m20:E("M20A-FKS 2.0","gas",4.4,"0W-16 / 0W-20","chain",G,["carb"],1),
+g2:E("2GR-FE 3.5 V6","gas",5.8,"0W-20","chain",G,["wp"],1),
+u3:E("3UR-FE 5.7 V8","gas",7.5,"0W-20","chain",G,["wp"],1),
+hr:E("HR16DE 1.6","gas",4.2,"5W-30 / 0W-20","chain",G,["coil"],1),
+qr:E("QR25DE 2.5","gas",4.8,"5W-30 / 0W-20","chain",G,["oilc"],1),
+vq:E("VQ40DE 4.0 V6","gas",5.5,"5W-30","chain",G,["wp"],1),
+vk:E("VK56DE 5.6 V8","gas",6.5,"5W-30","chain",G,["wp"],1),
+g4:E("4G15/4G18 1.5-1.6","gas",3.5,"5W-30 / 10W-40","belt",G,["belt"],1),
+b4:E("4B11/4B12 2.0-2.4","gas",4.0,"5W-30 / 0W-20","chain",G,["oilc"],1),
+n4:E("4N15 2.4 DiD (L200)","dsl",7,"5W-30","chain",G,["inj","egr"],1),
+sk:E("Skyactiv-G 2.0","gas",4.3,"0W-20","chain",G,["carb"],1),
+mz:E("MZR 1.6-2.0","gas",4.0,"5W-30 / 0W-20","chain",G,["coil"],1),
+n20:E("N20 2.0 Turbo","gas",5,"5W-30 (LL-01)","chain",P,["chn","coil"],1),
+n52:E("N52 3.0 I6","gas",6.5,"5W-30 / 0W-40","chain",P,["wp","vvt"],1),
+n47:E("N47 2.0 Diesel","dsl",5.2,"5W-30 (LL-04)","chain",P,["chn","egr"],1),
+m271:E("M271 1.8 Turbo","gas",6.5,"5W-30 (MB 229.5)","chain",P,["chn"],1),
+m272:E("M272 3.5 V6","gas",7,"5W-30 (MB 229.5)","chain",P,["chn"],1),
+om651:E("OM651 2.1 CDI","dsl",6.5,"5W-30 (MB 229.51)","chain",P,["inj","egr"],1),
+ea111:E("EA111 1.4 TSI","gas",3.6,"5W-30 (VW 504 00)","chain",P,["chn","oilc"],1),
+ea888:E("EA888 2.0 TSI/TFSI","gas",5.7,"5W-30 (VW 504 00)","chain",P,["chn","oilc","carb"],1),
+ea189:E("EA189 2.0 TDI","dsl",4.3,"5W-30 (VW 507 00)","belt",P,["inj","egr","belt"],1),
+ea211:E("EA211 1.4 TSI / 1.6 MPI","gas",4.0,"5W-30 / 0W-30","belt",P,["coil"],1),
+m96:E("M96/M97 3.2-3.6 Flat-6","gas",9,"0W-40 / 5W-40","chain",P,["ims"],1),
+m48:E("M48 4.8 V8 (Cayenne)","gas",8.5,"0W-40","chain",P,["wp"],1),
+aj:E("AJ133 5.0 V8","gas",8,"5W-20 / 5W-30","chain",P,["chn"],1),
+tdv:E("TDV6 3.0 Diesel","dsl",7,"5W-30","chain",P,["inj","egr"],1),
+w12:E("6.0 W12 Twin-Turbo","gas",9,"5W-40","chain",P,[],1),
+bv8:E("4.0 V8 Twin-Turbo","gas",8,"5W-40","chain",P,[],1),
+mg:E("1.5 VTi-Tech (MG)","gas",4,"5W-30","chain",G,["coil"],1),
+ev:E("EV drive unit","ev",0,"Reducer fluid (per OEM)","ev",[60000,40000],["evc"]),
+dmi:E("DM-i 1.5 Hybrid (BYD)","hyb",3.6,"0W-20","chain",G,["inv"],1),
+dt5:E("Drive-E 2.0 T5","gas",5.2,"0W-20 / 5W-30","chain",P,["oilc"],1),
+d5:E("D5 2.4 Diesel","dsl",5.9,"5W-30 (ACEA C3)","belt",P,["inj","egr","belt"],1),
+l15:E("L15 1.5 (Fit/City)","gas",3.7,"0W-20","chain",G,["coil"],1),
+r18:E("R18 1.8 (Civic)","gas",3.7,"0W-20","chain",G,[],1),
+k24:E("K24 2.4 (CR-V/Accord)","gas",4.4,"0W-20","chain",G,["oilc"],1),
+l15t:E("1.5T (Civic 2016+)","gas",3.7,"0W-20","chain",G,["oilc"],1),
+d4h:E("D4HA 2.0 CRDi","dsl",5.8,"5W-30 (C3)","chain",G,["inj","egr"],1),
+tz:E("Theta II 2.4 (G4KJ / G4KE)","gas",4.5,"5W-20 / 5W-30","chain",G,["rod","oilc"],1),
+g4a:E("G4FA 1.4","gas",3.3,"5W-20 / 5W-30","chain",G,["coil"],1),
+f18:E("F18D4 1.8 (Cruze)","gas",4.5,"5W-30 (dexos1)","belt",P,["belt","wp"],1),
+v53:E("5.3 V8 (L83)","gas",5.7,"0W-20 / 5W-30 (dexos1)","chain",P,["afm"],1),
+fd:E("Duratec 2.0-2.3","gas",4.3,"5W-20 / 5W-30","chain",G,["coil"],1),
+eb:E("1.5/1.6 EcoBoost","gas",4.1,"5W-20 / 5W-30","chain",P,["carb","coil"],1),
+e2:E("2.0 EcoBoost","gas",5.7,"5W-30","chain",P,["carb"],1),
+coy:E("5.0 Coyote V8","gas",7.6,"5W-20 / 5W-30","chain",P,[],1),
+pm:E("2.2/3.2 Duratorq","dsl",7,"5W-30","chain",P,["inj","egr"],1),
+ecot:E("1.4/1.6 Ecotec","gas",4,"5W-30 (dexos2)","chain",P,["coil"],1),
+cdti:E("2.0 CDTI","dsl",5,"5W-30 (dexos2)","chain",P,["inj","egr"],1),
+fb:E("FB20/FB25 Boxer","gas",4.3,"0W-20","chain",G,["oilc"],1),
+ej:E("EJ20/EJ25 Boxer","gas",4.5,"5W-30","belt",G,["hg","belt"],1),
+k12:E("K12/K14 1.2-1.4","gas",3.5,"0W-20 / 5W-30","chain",G,["coil"],1),
+m16:E("M16A 1.6","gas",3.9,"5W-30","chain",G,["coil"],1),
+dh:E("3SZ-VE 1.5 (Daihatsu)","gas",3.6,"5W-30","chain",G,["coil"],1),
+is:E("4JJ1 3.0 (D-Max)","dsl",7,"5W-30 / 10W-30","chain",G,["inj","egr"],1),
+ed:E("3.0 EcoDiesel V6","dsl",6,"5W-30","chain",P,["egr","inj"],1),
+ts:E("2.4 Tigershark","gas",4.7,"0W-20","chain",P,["oilc"],1),
+gl:E("1.5 / 1.8 (Emgrand)","gas",3.6,"5W-30","chain",G,["coil"],1),
+gt:E("1.5T (Coolray)","gas",4,"5W-30","chain",G,["carb"],1),
+cy:E("1.6 / 1.5 (Chery)","gas",3.8,"5W-30","chain",G,["coil"],1),
+ct:E("1.5T / 1.6T (Tiggo 7/8)","gas",4.3,"5W-30","chain",G,["carb"],1),
+cg:E("1.5T Blue Core (Changan)","gas",4,"5W-30","chain",G,["carb"],1)
 };
-return map[partKey] || map.bearing;
-}
-
-// بيانات الشركات الـ 69 مع تركيز موسّع على: Peugeot, Toyota, Hyundai, Kia, Citroën, Renault, Dodge, Cadillac
-const CAR_DATA = [
-{
-make: "Peugeot",
-models: [
-{ name: "106 (XS / XSi / Rallye / Diesel)", startYear: 1991, endYear: 2003 },
-{ name: "205 (XR / GTI / Diesel)", startYear: 1983, endYear: 1998 },
-{ name: "206 (1.1 / 1.4 / 1.6 16V TU5JP4 / RC / HDi)", startYear: 1998, endYear: 2012 },
-{ name: "207 (1.4 / 1.6 VTi / 1.6 THP / 1.6 HDi)", startYear: 2006, endYear: 2014 },
-{ name: "208 / e-208 (1.2 PureTech / Hybrid / EV)", startYear: 2012, endYear: 2026 },
-{ name: "306 (XR / XT / S16 / 1.9 & 2.0 HDi)", startYear: 1993, endYear: 2002 },
-{ name: "307 (1.6 16V / 2.0 / 1.6 & 2.0 HDi)", startYear: 2001, endYear: 2008 },
-{ name: "308 (1.2 PureTech / 1.6 THP / HDi / Hybrid)", startYear: 2007, endYear: 2026 },
-{ name: "405 (GL / SR / GR / Mi16 / Diesel)", startYear: 1987, endYear: 1997 },
-{ name: "508 (1.6 THP / 2.0 HDi / Hybrid / PHEV)", startYear: 2010, endYear: 2026 },
-{ name: "2008 / e-2008 (1.2 PureTech / Hybrid / EV)", startYear: 2013, endYear: 2026 },
-{ name: "3008 / e-3008 (1.6 THP / 1.2 / Hybrid / EV)", startYear: 2009, endYear: 2026 },
-{ name: "5008 / e-5008 (1.6 / 1.2 / Hybrid / EV)", startYear: 2009, endYear: 2026 },
-{ name: "Partner / Rifter (1.6 / 1.2 / HDi / EV)", startYear: 1996, endYear: 2026 }
-]
-},
-{
-make: "Toyota",
-models: [
-{ name: "Corolla (DX / AE86 / E110 / E120 / E140 / E210 1.8 & 2.0)", startYear: 1980, endYear: 2026 },
-{ name: "Corolla Hybrid (1.8L 2ZR-FXE / 2.0L Hybrid)", startYear: 2018, endYear: 2026 },
-{ name: "Camry (V20 / XV10 / XV30 / XV50 / XV70 / XV80)", startYear: 1982, endYear: 2026 },
-{ name: "Camry Hybrid (2.4L / 2.5L A25A-FXS Hybrid)", startYear: 2006, endYear: 2026 },
-{ name: "Prius / Prius Prime (XW10 / XW20 / XW30 / XW50 / XW60 Hybrid)", startYear: 1997, endYear: 2026 },
-{ name: "RAV4 (XA10 / XA20 / XA30 / XA40 / XA50 / XA60)", startYear: 1994, endYear: 2026 },
-{ name: "RAV4 Hybrid / Plug-in Hybrid (2.5L Hybrid / PHEV)", startYear: 2015, endYear: 2026 },
-{ name: "Land Cruiser (J60 / J70 / J80 / J100 / J200 / J300)", startYear: 1980, endYear: 2026 },
-{ name: "Hilux (LN / RN / Vigo / Revo)", startYear: 1980, endYear: 2026 },
-{ name: "Yaris / Yaris Cross Hybrid (1.5 Hybrid)", startYear: 1999, endYear: 2026 },
-{ name: "bZ4X EV", startYear: 2022, endYear: 2026 }
-]
-},
-{
-make: "Hyundai",
-models: [
-{ name: "Accent / Excel / Solaris (X2 / LC / MC / RB / HC)", startYear: 1986, endYear: 2026 },
-{ name: "Elantra / Avante (J1 / XD / HD / MD / AD / CN7)", startYear: 1990, endYear: 2026 },
-{ name: "Sonata (Y2 / EF / NF / YF / LF / DN8)", startYear: 1985, endYear: 2026 },
-{ name: "Sonata Hybrid (2.0 Hybrid / 1.6 Turbo Hybrid)", startYear: 2011, endYear: 2026 },
-{ name: "Tucson (JM / LM / TL / NX4)", startYear: 2004, endYear: 2026 },
-{ name: "Tucson Hybrid / PHEV (1.6 T-GDi Hybrid)", startYear: 2020, endYear: 2026 },
-{ name: "Santa Fe (SM / CM / DM / TM / MX5)", startYear: 2000, endYear: 2026 },
-{ name: "Creta / Kona (1.6 / 2.0 / 1.6 Turbo / Hybrid)", startYear: 2014, endYear: 2026 },
-{ name: "IONIQ 5 / IONIQ 6 EV", startYear: 2021, endYear: 2026 }
-]
-},
-{
-make: "Kia",
-models: [
-{ name: "Pride / Rio (JB / UB / YB)", startYear: 1986, endYear: 2023 },
-{ name: "Cerato / Forte / K3 / K4 (1.6 / 2.0)", startYear: 2003, endYear: 2026 },
-{ name: "Optima / K5 (MG / TF / JF / DL3)", startYear: 2000, endYear: 2026 },
-{ name: "K5 Hybrid (2.0 Hybrid)", startYear: 2011, endYear: 2026 },
-{ name: "Sportage (JE / SL / QL / NQ5)", startYear: 1993, endYear: 2026 },
-{ name: "Sportage Hybrid / PHEV (1.6 T-GDi Hybrid)", startYear: 2021, endYear: 2026 },
-{ name: "Sorento (BL / XM / UM / MQ4)", startYear: 2002, endYear: 2026 },
-{ name: "Seltos / Niro Hybrid (1.6 Hybrid)", startYear: 2016, endYear: 2026 },
-{ name: "EV6 / EV9 EV", startYear: 2021, endYear: 2026 }
-]
-},
-{
-make: "Citroën",
-models: [
-{ name: "AX / Saxo / ZX (1.1 / 1.4 / 1.6 / Diesel)", startYear: 1986, endYear: 2003 },
-{ name: "Xsara / Xsara Picasso (1.6 / 2.0 / HDi)", startYear: 1997, endYear: 2010 },
-{ name: "C3 / ë-C3 (1.2 PureTech / 1.4 / 1.6 / EV)", startYear: 2002, endYear: 2026 },
-{ name: "C4 / ë-C4 (1.6 VTi / 1.2 PureTech / HDi / EV)", startYear: 2004, endYear: 2026 },
-{ name: "C5 / C5 Aircross (1.6 THP / 2.0 HDi / Hybrid)", startYear: 2001, endYear: 2026 },
-{ name: "Berlingo (1.6 / 1.2 PureTech / HDi / EV)", startYear: 1996, endYear: 2026 }
-]
-},
-{
-make: "Renault",
-models: [
-{ name: "19 / Megane (1.4 / 1.6 / 2.0 / dCi / E-Tech)", startYear: 1988, endYear: 2026 },
-{ name: "Clio (1.2 / 1.4 / 1.6 / dCi / E-Tech Hybrid)", startYear: 1990, endYear: 2026 },
-{ name: "Fluence / Symbol / Taliant (1.6 / 1.5 dCi / 1.0 TCe)", startYear: 1999, endYear: 2026 },
-{ name: "Captur / Kadjar / Austral (1.2 / 1.3 TCe / Hybrid)", startYear: 2013, endYear: 2026 },
-{ name: "Koleos (2.0 / 2.5)", startYear: 2007, endYear: 2026 }
-]
-},
-{
-make: "Dodge",
-models: [
-{ name: "Charger (Classic / LX / LD 3.6 V6 / 5.7 HEMI / 6.2 Hellcat)", startYear: 1980, endYear: 2026 },
-{ name: "Challenger (3.6 V6 / 5.7 R/T / 6.4 Scat Pack / 6.2 Hellcat)", startYear: 2008, endYear: 2023 },
-{ name: "Durango (3.6 Pentastar / 5.7 HEMI / 6.4 SRT)", startYear: 1998, endYear: 2026 },
-{ name: "Journey / Nitro (2.4 / 3.6 / 3.7)", startYear: 2007, endYear: 2020 },
-{ name: "Hornet (2.0 Hurricane Turbo / 1.3 PHEV R/T)", startYear: 2023, endYear: 2026 }
-]
-},
-{
-make: "Cadillac",
-models: [
-{ name: "DeVille / Fleetwood / Seville (4.1 / 4.5 / 4.9 / Northstar)", startYear: 1980, endYear: 2005 },
-{ name: "CTS / ATS / CT4 / CT5 (2.0 Turbo / 3.6 V6 / 3.0 TT / Blackwing)", startYear: 2003, endYear: 2026 },
-{ name: "SRX / XT4 / XT5 / XT6 (2.0 Turbo / 3.6 V6)", startYear: 2004, endYear: 2026 },
-{ name: "Escalade / Escalade-V (5.3 / 6.0 / 6.2 V8 / 3.0 Duramax)", startYear: 1999, endYear: 2026 },
-{ name: "Lyriq / Optiq / Escalade IQ (EV)", startYear: 2023, endYear: 2026 }
-]
-}
+const ROWS=[
+["Toyota","Corolla E120/E130",2000,2008,"zz"],["Toyota","Corolla E150/E170/E180",2008,2019,"zr"],["Toyota","Prius XW30",2009,2015,"zrh"],["Toyota","Camry XV50",2011,2017,"ar"],
+["Hyundai","Accent / Verna RB",2010,2017,"gam"],["Hyundai","Elantra AD",2016,2020,"nu"],
+["Kia","Cerato / Forte YD",2012,2018,"gam"],["Kia","Sportage SL",2010,2015,"nu"],
+["Peugeot","206",1998,2012,"tu5"],["Peugeot","206 (1.4)",1998,2010,"tu3"],["Peugeot","207",2006,2014,"ep6"],["Peugeot","208 / 2008",2012,2019,"eb2"],["Peugeot","308 (HDi)",2007,2013,"dv6"],
+["Citroën","Xsara",1997,2010,"tu5"],["Citroën","C3",2010,2016,"eb2"],["Citroën","C4 (HDi)",2004,2018,"dv6"],
+["Renault","Clio / Symbol",2005,2020,"k9k"],["Renault","Megane II / Fluence",2003,2016,"k4m"],
+["Dodge","Charger / Challenger 3.6",2011,2023,"pen"],["Dodge","Charger / Challenger R/T 5.7",2009,2023,"h57"],["Dodge","Challenger / Charger Scat Pack 6.4",2011,2023,"h64"],
+["Cadillac","CTS / SRX 3.6",2008,2015,"llt"],["Cadillac","Escalade 6.2",2015,2020,"l86"],
+["Peugeot","307",2001,2008,"tu5"],["Peugeot","308 THP",2007,2013,"ep6"],["Peugeot","508 / 3008 (1.6 THP)",2010,2018,"ep6"],["Peugeot","3008 / 5008 (1.6 HDi)",2009,2016,"dv6"],["Peugeot","301 (1.2 PureTech)",2014,2020,"eb2"],["Peugeot","301 (1.6 HDi)",2012,2020,"dv6"],
+["Citroën","C4 THP",2008,2015,"ep6"],["Citroën","C-Elysée / Berlingo HDi",2012,2020,"dv6"],
+["Renault","Megane III / Duster dCi",2008,2018,"k9k"],["Renault","Duster 1.6",2010,2018,"k4m"],
+["Toyota","Hilux 2.7",2005,2023,"tr"],["Toyota","Hilux D-4D 3.0",2005,2015,"kd"],["Toyota","Prado / 4Runner 4.0",2009,2023,"gr"],["Toyota","Land Cruiser Prado 2.7",2009,2023,"tr"],["Toyota","Land Cruiser Prado 3.0 D-4D",2003,2015,"kd"],["Toyota","Fortuner 2.7",2005,2023,"tr"],["Toyota","Fortuner 4.0",2005,2023,"gr"],["Toyota","Land Cruiser 200 4.6",2008,2021,"ur"],["Toyota","Camry 2.4 (ACV30/40)",2002,2011,"az"],["Toyota","Avalon / Highlander 3.5",2005,2018,"g2"],["Toyota","Yaris 1.5",2005,2019,"nz"],["Toyota","Corolla E210 2.0",2019,2026,"m20"],["Toyota","RAV4 2.5",2013,2018,"ar"],
+["Lexus","ES350 / RX350",2007,2018,"g2"],["Lexus","LX570 5.7",2008,2021,"u3"],["Lexus","GX460 4.6",2010,2023,"ur"],
+["Nissan","Sunny / Sentra 1.6",2011,2019,"hr"],["Nissan","Altima / X-Trail 2.5",2007,2018,"qr"],["Nissan","Patrol 4.0",2010,2024,"vq"],["Nissan","Patrol 5.6",2010,2024,"vk"],
+["Mitsubishi","Lancer / ASX 1.5-1.6",2008,2020,"g4"],["Mitsubishi","Lancer / Outlander 2.0-2.4",2007,2020,"b4"],["Mitsubishi","L200 2.4 DiD",2015,2023,"n4"],
+["Mazda","Mazda3 / CX-5 Skyactiv",2012,2023,"sk"],["Mazda","Mazda3 / Mazda6 MZR",2004,2013,"mz"],
+["BMW","3 Series N20",2012,2018,"n20"],["BMW","3 / 5 Series N52",2005,2012,"n52"],["BMW","3 / 5 Series N47 Diesel",2007,2014,"n47"],
+["Mercedes-Benz","C200 M271",2002,2014,"m271"],["Mercedes-Benz","E350 M272",2005,2011,"m272"],["Mercedes-Benz","C / E 220 CDI",2009,2018,"om651"],
+["Audi","A3 / A4 2.0 TFSI",2008,2020,"ea888"],["Audi","A3 1.4 TFSI",2013,2020,"ea211"],["Audi","A4 / A6 2.0 TDI",2008,2015,"ea189"],
+["Volkswagen","Golf / Jetta 1.4 TSI",2006,2013,"ea111"],["Volkswagen","Golf VII / Polo 1.4 TSI",2013,2020,"ea211"],["Volkswagen","Golf / Tiguan 2.0 TSI",2008,2020,"ea888"],["Volkswagen","Golf / Passat 2.0 TDI",2008,2015,"ea189"],
+["Skoda","Octavia / Superb 1.4 TSI",2013,2020,"ea211"],["Skoda","Octavia 2.0 TSI",2008,2020,"ea888"],["Skoda","Octavia 2.0 TDI",2008,2015,"ea189"],
+["Porsche","Boxster / 911 (996-997.1)",1997,2008,"m96"],["Porsche","Cayenne 4.8",2007,2017,"m48"],
+["Land Rover","Range Rover Sport / Discovery 5.0",2010,2022,"aj"],["Land Rover","Discovery / Range Rover 3.0 TDV6",2010,2020,"tdv"],
+["Bentley","Continental GT W12",2003,2018,"w12"],["Bentley","Continental GT / Bentayga V8",2012,2024,"bv8"],
+["MG","ZS / MG5 / GT 1.5",2018,2026,"mg"],
+["BYD","Han / Tang / Seal (EV)",2020,2026,"ev"],["BYD","Song Plus / Qin Plus DM-i",2021,2026,"dmi"],
+["Tesla","Model 3 / Y / S / X",2012,2026,"ev"],
+["Volvo","S60 / XC60 / XC90 T5",2014,2020,"dt5"],["Volvo","S60 / V70 D5",2005,2013,"d5"],
+["Honda","Fit / City 1.5",2009,2020,"l15"],["Honda","Civic 1.8",2006,2011,"r18"],["Honda","CR-V / Accord 2.4",2008,2017,"k24"],["Honda","Civic 1.5T",2016,2021,"l15t"],
+["Hyundai","Elantra MD 2.0",2011,2016,"nu"],["Hyundai","Tucson LM 2.4",2010,2013,"tz"],["Hyundai","Tucson LM / TL 2.0 GDI",2014,2021,"nu"],["Hyundai","Santa Fe CM / DM 2.4",2010,2018,"tz"],["Hyundai","Veloster 1.6 GDI",2012,2017,"gam"],["Hyundai","Sonata LF 2.0",2015,2019,"nu"],["Hyundai","Tucson 2.0 CRDi",2010,2018,"d4h"],["Hyundai","Sonata YF 2.4",2010,2014,"tz"],["Hyundai","Accent 1.4",2006,2017,"g4a"],
+["Kia","Soul 2.0",2014,2019,"nu"],["Kia","Sorento 2.4",2010,2020,"tz"],["Kia","Sportage 2.0 CRDi",2010,2020,"d4h"],["Kia","Optima 2.4",2011,2015,"tz"],["Kia","Rio / Pride 1.4",2011,2017,"g4a"],
+["Chevrolet","Cruze 1.8",2009,2016,"f18"],["Chevrolet","Tahoe / Silverado 5.3",2007,2020,"v53"],["Chevrolet","Camaro / Traverse 3.6",2010,2019,"llt"],
+["Ford","Focus / Fusion 2.0",2005,2018,"fd"],["Ford","Focus / Fiesta EcoBoost 1.5-1.6",2012,2020,"eb"],["Ford","Explorer / Edge 2.0 EcoBoost",2013,2022,"e2"],["Ford","Mustang 5.0",2011,2026,"coy"],["Ford","Ranger / Transit 2.2-3.2",2011,2022,"pm"],
+["Opel","Corsa / Astra 1.4-1.6",2006,2019,"ecot"],["Opel","Insignia / Astra 2.0 CDTI",2008,2019,"cdti"],
+["GMC","Sierra / Yukon 5.3",2007,2020,"v53"],["GMC","Yukon Denali 6.2",2015,2020,"l86"],["GMC","Acadia 3.6",2007,2016,"llt"],
+["Subaru","Impreza / Forester / XV 2.0-2.5",2012,2024,"fb"],["Subaru","Forester / Legacy EJ25",2005,2012,"ej"],
+["Suzuki","Swift / Baleno / Ertiga",2010,2024,"k12"],["Suzuki","Vitara / SX4 1.6",2007,2020,"m16"],
+["Daihatsu","Terios / Sirion 1.5",2006,2017,"dh"],
+["Isuzu","D-Max 3.0",2012,2024,"is"],
+["Dodge","Durango 3.6",2011,2026,"pen"],["Dodge","Durango 5.7",2011,2026,"h57"],
+["Jeep","Wrangler / Grand Cherokee 3.6",2012,2026,"pen"],["Jeep","Grand Cherokee 5.7",2011,2021,"h57"],["Jeep","Grand Cherokee 3.0 EcoDiesel",2014,2021,"ed"],["Jeep","Cherokee / Compass 2.4",2014,2023,"ts"],
+["Geely","Emgrand 1.5-1.8",2012,2022,"gl"],["Geely","Coolray 1.5T",2019,2026,"gt"],
+["Chery","Tiggo / Arrizo 1.5-1.6",2012,2022,"cy"],["Chery","Tiggo 7 / 8 Turbo",2019,2026,"ct"],
+["Changan","CS75 / UNI-T 1.5T",2018,2026,"cg"]
 ];
-
-const OTHER_MAKES = [
-"BMW", "Mercedes-Benz", "Volkswagen", "Audi", "Porsche", "Nissan", "Honda", "Mazda",
-"Ford", "Chevrolet", "GMC", "Jeep", "Land Rover", "Lexus", "Skoda", "SEAT / Cupra",
-"Volvo", "Tesla", "BYD", "MG", "Chery", "Geely", "Haval / Great Wall", "Subaru",
-"Mitsubishi", "Suzuki", "Isuzu", "Genesis", "Infiniti", "Acura", "Lincoln",
-"Alfa Romeo", "Fiat", "Opel / Vauxhall", "Mini", "Jaguar", "Maserati", "Ferrari",
-"Lamborghini", "Aston Martin", "Bentley", "Rolls-Royce", "Bugatti", "McLaren",
-"Polestar", "Lucid", "Rivian", "XPeng", "NIO", "Li Auto", "Zeekr", "Changan",
-"GAC / Aion", "Jetour", "Hongqi", "Dacia", "SsangYong / KGM", "Daihatsu", "Ram",
-"Chrysler", "Smart"
-];
-
-OTHER_MAKES.forEach((mName) => {
-CAR_DATA.push({
-make: mName,
-models: [
-{ name: `${mName} Classic / Sedan (1980-1999)`, startYear: 1980, endYear: 1999 },
-{ name: `${mName} Standard / SUV (2000-2019)`, startYear: 2000, endYear: 2019 },
-{ name: `${mName} Modern / Hybrid / EV (2020-2026)`, startYear: 2020, endYear: 2026 }
-]
-});
-});
-
-function getCompanyEnginesForSelection(makeName, modelName, systemType, year) {
-const m = makeName.toLowerCase();
-const mod = modelName.toLowerCase();
-
-if (systemType === "electric") {
-return [
-{
-code: `${makeName} Electric Drive Unit (EV)`,
-oilWithFilter: "لا يوجد زيت محرك (سائل ريديوسر فقط)",
-oilWithoutFilter: "لا يوجد زيت محرك",
-viscosity: "EV Reducer Fluid / ATF خاص بالمحرك الكهربائي",
-brands: ["OEM الشركة الأصلية", "Castrol ON EV", "Shell Spirax S6 EV", "Mobil EV"],
-normalKm: 40000,
-severeKm: 25000
-}
-];
-}
-
-if (systemType === "hybrid") {
-if (m === "toyota" || mod.includes("corolla") || mod.includes("camry") || mod.includes("prius") || mod.includes("rav4") || mod.includes("yaris")) {
-const isNewGen = year >= 2019;
-return [
-{
-code: isNewGen ? "Toyota 1.8L / 2.5L Dynamic Force Hybrid (2ZR-FXE / A25A-FXS)" : "Toyota 1.8L / 2.4L Hybrid (2ZR-FXE / 2AZ-FXE)",
-oilWithFilter: isNewGen ? "4.3 لتر" : "4.2 لتر",
-oilWithoutFilter: isNewGen ? "4.0 لتر" : "3.9 لتر",
-viscosity: isNewGen ? "0W-16 (وبعض الفئات الحديثة 0W-8 / بديل مؤقت 0W-20)" : "0W-20 (بديل مؤقت 5W-20)",
-brands: ["Toyota Genuine / Idemitsu", "Mobil 1 Hybrid", "Eneos X Prime", "Valvoline Hybrid"],
-normalKm: 10000,
-severeKm: 5000
-}
-];
-}
-if (m === "hyundai" || m === "kia") {
-return [
-{
-code: `${makeName} 1.6 GDi / T-GDi HEV & PHEV`,
-oilWithFilter: "4.0 لتر",
-oilWithoutFilter: "3.7 لتر",
-viscosity: "0W-20 (ACEA C2 / API SP)",
-brands: ["Hyundai/Kia Genuine Oil", "Mobil 1", "Shell Helix Ultra", "Liqui Moly Special Tec AA"],
-normalKm: 10000,
-severeKm: 5000
-}
-];
-}
-if (m === "peugeot" || m === "citroën" || m === "renault") {
-return [
-{
-code: `${makeName} 1.2 / 1.6 Hybrid / E-Tech`,
-oilWithFilter: "4.2 لتر",
-oilWithoutFilter: "3.8 لتر",
-viscosity: "0W-20 / 5W-30 (حسب مواصفة الصانع)",
-brands: ["Total Quartz", "Castrol", "Motul Hybrid", "Shell Helix"],
-normalKm: 10000,
-severeKm: 5000
-}
-];
-}
-return [
-{
-code: `${makeName} Hybrid System Engine`,
-oilWithFilter: "4.2 لتر",
-oilWithoutFilter: "3.8 لتر",
-viscosity: "0W-20 / 5W-30 Hybrid",
-brands: ["OEM الشركة الأصلية", "Mobil 1 Hybrid", "Shell Helix Ultra", "Motul Hybrid"],
-normalKm: 10000,
-severeKm: 5000
-}
-];
-}
-
-if (systemType === "diesel") {
-if (m === "peugeot" || m === "citroën") {
-return [
-{
-code: `${makeName} 1.6 HDi / BlueHDi (DV6)`,
-oilWithFilter: "3.8 لتر",
-oilWithoutFilter: "3.5 لتر",
-viscosity: "5W-30 (Quartz Ineo ECS / ACEA C2)",
-brands: ["Total Quartz Ineo ECS", "Mobil 1 ESP", "Shell Helix HX8 ECT", "Liqui Moly Top Tec 4300"],
-normalKm: 8000,
-severeKm: 5000
-},
-{
-code: `${makeName} 2.0 HDi / BlueHDi (DW10)`,
-oilWithFilter: "5.2 لتر",
-oilWithoutFilter: "4.7 لتر",
-viscosity: "5W-30 (ACEA C2 / C3)",
-brands: ["Total Quartz Ineo ECS", "Motul 8100 Eco-clean", "Castrol Magnatec Diesel", "Liqui Moly Top Tec 4200"],
-normalKm: 8000,
-severeKm: 5000
-}
-];
-}
-if (m === "renault") {
-return [
-{
-code: "Renault 1.5 dCi (K9K) / 1.6 dCi",
-oilWithFilter: "4.5 لتر",
-oilWithoutFilter: "4.1 لتر",
-viscosity: "5W-30 (RN0720 / ACEA C4)",
-brands: ["Elf Evolution Full-Tech FE", "Motul 8100", "Total Quartz", "Castrol GTX"],
-normalKm: 8000,
-severeKm: 5000
-}
-];
-}
-if (m === "cadillac" || mod.includes("escalade")) {
-return [
-{
-code: "GM 3.0L Duramax Turbo-Diesel (LM2 / LZ0)",
-oilWithFilter: "6.6 لتر",
-oilWithoutFilter: "6.0 لتر",
-viscosity: "0W-20 DexosD",
-brands: ["ACDelco DexosD", "Mobil 1 ESP", "Liqui Moly Top Tec", "Valvoline"],
-normalKm: 8000,
-severeKm: 5000
-}
-];
-}
-return [
-{
-code: `${makeName} Turbo Diesel Engine`,
-oilWithFilter: "5.5 لتر",
-oilWithoutFilter: "5.0 لتر",
-viscosity: "5W-30 / 5W-40 Diesel",
-brands: ["OEM الشركة الأصلية", "Mobil 1 ESP / Delvac", "Shell Helix / Rimula", "Total Quartz"],
-normalKm: 8000,
-severeKm: 5000
-}
-];
-}
-
-if (m === "peugeot") {
-if (mod.includes("206")) {
-return [
-{
-code: "PSA TU5JP4 1.6L 16V (110 HP)",
-oilWithFilter: "4.0 لتر",
-oilWithoutFilter: "3.5 لتر",
-viscosity: "5W-40 / 5W-30",
-brands: ["Total Quartz 9000", "Mobil 1", "Castrol EDGE", "Liqui Moly Leichtlauf"],
-normalKm: 8000,
-severeKm: 5000
-},
-{
-code: "PSA TU3JP 1.4L 8V (75 HP)",
-oilWithFilter: "3.0 لتر",
-oilWithoutFilter: "2.7 لتر",
-viscosity: "10W-40 / 5W-40",
-brands: ["Total Quartz 7000 / 9000", "Shell Helix HX7", "Mobil Super 2000", "Liqui Moly MoS2"],
-normalKm: 7000,
-severeKm: 5000
-}
-];
-}
-return [
-{
-code: "Peugeot 1.2 PureTech / 1.6 THP / 1.6 VTi",
-oilWithFilter: "4.2 لتر",
-oilWithoutFilter: "3.8 لتر",
-viscosity: year >= 2016 ? "0W-20 / 5W-30 (حسب الفئة)" : "5W-30 / 5W-40",
-brands: ["Total Quartz Ineo First", "Mobil 1", "Motul 8100", "Castrol EDGE"],
-normalKm: 8000,
-severeKm: 5000
-}
-];
-}
-
-if (m === "toyota") {
-const modernGas = year >= 2019;
-return [
-{
-code: modernGas ? "Toyota 2.0L Dynamic Force / 2.5L Gas" : "Toyota 1.6L / 1.8L / 2.0L / 2.4L Gas",
-oilWithFilter: modernGas ? "4.3 لتر" : "4.2 لتر",
-oilWithoutFilter: modernGas ? "4.0 لتر" : "3.8 لتر",
-viscosity: modernGas ? "0W-16 / 0W-20 (وبعض فئات 2023+ 0W-8)" : "5W-30 / 0W-20 حسب الموديل والسنة",
-brands: ["Toyota Genuine Oil", "Mobil 1", "Castrol EDGE", "Liqui Moly Special Tec AA"],
-normalKm: 10000,
-severeKm: 5000
-},
-{
-code: "Toyota V6 / Land Cruiser / Hilux Gas Engine",
-oilWithFilter: "6.2 لتر",
-oilWithoutFilter: "5.7 لتر",
-viscosity: "5W-30 / 0W-20 حسب المحرك",
-brands: ["Toyota Genuine Oil", "Mobil 1", "Castrol EDGE", "Shell Helix Ultra"],
-normalKm: 8000,
-severeKm: 5000
-}
-];
-}
-
-if (m === "hyundai" || m === "kia") {
-return [
-{
-code: `${makeName} 1.6 / 2.0 MPI & GDi / T-GDi`,
-oilWithFilter: "4.0 لتر",
-oilWithoutFilter: "3.6 لتر",
-viscosity: year >= 2018 ? "0W-20 / 5W-30 (حسب الفئة والمحرك)" : "5W-30 / 5W-40",
-brands: ["Hyundai/Kia Genuine Oil", "Mobil 1", "Shell Helix Ultra", "Liqui Moly"],
-normalKm: 8000,
-severeKm: 5000
-}
-];
-}
-
-if (m === "citroën") {
-return [
-{
-code: "Citroën 1.2 PureTech / 1.6 VTi / 1.6 THP",
-oilWithFilter: "4.0 لتر",
-oilWithoutFilter: "3.6 لتر",
-viscosity: "5W-30 / 0W-20 (حسب المحرك والسنة)",
-brands: ["Total Quartz", "Mobil 1", "Motul 8100", "Castrol EDGE"],
-normalKm: 8000,
-severeKm: 5000
-}
-];
-}
-
-if (m === "renault") {
-return [
-{
-code: "Renault 1.6 16V / 1.2 & 1.3 TCe",
-oilWithFilter: "4.8 لتر",
-oilWithoutFilter: "4.4 لتر",
-viscosity: "5W-30 / 5W-40 (RN0700 / RN0710)",
-brands: ["Elf Evolution", "Castrol GTX", "Mobil 1", "Motul 8100"],
-normalKm: 8000,
-severeKm: 5000
-}
-];
-}
-
-if (m === "dodge") {
-return [
-{
-code: "Dodge 3.6L Pentastar V6 / 2.0L Hurricane Turbo",
-oilWithFilter: "5.6 لتر",
-oilWithoutFilter: "5.1 لتر",
-viscosity: "0W-20 (MS-6395) / 5W-30 حسب الفئة",
-brands: ["Mopar MAXPRO", "Mobil 1", "Pennzoil Platinum", "Valvoline"],
-normalKm: 8000,
-severeKm: 5000
-},
-{
-code: "Dodge 5.7L / 6.4L HEMI V8",
-oilWithFilter: "6.6 لتر",
-oilWithoutFilter: "6.0 لتر",
-viscosity: "5W-20 (5.7L) / 0W-40 (6.4L SRT)",
-brands: ["Pennzoil Ultra Platinum", "Mobil 1", "Mopar", "Liqui Moly"],
-normalKm: 7000,
-severeKm: 5000
-}
-];
-}
-
-if (m === "cadillac") {
-return [
-{
-code: "Cadillac 2.0L Turbo / 3.6L V6 / 6.2L V8",
-oilWithFilter: "5.7 لتر",
-oilWithoutFilter: "5.2 لتر",
-viscosity: "0W-20 Dexos1 (2.0T/6.2L) / 5W-30 Dexos1 (3.6L V6) / 0W-40 DexosR (V/Blackwing)",
-brands: ["ACDelco Dexos1 / DexosR", "Mobil 1", "Liqui Moly", "Motul"],
-normalKm: 8000,
-severeKm: 5000
-}
-];
-}
-
-return [
-{
-code: `${makeName} Standard Gasoline Engine`,
-oilWithFilter: "4.2 لتر",
-oilWithoutFilter: "3.8 لتر",
-viscosity: "5W-30 / 5W-40 حسب مواصفة الصانع",
-brands: ["OEM الشركة الأصلية", "Mobil 1", "Castrol EDGE", "Liqui Moly"],
-normalKm: 8000,
-severeKm: 5000
-}
-];
-}
-
-const PARTS_CATALOG = [
-{
-partKey: "spark",
-name: "البواجي / شمعات الإشعال (Spark Plugs)",
-brands4: "1) أصلية (OEM الشركة) — 2) NGK — 3) Denso — 4) Bosch",
-inspect: "كل 20,000 – 30,000 كم أو عند تقطيع/تفتفة.",
-soundSymptom: "تفتفة ورجّة في المحرك، تأخر التشغيل، وزيادة صرفية البنزين.",
-badCondition: "تآكل القطب، تشقق العازل، أو تراكم زيت/كربون كثيف."
-},
-{
-partKey: "pads",
-name: "تيل الفرامل الأمامي والخلفي (Brake Pads)",
-brands4: "1) أصلية (OEM الشركة) — 2) Bosch — 3) Brembo — 4) TRW",
-inspect: "كل 10,000 – 15,000 كم أو مع تبديل الزيت.",
-soundSymptom: "صفير حاد عند الكبح أو حكة معدنية عند وصولها للنهاية.",
-badCondition: "وصول البطانة لحد التآكل أو تشقق/انفصال المادة الاحتكاكية."
-},
-{
-partKey: "rotors",
-name: "هوبات / أقراص الفرامل (Brake Rotors)",
-brands4: "1) أصلية (OEM الشركة) — 2) Brembo — 3) ATE — 4) Zimmermann",
-inspect: "عند تبديل التيل أو ظهور رجّة أثناء الكبح.",
-soundSymptom: "نفضة/رجّة في المقود أو دواسة الفرامل عند الفرملة من سرعات متوسطة.",
-badCondition: "اعوجاج، شقوق حرارية، أو نزول السماكة عن الحد المسموح."
-},
-{
-partKey: "shock",
-name: "المساعدات الأمامية والخلفية (Shock Absorbers)",
-brands4: "1) أصلية (OEM الشركة) — 2) KYB — 3) Sachs — 4) Bilstein",
-inspect: "كل 25,000 كم أو بعد المطبات القاسية.",
-soundSymptom: "خبطة مكتومة فوق المطبات، ارتداد متكرر للسيارة، أو ميلان زائد في المنعطفات.",
-badCondition: "تهريب زيت على جسم المساعد أو ضعف التخميد."
-},
-{
-partKey: "arm",
-name: "المقصات / الكفات الأمامية والخلفية (Control Arms)",
-brands4: "1) أصلية (OEM الشركة) — 2) Lemförder — 3) Meyle — 4) CTR",
-inspect: "كل 20,000 كم أو عند سماع أصوات في الهيئة.",
-soundSymptom: "طقطقة أو خبطة عند المطبات أو الفرملة أو الانطلاق، وعدم ثبات على الطريق.",
-badCondition: "تلف الجلب (البوشات) أو الجوزة أو وجود خلوص/التواء."
-},
-{
-partKey: "axle",
-name: "الأكواع / العكوس (CV Axles & Joints)",
-brands4: "1) أصلية (OEM الشركة) — 2) GKN Lobro — 3) SKF — 4) NTN",
-inspect: "كل 15,000 – 20,000 كم وفحص جلد الأكواع دورياً.",
-soundSymptom: "طقطقة متتالية عند لف المقود بالكامل أثناء المشي أو التسارع.",
-badCondition: "تمزق الجلدة وخروج الشحم أو وجود خلوص في الكوع."
-},
-{
-partKey: "tierod",
-name: "أذرعة الدركسون والجوزات والربلات (Tie Rods & Ball Joints)",
-brands4: "1) أصلية (OEM الشركة) — 2) Lemförder — 3) CTR — 4) Febi Bilstein",
-inspect: "كل 15,000 كم أو عند ضبط الميزان.",
-soundSymptom: "طقة عند لف المقود في المكان أو فوق الحفر، وفراغ في المقود.",
-badCondition: "وجود بوش/خلوص عند الفحص أو تآكل غير متساوٍ للإطارات."
-},
-{
-partKey: "bearing",
-name: "الرولمان بلي / محامل العجلات (Wheel Bearings)",
-brands4: "1) أصلية (OEM الشركة) — 2) SKF — 3) FAG — 4) Timken",
-inspect: "كل 30,000 كم أو عند ظهور صوت أزيز.",
-soundSymptom: "صوت أزيز أو طنين مستمر يزداد مع السرعة ويتغير عند الالتفاف.",
-badCondition: "خشونة أو بوش في المحمل أو ارتفاع حرارة الصرة."
-}
-];
-
-const BASE_DIAGNOSTICS = [
-{ title: "ارتفاع الحرارة", detail: "نقص سائل التبريد، ثرموستات عالق، رديتر متسخ/مسدود، طرمبة مياه، مراوح أو حساس حرارة، أو تسريب في الخراطيم/الغطاء.", isCommunity: false },
-{ title: "صرفية البنزين العالية", detail: "بواجي مستهلكة، فلتر هواء/وقود متسخ، حساس MAF/MAP أو O2، ضغط إطارات منخفض، أو مشاكل بخاخات/احتراق.", isCommunity: false },
-{ title: "تقطيع وتفتفة المحرك", detail: "بواجي أو كويلات إشعال، ضعف ضغط وقود، تسريب هواء بعد الفلتر، أو مشكلة في البخاخات.", isCommunity: false },
-{ title: "ضعف العزم", detail: "انسداد فلتر هواء أو وقود أو دبة التلوث، مشكلة تيربو/ضغط وقود، أو دخول المنظومة في وضع الحماية.", isCommunity: false },
-{ title: "أصوات الهيئة الأمامية والخلفية", detail: "تلف جلب المقصات، الجوزات، أذرعة الدركسون، الأكواع، المساعدات، أو الرولمان بلي.", isCommunity: false },
-{ title: "أعطال وملاحظات الهايبرد والإنفيرتر", detail: "اتساخ فلتر تبريد البطارية، نقص سائل تبريد الإنفيرتر، أو ضعف حزمة البطارية الهجينة.", isCommunity: false }
-];
-
-const DEFAULT_OPINIONS = [
-{ cat: "صيانة وزيوت", text: "تبديل الزيت في وقته حسب نوع المحرك وحرارة الجو يفرق كثير في عمر الماتور.", addedToDiag: false },
-{ cat: "قطع وهيئة", text: "فحص المقصات والأكواع وتيل الفرامل بانتظام يمنع الأعطال الكبيرة والغالية.", addedToDiag: false }
-];
-
-function loadJsonStorage(key, fallback) {
-try {
-const raw = localStorage.getItem(key);
-if (!raw) return fallback;
-const parsed = JSON.parse(raw);
-return Array.isArray(parsed) ? parsed : fallback;
-} catch (_) {
-return fallback;
-}
-}
-
-function saveJsonStorage(key, val) {
-try {
-localStorage.setItem(key, JSON.stringify(val));
-} catch (_) {}
-}
-
-let opinionsData = loadJsonStorage(STORAGE_KEYS.opinions, DEFAULT_OPINIONS);
-let userDiagnosticsData = loadJsonStorage(STORAGE_KEYS.userDiagnostics, []);
-
-// فلترة ذكية لتحديد ما إذا كان التعليق يمثل مشكلة/عطل مع حل أو ملاحظة تقنية لتضاف للتشخيص
-function evaluateDiagnosticComment(cat, text) {
-const clean = text.trim();
-const lower = clean.toLowerCase();
-if (clean.length < 12) return null;
-
-const faultKeywords = [
-"مشكلة", "عطل", "خراب", "خربان", "تقطيع", "تفتفة", "حرارة", "سخونة", "صرفية",
-"صوت", "طقطقة", "أزيز", "طنين", "رجة", "نفضة", "ضعف عزم", "عزم", "تهريب",
-"إنفيرتر", "بطارية", "هايبرد", "جير", "قير", "بريك", "فرامل", "بواجي", "كويل",
-"بخاخ", "حساس", "راديتر", "ثرموستات", "مقص", "كوع", "مساعد", "رولمان", "دخان",
-"لمبة", "تأخير تشغيل", "يطفئ", "ينتفض"
-];
-
-const solutionKeywords = [
-"الحل", "حليتها", "انحلت", "صلحت", "إصلاح", "بدلت", "غيرت", "تبديل", "تغيير",
-"نظفت", "تنظيف", "فحصت", "طلع من", "السبب", "ضبط", "برمجة", "شحن", "تعبئة"
-];
-
-const hasFault = faultKeywords.some((k) => lower.includes(k));
-const hasSolutionOrDetail = solutionKeywords.some((k) => lower.includes(k)) || clean.length >= 28;
-
-if (cat === "أعطال" && (hasFault || clean.length >= 16)) {
-return {
-title: `مشكلة مجتمعية: ${clean.slice(0, 48)}${clean.length > 48 ? "..." : ""}`,
-detail: clean,
-isCommunity: true
+const F={
+oilc:[["Oil consumption","المكينة بتشرب زيت"],["Worn piston rings / PCV. Check level between changes, inspect PCV, compression and leak-down test.","رنجات (حلقات) المكبس مأكولة أو مشكلة بالـPCV. تابع مستوى الزيت بين التغييرات، افحص الـPCV، وسوّي فحص كمبرشن وتسريب الأسطوانات."]],
+vvt:[["VVT-i oil leak / rattle","تسريب أو صوت الـVVT"],["Leak at VVT cover/valve, cold-start rattle. Check oil level, replace VVT gasket or valve.","تسريب من غطاء أو صمام الـVVT وصوت وهي باردة. افحص الزيت وبدّل الجوان أو الصمام."]],
+wp:[["Water pump seep","تسريب طرمبة الميّ"],["Pink/white crust at pump, slow coolant loss. Pressure-test cooling system, replace pump with thermostat.","أثر ملح أو لون وردي حوالين الطرمبة ونقص ميّ شوي شوي. سوّي فحص ضغط لدورة التبريد وبدّل الطرمبة مع الثرموستات."]],
+inv:[["Inverter / battery cooling","تبريد الإنفيرتر والبطارية"],["Hybrid warning light or reduced power. Check inverter coolant level and pump, clean battery cooling filter.","لمبة هايبرد أو ضعف بالقوة. افحص مستوى سائل الإنفيرتر والمضخة ونظّف فلتر تبريد البطارية."]],
+coil:[["Ignition coil / spark plug failure","عطل بوبينة أو بوجيهات"],["Misfire (P030x), rough idle, fuel use up. Swap coils between cylinders to confirm; replace plugs.","تقطيع (P030x)، المكينة مش ثابتة، واستهلاك بنزين عالي. بدّل البوبينات بين الأسطوانات للتأكد وغيّر البوجيهات."]],
+belt:[["Timing belt overdue","تأخر تبديل سير التايمنج"],["Belt failure can bend valves. Replace belt, tensioner, idler and water pump as a kit by interval.","إذا قطع السير بتنكسر الصمامات. بدّل السير والشداد والبكرة وطرمبة الميّ كطقم حسب الفترة."]],
+thr:[["Throttle body / idle issues","الثروتل ومشاكل ثبات الدوران"],["Hunting idle or stalling. Clean throttle body, check air leaks and coolant hoses.","الدوران بيطلع وبينزل أو المكينة بتطفي. نظّف الثروتل وافحص تسريب الهوا وخراطيم الميّ."]],
+wetb:[["Wet belt degradation","تفتّت السير الرطب"],["Belt debris can clog oil pickup and cause low oil pressure. Use correct oil, shorter intervals, inspect belt via oil filler.","فتافيت السير ممكن تسدّ شفّاط الزيت وتنزّل ضغط الزيت. استعمل الزيت المناسب وقصّر الفترات وافحص السير من فتحة الزيت."]],
+chn:[["Timing chain stretch","تمدّد جنزير التايمنج"],["Rattle at start, cam/crank correlation codes. Measure stretch with scan tool; replace chain set and tensioner.","صوت وقت التشغيل وأكواد ارتباط الكام والكرنك. قيس التمدّد بجهاز الفحص وبدّل طقم الجنزير والشداد."]],
+carb:[["Intake carbon build-up","كربون بمجرى السحب"],["Direct injection deposits, misfire and power loss. Walnut-blast or chemical cleaning.","ترسّبات الحقن المباشر وتقطيع وضعف عزم. تنظيف بالقشور أو بالكيماويات."]],
+inj:[["Injector / seal leaks","تسريب البخاخات وأحواضها"],["Hard start, diesel smell, oil dilution. Check injector return flow and seals.","صعوبة بالتشغيل وريحة ديزل والزيت بيخفّ. افحص رجعة البخاخات والأحواض."]],
+egr:[["EGR / DPF clogging","انسداد الـEGR / فلتر الجسيمات"],["Limp mode, smoke, regen failures. Clean/replace EGR, check DPF pressure, run forced regen.","السيارة بتدخل وضع الحماية ودخان وفشل التجديد. نظّف أو بدّل الـEGR وافحص ضغط الـDPF وسوّي تجديد إجباري."]],
+fly:[["Dual-mass flywheel wear","تآكل الفولان المزدوج"],["Judder on start/stop and clutch noise. Replace clutch kit with flywheel.","هزّة وقت الإقلاع وصوت من الدبرياج. بدّل طقم الدبرياج مع الفولان."]],
+fh:[["Oil filter housing leak","تسريب قاعدة الفلتر"],["Oil seep near filter cooler, low oil. Replace housing gasket/cooler.","زيت بيعرق حوالين كولر الفلتر ونقص زيت. بدّل جوان أو كولر القاعدة."]],
+lift:[["Lifter tick / MDS","تكتكة الروافع / MDS"],["Ticking and misfire on some cylinders. Use correct oil, replace lifters and camshaft if worn.","تكتكة وتقطيع بأسطوانات معينة. استعمل الزيت الصحيح وبدّل الروافع والكام إذا مأكولين."]],
+afm:[["AFM lifter failure","عطل روافع AFM"],["Misfire on deactivating cylinders. Replace lifters; consider AFM delete tune.","تقطيع وقت ما بتنطفي الأسطوانات. بدّل الروافع."]],
+ims:[["IMS bearing failure","عطل رولمان IMS"],["Sudden catastrophic engine failure risk on older flat-sixes. Inspect/replace IMS bearing during clutch or major service.","خطر عطل كبير ومفاجئ بالمكينة في بعض المحركات القديمة. افحص أو بدّل رولمان IMS وقت شغل الدبرياج أو الصيانة الكبيرة."]],
+rod:[["Rod bearing wear / knock","تآكل بوش البيلا (الشاتون)"],["Knock under load, oil pressure drop, metal in oil. Reported on Hyundai/Kia Theta II, Nu and Gamma GDI engines; check recalls and service campaigns (knock-sensor software), change oil on time, stop driving if knocking.","طرق تحت الحمل ونزول ضغط الزيت وبرادة بالزيت. موثّق بمحركات هيونداي/كيا Theta II وNu وGamma GDI؛ راجع حملات الاستدعاء والتحديث البرمجي (حساس الطرق) وغيّر الزيت بوقته ووقّف السيارة إذا في طرق."]],
+hg:[["Head gasket seepage","تسريب جوان الراس"],["Coolant loss, overheating, bubbles in reservoir. Pressure test, combustion-gas test, resurface head.","نقص ميّ وتسخين وفقاعات بخزان الرديتر. فحص ضغط وفحص غازات الاحتراق وتسوية الراس."]],
+evc:[["EV battery / thermal faults","أعطال بطارية وتبريد السيارة الكهربائية"],["Charging derate, coolant loss, isolation fault. Scan HV system, check coolant and pump; HV work needs trained staff.","نزول بسرعة الشحن أو نقص سائل أو عطل عزل. افحص بجهاز الفحص وتأكد من السائل والمضخة؛ شغل الجهد العالي بدّه فني مدرّب."]]
 };
-}
-
-if (hasFault && hasSolutionOrDetail) {
-return {
-title: `تجربة عطل وحل: ${clean.slice(0, 48)}${clean.length > 48 ? "..." : ""}`,
-detail: clean,
-isCommunity: true
-};
-}
-
-return null;
-}
-
-function getAllDiagnostics() {
-return [...BASE_DIAGNOSTICS, ...userDiagnosticsData];
-}
-
-const makeSelect = document.getElementById("makeSelect");
-const modelSelect = document.getElementById("modelSelect");
-const yearSelect = document.getElementById("yearSelect");
-const systemSelect = document.getElementById("systemSelect");
-const engineSelect = document.getElementById("engineSelect");
-const usageSelect = document.getElementById("usageSelect");
-
-CAR_DATA.forEach((item, idx) => {
-const op = document.createElement("option");
-op.value = idx;
-op.textContent = `${idx + 1}. ${item.make}`;
-makeSelect.appendChild(op);
-});
-
-function fillModels() {
-const makeObj = CAR_DATA[Number(makeSelect.value) || 0];
-modelSelect.innerHTML = "";
-makeObj.models.forEach((m, idx) => {
-const op = document.createElement("option");
-op.value = idx;
-op.textContent = `${m.name} (${m.startYear}-${m.endYear})`;
-modelSelect.appendChild(op);
-});
-fillYears();
-}
-
-function fillYears() {
-const makeObj = CAR_DATA[Number(makeSelect.value) || 0];
-const modObj = makeObj.models[Number(modelSelect.value) || 0];
-yearSelect.innerHTML = "";
-for (let y = modObj.endYear; y >= modObj.startYear; y--) {
-const op = document.createElement("option");
-op.value = y;
-op.textContent = String(y);
-yearSelect.appendChild(op);
-}
-fillEngines();
-}
-
-function fillEngines() {
-const makeObj = CAR_DATA[Number(makeSelect.value) || 0];
-const modObj = makeObj.models[Number(modelSelect.value) || 0];
-const year = Number(yearSelect.value) || modObj.endYear;
-const sys = systemSelect.value;
-const list = getCompanyEnginesForSelection(makeObj.make, modObj.name, sys, year);
-engineSelect.innerHTML = "";
-list.forEach((e, idx) => {
-const op = document.createElement("option");
-op.value = idx;
-op.textContent = e.code;
-engineSelect.appendChild(op);
-});
-}
-
-function getState() {
-const makeObj = CAR_DATA[Number(makeSelect.value) || 0];
-const modObj = makeObj.models[Number(modelSelect.value) || 0];
-const year = Number(yearSelect.value) || modObj.endYear;
-const sys = systemSelect.value;
-const engines = getCompanyEnginesForSelection(makeObj.make, modObj.name, sys, year);
-const eng = engines[Number(engineSelect.value) || 0] || engines[0];
-const usage = usageSelect.value;
-const oilInterval = usage === "severe" ? eng.severeKm : eng.normalKm;
-return { make: makeObj.make, model: modObj.name, year, sys, eng, usage, oilInterval };
-}
-
-function renderDiagnostics() {
-const allDiag = getAllDiagnostics();
-document.getElementById("diagnosticsContainer").innerHTML = allDiag.map((d) => `
-<div class="info-card">
-${d.isCommunity ? `<span class="chip diag-badge">مُضاف من تجربة مجتمعية</span>` : ""}
-<h3 style="${d.isCommunity ? "margin-top:8px;" : ""}">${esc(d.title)}</h3>
-<p style="margin:0;">${esc(d.detail)}</p>
-</div>
-`).join("");
-}
-
-function renderAll() {
-const st = getState();
-const sysLabel = {
-gasoline: "بنزين",
-diesel: "ديزل",
-hybrid: "هايبرد / PHEV",
-electric: "كهربائي EV"
-}[st.sys];
-
-document.getElementById("summaryStrip").innerHTML = `
-<div>
-<strong style="color:var(--accent); font-size:1.05rem;">${esc(st.make)} — ${esc(st.model)} (${esc(st.year)})</strong>
-<div>
-<span class="chip">المنظومة: <strong>${esc(sysLabel)}</strong></span>
-<span class="chip">محرك الشركة: <strong>${esc(st.eng.code)}</strong></span>
-<span class="chip">الاستخدام: <strong>${st.usage === "severe" ? "شاق" : "عادي"}</strong></span>
-<span class="chip">موعد تبديل الزيت: <strong>كل ${st.oilInterval.toLocaleString()} كم</strong></span>
-</div>
-</div>
-`;
-
-const motorCard = st.sys === "electric"
-? `
-<div class="info-card">
-<h3>زيت الماتور</h3>
-<p>لا يوجد زيت محرك في المنظومة الكهربائية الكاملة.</p>
-<p><strong>سائل المنظومة:</strong> ${esc(st.eng.viscosity)}</p>
-<p><strong>الماركات:</strong> ${esc(st.eng.brands.join("، "))}</p>
-</div>`
-: `
-<div class="info-card">
-<h3>زيت الماتور</h3>
-<p><strong>اللزوجة المعتمدة:</strong> ${esc(st.eng.viscosity)}</p>
-<p><strong>السعة مع الفلتر:</strong> ${esc(st.eng.oilWithFilter)}</p>
-<p><strong>السعة بدون فلتر:</strong> ${esc(st.eng.oilWithoutFilter)}</p>
-<p><strong>موعد التبديل:</strong> كل <strong>${st.oilInterval.toLocaleString()} كم</strong> (تختلف بين 5,000 كم و10,000 كم حسب الحالة والسيارة).</p>
-<p><strong>الماركات:</strong> ${esc(st.eng.brands.join("، "))}</p>
-</div>`;
-
-const gearCard = `
-<div class="info-card">
-<h3>زيت الجير</h3>
-<p><strong>النوع:</strong> ${
-st.sys === "electric" ? "سائل ناقل كهربائي (Reducer Fluid)" :
-st.sys === "hybrid" ? "زيت ناقل هجين (e-CVT / ATF WS حسب الموديل)" :
-"زيت جير أوتوماتيك / يدوي / CVT حسب مواصفة الشركة"
-}</p>
-<p><strong>السعة والموعد:</strong> حسب الموديل والعداد (فحص كل 20,000 – 40,000 كم وتبديل حسب الحالة).</p>
-<p><strong>الماركات:</strong> OEM الشركة الأصلية، Motul، Liqui Moly، Fuchs، Ravenol.</p>
-</div>`;
-
-const brakeCard = `
-<div class="info-card">
-<h3>زيت البريك</h3>
-<p><strong>المواصفة:</strong> DOT 4 (أو DOT 4 LV / DOT 5.1 حسب توصية الصانع).</p>
-<p><strong>السعة:</strong> عادةً 0.5 – 1.0 لتر عند التبديل.</p>
-<p><strong>الموعد:</strong> فحص كل 20,000 كم وتبديل دوري حسب العمر والرطوبة.</p>
-<p><strong>الماركات:</strong> Bosch، ATE، Brembo، Liqui Moly، Motul.</p>
-</div>`;
-
-document.getElementById("oilsContainer").innerHTML = motorCard + gearCard + brakeCard;
-
-let coolingHtml = `
-<div class="info-card">
-<h3>تبريد الراديتر</h3>
-<p><strong>الدورة الأساسية:</strong> فحص مستوى سائل التبريد، الراديتر، الخراطيم، الثرموستات، والمراوح.</p>
-<p><strong>السائل:</strong> حسب مواصفة الشركة ونسبة الخلط الصحيحة مع ماء مقطر.</p>
-</div>`;
-
-if (st.sys === "hybrid") {
-coolingHtml += `
-<div class="info-card">
-<h3>تبريد الإنفيرتر (Inverter Coolant) — تلقائي للهايبرد</h3>
-<p>تم إظهار تبريد الإنفيرتر تلقائياً لأن المنظومة المختارة <strong>هايبرد</strong>.</p>
-<p><strong>المتابعة:</strong> فحص قربة تبريد الإنفيرتر ومضخة التبريد الخاصة به وتبديل السائل حسب مواصفة الشركة.</p>
-</div>`;
-} else if (st.sys === "electric") {
-coolingHtml += `
-<div class="info-card">
-<h3>تبريد البطارية والمنظومة الكهربائية</h3>
-<p>دائرة تبريد مخصصة لحزمة البطارية ووحدة القدرة حسب تعليمات الشركة.</p>
-</div>`;
-}
-
-document.getElementById("coolingContainer").innerHTML = coolingHtml;
-
-document.getElementById("partsContainer").innerHTML = PARTS_CATALOG.map((p, idx) => `
-<div class="part-box" data-pidx="${idx}">
-<div class="part-img-wrap" aria-label="${esc(p.name)}">${getPartSvg(p.partKey)}</div>
-<div style="font-weight:700;">${esc(p.name)}</div>
-<div style="font-size:0.83rem; color:var(--muted); margin-top:4px;">${esc(p.brands4)}</div>
-<div class="part-more hidden" id="pmore-${idx}">
-<p style="margin:0 0 6px;"><strong>متى يُفحص:</strong> ${esc(p.inspect)}</p>
-<p style="margin:0 0 6px;"><strong>الأعراض والأصوات:</strong> ${esc(p.soundSymptom)}</p>
-<p style="margin:0;"><strong>متى يُعتبر خرباناً:</strong> ${esc(p.badCondition)}</p>
-</div>
-</div>
-`).join("");
-
-document.querySelectorAll(".part-box").forEach((box) => {
-box.addEventListener("click", () => {
-const i = box.getAttribute("data-pidx");
-const el = document.getElementById(`pmore-${i}`);
-if (el) el.classList.toggle("hidden");
-});
-});
-
-renderDiagnostics();
-renderHistory();
-renderSearch();
-}
-
-const kmRange = document.getElementById("kmRange");
-const kmText = document.getElementById("kmText");
-
-function renderHistory() {
-const km = Number(kmRange.value) || 10000;
-kmText.textContent = `${km.toLocaleString()} كم`;
-const st = getState();
-
-let lines = [];
-if (km <= 1000) {
-lines = [
-"فحص أولي بعد الصيانة أو التجميع للتأكد من عدم وجود تسريبات أو نقص سوائل.",
-"التحقق من ضغط الإطارات وسلامة البراغي والتوصيلات."
+const OBD=[
+["P0300",["Random misfire","تقطيع عشوائي"],["Plugs/coils, fuel pressure, vacuum leak, injectors","بوجيهات/بوبينات، ضغط بنزين، تسريب هوا، بخاخات"]],
+["P0171",["System too lean (B1)","خليط فقير"],["Vacuum leak, dirty MAF, weak fuel pump, clogged filter","تسريب هوا، حساس MAF وسخ، طرمبة بنزين ضعيفة، فلتر مسدود"]],
+["P0172",["System too rich (B1)","خليط غني"],["Leaking injector, bad O2/MAF, high fuel pressure","بخاخ بيسرّب، حساس O2/MAF، ضغط بنزين عالي"]],
+["P0420",["Catalyst efficiency low","كفاءة الكتلايزر قليلة"],["Worn catalytic converter, exhaust leak, rear O2 sensor","كتلايزر مأكول، تسريب عادم، حساس O2 الخلفي"]],
+["P0128",["Coolant below thermostat temp","حرارة المكينة أقل من المطلوب"],["Thermostat stuck open, coolant sensor","ثرموستات عالق مفتوح، حساس الحرارة"]],
+["P0335",["Crankshaft sensor circuit","دائرة حساس الكرنك"],["Sensor, wiring, reluctor ring","الحساس، الأسلاك، ترس الحساس"]],
+["P0087",["Fuel rail pressure too low (diesel)","ضغط الريل قليل (ديزل)"],["Clogged fuel filter, weak HP pump, leaking injectors","فلتر ديزل مسدود، طرمبة الضغط العالي ضعيفة، بخاخات بتسرّب"]],
+["P2002",["DPF efficiency below threshold","كفاءة فلتر الجسيمات DPF"],["Clogged DPF, failed regeneration, pressure sensor","الفلتر مسدود، فشل التجديد، حساس الضغط"]]
 ];
-} else if (km <= 15000) {
-lines = [
-`تبديل زيت المحرك (إن وُجد) كل ${st.oilInterval.toLocaleString()} كم حسب الحالة والمنظومة (اللزوجة: ${st.eng.viscosity} — السعة: ${st.eng.oilWithFilter} مع الفلتر و${st.eng.oilWithoutFilter} بدون فلتر).`,
-"فحص فلتر الهواء، البواجي، وضغط الإطارات."
+const SVC=[
+["oil",["Engine oil + filter","زيت المكينة + الفلتر"],null,["",""]],
+["air",["Air filter","فلتر الهوا"],20000,["1 yr","سنة"]],
+["cab",["Cabin (A/C) filter","فلتر المكيّف"],15000,["1 yr","سنة"]],
+["fuel",["Fuel filter","فلتر البنزين / الديزل"],40000,["2 yrs","سنتين"]],
+["plug",["Spark plugs (iridium: ~100,000)","البوجيهات (إيريديوم: ~100,000)"],40000,["",""]],
+["atf",["Gearbox oil","زيت القير"],60000,["",""]],
+["clt",["Coolant","ميّ الرديتر (سائل التبريد)"],60000,["3-5 yrs","3-5 سنوات"]],
+["brk",["Brake fluid","زيت الفرامل"],40000,["2 yrs","سنتين"]],
+["pad",["Brake pads, discs & friction blocks inspection","فحص بلاطات وديسكات وبريكات الفرامل"],10000,["",""]],
+["bat",["12 V battery check","فحص بطارية 12 فولت"],10000,["6 mo","6 شهور"]],
+["tb",["Timing belt kit (if belt)","طقم سير التايمنج (إذا السيارة بسير)"],100000,["5-6 yrs","5-6 سنوات"]]
 ];
-} else if (km <= 60000) {
-lines = [
-`الالتزام بمواعيد تبديل الزيت (${st.oilInterval.toLocaleString()} كم) وفحص الفلاتر.`,
-"فحص زيت الجير، زيت البريك، تيل وهوبات الفرامل، والهيئة الأمامية والخلفية."
-];
-} else if (km <= 150000) {
-lines = [
-"فحص المساعدات، المقصات، الأكواع، الجوزات، الأذرعة، والرولمان بلي.",
-"فحص دورة التبريد (الراديتر، الخراطيم، الثرموستات، أو تبريد الإنفيرتر في الهايبرد)."
-];
-} else {
-lines = [
-"ممشى مرتفع: يُنصح بتقليل فترات الفحص والمتابعة خصوصاً في الحرارة العالية والاستخدام الشاق.",
-"متابعة صرفية الزيت، حالة الجير، كراسي المحرك والجير، وجميع قطع الهيئة."
-];
-}
-
-document.getElementById("historyBox").innerHTML = `
-<div class="info-card">
-<h3>نتائج الممشى عند ${km.toLocaleString()} كم — ${esc(st.make)} ${esc(st.model)} (${esc(st.year)})</h3>
-<ul style="margin:0; padding-right:18px;">
-${lines.map((l) => `<li>${esc(l)}</li>`).join("")}
-</ul>
-<div class="note">
-يُرجى دائماً مراجعة الوكيل أو الشركة أو الكراج المختص لتأكيد الصيانة الدقيقة حسب حالة السيارة.
-</div>
-</div>
-`;
-}
-
-kmRange.addEventListener("input", renderHistory);
-
-const searchBox = document.getElementById("searchBox");
-function renderSearch() {
-const q = (searchBox.value || "").trim().toLowerCase();
-const allDiag = getAllDiagnostics();
-const items = [
-...allDiag.map((d) => ({ tag: d.isCommunity ? "تشخيص مجتمعي" : "تشخيص", title: d.title, body: d.detail })),
-...PARTS_CATALOG.map((p) => ({ tag: "قطعة", title: p.name, body: `${p.brands4} — ${p.inspect} — ${p.soundSymptom} — ${p.badCondition}` })),
-{ tag: "زيوت وتبريد", title: "الزيوت والإنفيرتر", body: "زيت الماتور، زيت الجير، زيت البريك، 5,000 كم و10,000 كم، تبريد الراديتر والإنفيرتر." }
+const PARTS=[
+[["12 V battery","بطارية 12 فولت"],["Test every 6 months; usually lasts 3–5 years","فحص كل 6 شهور؛ عمرها عادة 3–5 سنين"],["Slow cranking, dim lights, battery warning light","تشغيل ثقيل، إضاءة ضعيفة، لمبة البطارية"],["Resting voltage below ~12.4 V that won't recharge, or fails a load test. Alternator should give ~13.8–14.7 V.","الفولت وهي مرتاحة أقل من ~12.4 وما بترجع تشحن، أو فشل فحص الحمل. الدينمو لازم يعطي ~13.8–14.7 فولت."]],
+[["EV / hybrid high-voltage battery","بطارية السيارات الكهربائية والهايبرد (جهد عالي)"],["Check state of health once a year","فحص صحة البطارية مرة بالسنة"],["Reduced range, warning light, slower charging","نزول المدى، لمبة تحذير، شحن أبطأ"],["Past warranty or below the maker's health limit. Warranty is often around 8 years / 160,000 km but varies. Work on it only by trained staff.","بعد حد الضمان أو نزول الصحة عن حد الشركة. الضمان عادة حوالي 8 سنين أو 160,000 كم وبيختلف حسب الشركة. الشغل عليها لفني مدرّب بس."]],
+[["Hybrid battery cooling filter","فلتر بطارية الهايبرد (فلتر التبريد)"],["Clean about every 20,000 km, sooner in dusty areas","نظّفه حوالي كل 20,000 كم أو أقل بالأجواء الغبرة"],["Loud battery fan, heat, hybrid warning light","مروحة البطارية صوتها عالي، سخونة، لمبة هايبرد"],["Clogged or torn","وهو مسدود أو ممزّق"]],
+[["Air filter","فلتر الهوا"],["Every 20,000 km, sooner in dust","كل 20,000 كم أو أقل بالغبرة"],["Weak acceleration, higher fuel use, black smoke (diesel)","ضعف تسارع، استهلاك بنزين أعلى، دخان أسود (ديزل)"],["Dirty, clogged or oil-soaked","وسخ أو مسدود أو مبلول بالزيت"]],
+[["Cabin (A/C) filter","فلتر المكيّف"],["Every 15,000 km or yearly","كل 15,000 كم أو سنة"],["Weak airflow, odour, fogging windows","ضعف هوا التكييف، ريحة، زجاج بيعرّق"],["Dirty or smelly","وسخ أو ريحته مش منيحة"]],
+[["Engine oil additive","مكمّل زيت المحرك"],["Optional; follow the product label","اختياري؛ حسب ملصق المنتج"],["—","—"],["It does not replace the correct oil or on-time service. Avoid on cars under warranty unless the dealer allows it.","ما بيعوّض الزيت الصحيح ولا الصيانة بوقتها. تجنبه مع السيارات اللي تحت الضمان إلا إذا الوكيل سمح."]],
+[["Gasoline cleaner additive","مكمّل منظف البنزين"],["Per product label (often every 5,000–10,000 km)","حسب ملصق المنتج (غالباً كل 5,000–10,000 كم)"],["Mild misfire, unstable idle, higher fuel use","تقطيع بسيط، ثبات دوران ضعيف، استهلاك زيادة"],["Helps with light deposits only; real faults need direct injector inspection/cleaning.","بيساعد بترسّبات خفيفة بس؛ الأعطال الكبيرة بدها فحص وتنظيف مباشر للبخاخات."]],
+[["Air intake / throttle cleaner","منظّف الهواء (سبراي مجرى السحب والثروتل)"],["When needed or at major service","عند الحاجة أو مع الصيانة الكبيرة"],["Unstable idle, delayed throttle response","دوران مش ثابت، تأخر استجابة الدعسة"],["Visible deposits in throttle body or intake. Use a sensor-safe product and never force the sensors.","ثروتل أو مجرى السحب فيهم رواسب واضحة. استعمل منتج مخصص لحساسات الهوا وما تحرك الحساسات بالقوة."]],
+[["Shock absorbers","صنوبرصات"],["25,000 km","كل 25,000 كم"],["Bouncing, thud over bumps, oil on body","السيارة بترتد، خبطة فوق المطبات، زيت على جسم الصنوبرص"],["Leaking or weak damping","بتنقّط زيت أو ضعف بالتخميد"]],
+[["Control arms, bushes & ball joints","كفات ومقصات (بوشات وروتيلات)"],["20,000 km","كل 20,000 كم"],["Clunk over bumps or braking, vague steering","طقطقة فوق المطبات ووقت الفرملة، السيارة مش ثابتة"],["Play or torn bushes","في خلوص أو البوشات مقطوعة"]],
+[["Brake pads & discs","بلاطات وديسكات"],["Every oil change","مع كل تغيير زيت"],["Squeal, metallic grinding, steering shake when braking","صفير، صوت حك معدن، هزّة بالمقود وقت الفرملة"],["Lining below ~3 mm; discs below minimum thickness or warped","البلاطة أقل من ~3 ملم؛ الديسك أرق من الحد أو معوّج"]],
+[["Disc brake friction blocks","بريكات (لقم الديسكات)"],["Every oil change","مع كل تغيير زيت"],["Weak braking, pulling to one side, noise when braking","فرملة ضعيفة، سحب لجنب، صوت وقت الفرملة"],["Below minimum thickness or uneven wear","السماكة أقل من الحد أو لبس مش متساوي"]],
+[["CV axles & boots","الأكسات وجلد الأكس"],["15,000–20,000 km (boots)","15,000–20,000 كم (الجلدة)"],["Clicking when turning under power","طقطقة وقت اللف مع التسارع"],["Torn boot with grease loss or joint play","الجلدة ممزّقة وطالع الشحم أو في خلوص"]],
+[["Tie rods","أذرعة ورؤوس الدريكسيون"],["15,000 km / at alignment","كل 15,000 كم أو وقت الميزان"],["Knock when turning, loose steering, uneven tyre wear","طقّة وقت اللف، المقود فيه فراغ، الكفرات بتاكل مش متساوي"],["Any play when tested","أي خلوص وقت الفحص"]],
+[["Wheel bearings","رولمان البلي"],["30,000 km or on hum","30,000 كم أو لما يطلع أزيز"],["Hum rising with speed, changes when steering","أزيز بيزيد مع السرعة وبيتغير وقت اللف"],["Roughness, play, hot hub","خشونة أو خلوص أو الصرّة سخنة"]]
 ];
 
-const filtered = q ? items.filter((x) => (x.title + " " + x.body).toLowerCase().includes(q)) : items.slice(0, 6);
-document.getElementById("searchResults").innerHTML = filtered.length
-? `<div class="grid-cards">${filtered.map((f) => `
-<div class="info-card">
-<span class="chip">${esc(f.tag)}</span>
-<h3 style="margin-top:6px;">${esc(f.title)}</h3>
-<p style="margin:0;">${esc(f.body)}</p>
-</div>
-`).join("")}</div>`
-: `<div class="info-card">لا توجد نتائج مطابقة.</div>`;
-}
-searchBox.addEventListener("input", renderSearch);
+/* ---------- state ---------- */
+let cur=0,tab="svc";
+const rowName=r=>`${r[1]} (${r[2]}–${r[3]}) · ${ENG[r[4]].n}`;
+const makes=[...new Set(ROWS.map(r=>r[0]))];
+function fillMakes(){$("mk").innerHTML=makes.map(m=>`<option>${esc(m)}</option>`).join("");$("mk").value=ROWS[cur][0];fillModels()}
+function fillModels(){const m=$("mk").value;$("md").innerHTML=ROWS.map((r,i)=>r[0]===m?`<option value="${i}">${esc(rowName(r))}</option>`:"").join("");$("md").value=cur}
+function pick(i){cur=i;$("mk").value=ROWS[i][0];fillModels();try{history.replaceState(null,"","#v"+i)}catch(_){}renderAll()}
+const TABK=["svc","flt","prt","com","abt"];
 
-const opinionForm = document.getElementById("opinionForm");
-const opinionsContainer = document.getElementById("opinionsContainer");
-const opinionStatus = document.getElementById("opinionStatus");
-
-function renderOpinions() {
-opinionsContainer.innerHTML = opinionsData.map((o) => `
-<div class="opinion-card">
-<div style="font-size:0.85rem; color:var(--accent); margin-bottom:4px;">
-<strong>مجهول</strong> • <span class="chip">${esc(o.cat)}</span>
-${o.addedToDiag ? `<span class="chip diag-badge">تمت إضافته للتشخيص</span>` : ""}
-</div>
-<div>${esc(o.text)}</div>
-</div>
-`).join("");
-}
-
-opinionForm.addEventListener("submit", (e) => {
-e.preventDefault();
-const cat = document.getElementById("opCategory").value;
-const txt = document.getElementById("opInput").value.trim();
-if (!txt) return;
-
-const diagMatch = evaluateDiagnosticComment(cat, txt);
-let addedToDiag = false;
-
-if (diagMatch) {
-userDiagnosticsData.unshift(diagMatch);
-saveJsonStorage(STORAGE_KEYS.userDiagnostics, userDiagnosticsData);
-addedToDiag = true;
-}
-
-opinionsData.unshift({ cat, text: txt, addedToDiag });
-saveJsonStorage(STORAGE_KEYS.opinions, opinionsData);
-
-document.getElementById("opInput").value = "";
-renderOpinions();
-renderDiagnostics();
-renderSearch();
-
-if (opinionStatus) {
-opinionStatus.textContent = addedToDiag
-? "تم حفظ التعليق وإضافته تلقائياً إلى صفحة التشخيص بعد الفلترة."
-: "تم حفظ التعليق في صفحة الآراء والمجتمع (لا يمثل عطل/مشكلة للتشخيص).";
-setTimeout(() => { opinionStatus.textContent = ""; }, 4000);
-}
-});
-
-document.querySelectorAll(".page-btn").forEach((btn) => {
-btn.addEventListener("click", () => {
-document.querySelectorAll(".page-btn").forEach((b) => b.classList.remove("active"));
-btn.classList.add("active");
-const target = btn.getAttribute("data-page");
-document.querySelectorAll(".page-section").forEach((sec) => {
-sec.classList.toggle("hidden", sec.id !== `page-${target}`);
-});
-});
-});
-
-makeSelect.addEventListener("change", () => { fillModels(); renderAll(); });
-modelSelect.addEventListener("change", () => { fillYears(); renderAll(); });
-yearSelect.addEventListener("change", () => { fillEngines(); renderAll(); });
-systemSelect.addEventListener("change", () => { fillEngines(); renderAll(); });
-engineSelect.addEventListener("change", renderAll);
-usageSelect.addEventListener("change", renderAll);
-
+/* ---------- render ---------- */
+function renderStatic(){
+document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+$("tag").textContent=T("tag");$("lQ").textContent=T("q");$("lMk").textContent=T("mk");$("lMd").textContent=T("md");$("lUs").textContent=T("us");$("lKm").textContent=T("km");
+$("us").options[0].text=T("normal");$("us").options[1].text=T("severe");
+$("bLang").textContent=T("lang");$("bTheme").textContent=T("theme");
+$("tabs").innerHTML=TABK.map(k=>`<button class="${k===tab?"on":""}" data-t="${k}">${esc(T(k))}</button>`).join("");
 fillModels();
-renderAll();
-renderOpinions();
+}
+function renderAll(){
+const r=ROWS[cur],e=ENG[r[4]],sev=$("us").value==="1",km=Math.max(0,+$("km").value||0),oi=e.o[sev?1:0];
+$("sum").innerHTML=`<h2>${esc(r[0])} ${esc(r[1])}</h2><span class="chip">${T("years")}: ${r[2]}–${r[3]}</span><span class="chip">${T("engine")}: ${esc(e.n)}</span><span class="chip">${T("fuel")}: ${esc(T(e.f))}</span><span class="chip k">${T("every")} ${oi.toLocaleString()} km</span><span class="chip w">${T("ref")}</span>${e.u?`<span class="chip w">${T("unc")}</span>`:""}`;
+const tm={chain:T("chain"),belt:T("belt"),wet:T("wet"),ev:"—"}[e.tm];
+const skip=["oil","air","fuel","plug","tb"];
+const rows=SVC.filter(s=>!(e.f==="ev"&&skip.includes(s[0]))).map(s=>{
+let iv=s[0]==="oil"?oi:s[2];
+if(s[0]==="tb"&&e.tm!=="belt")return `<tr><td>${esc(L(s[1]))}</td><td colspan="2">${esc(T("chain"))}</td></tr>`;
+if(sev&&["air","cab","atf"].includes(s[0]))iv=Math.round(iv/2);
+const nx=Math.max(iv,Math.ceil((km+1)/iv)*iv);
+return `<tr><td>${esc(L(s[1]))}${L(s[3])?` <span class="chip">${esc(T("yrs"))}: ${esc(L(s[3]))}</span>`:""}</td><td>${iv.toLocaleString()}</td><td><strong>${nx.toLocaleString()}</strong></td></tr>`}).join("");
+$("p-svc").innerHTML=`<h2>${T("oilT")}</h2><div class="g"><div class="card"><p><strong>${T("grade")}:</strong> ${esc(e.v)}</p><p><strong>${T("cap")}:</strong> ${e.oil?e.oil+" L":"—"}</p>${e.nt?`<p>${esc(L(e.nt))}</p>`:""}<p><strong>${T("every")}:</strong> ${oi.toLocaleString()} km</p><p><strong>${T("timing")}:</strong> ${esc(tm)}</p></div></div>
+<h3 style="margin-top:16px">${T("sched")} (${km.toLocaleString()} km)</h3>
+<div class="scroll"><table><tr><th>${T("item")}</th><th>${T("intv")}</th><th>${T("next")}</th></tr>${rows}</table></div>
+<div class="note">${T("disc")}</div>`;
+const fl=e.k.map(k=>F[k]).filter(Boolean).map(f=>`<details><summary>${esc(L(f[0]))}</summary><p style="margin:8px 0 0"><strong>${T("fCheck")}:</strong> ${esc(L(f[1]))}</p></details>`).join("")||`<p>${T("noF")}</p>`;
+$("p-flt").innerHTML=`<h2>${T("engFaults")} — ${esc(e.n)}</h2>${fl}<h2 style="margin-top:18px">${T("obd")}</h2><input type="search" id="obdQ" placeholder="${esc(T("obdPh"))}"><div id="obdR" class="g" style="margin-top:10px"></div>`;
+$("obdQ").addEventListener("input",renderObd);renderObd();
+$("p-prt").innerHTML=`<h2>${T("prt")}</h2>`+PARTS.map(p=>`<details><summary>${esc(L(p[0]))}</summary><p><strong>${T("wear")}:</strong> ${esc(L(p[1]))}</p><p><strong>${T("sym")}:</strong> ${esc(L(p[2]))}</p><p><strong>${T("bad")}:</strong> ${esc(L(p[3]))}</p></details>`).join("");
+renderNotes();
+$("p-abt").innerHTML=`<h2>${T("abt")}</h2><div class="card"><p>${lang==="ar"
+?"البيانات: قيم مرجعية شائعة من كتب الصيانة، وكل سيارة معلّمة «قيمة مرجعية». لا يوجد أي كاتالوج مدفوع (لأنها محمية بحقوق نشر)، فتأكد من كتاب الشركة قبل ما تعتمد أي رقم."
+:"Data: common reference values from service manuals, and every vehicle is marked as a reference value. No paid catalogue is used (they are copyrighted), so verify against the manufacturer manual before relying on any figure."}</p><p>© 2026 إسماعيل ماهر — ki.ral.89</p></div>`;
+}
+function renderObd(){
+const q=($("obdQ").value||"").trim().toLowerCase();
+const list=OBD.filter(o=>!q||(o[0]+L(o[1])+L(o[2])).toLowerCase().includes(q));
+$("obdR").innerHTML=list.length?list.map(o=>`<div class="card"><span class="chip">${o[0]}</span><h3>${esc(L(o[1]))}</h3><p><strong>${T("causes")}:</strong> ${esc(L(o[2]))}</p></div>`).join(""):`<p>${T("noRes")}</p>`;
+}
+
+/* ---------- التعليقات واللايكات والردود (Firestore) ---------- */
+let notes=[],nState="loading",nMsg="";
+let openReplyId=null,replyDrafts={};
+const fmtTime=ts=>{
+try{
+return new Date(ts).toLocaleString(lang==="ar"?"ar":"en",{
+year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"
+});
+}catch(_){return""}
+};
+const sortNotes=arr=>[...arr].sort((a,b)=>((b.likes||0)-(a.likes||0))||((b.ts||0)-(a.ts||0)));
+
+function renderNotes(){
+const box=$("p-com");if(!box)return;
+const keep=document.activeElement&&document.activeElement.id;
+const vT=$("nT")?$("nT").value:"",vN=$("nN")?$("nN").value:ls.get("sal_nick","");
+const st=nState==="loading"?T("loadN"):nState==="err"?T("errN"):"";
+const sorted=sortNotes(notes);
+
+const list=sorted.map(n=>{
+const likes=Number(n.likes)||0;
+const replies=Array.isArray(n.replies)?n.replies:[];
+const repliesHtml=replies.length?`<div class="replies-box">${replies.map(rp=>`<div class="reply-item"><span class="chip k">${esc(rp.nick||T("anon"))}</span> <span class="meta">${esc(fmtTime(rp.ts))}</span><p style="white-space:pre-wrap;margin-top:4px">${esc(rp.txt)}</p></div>`).join("")}</div>`:"";
+const isOpen=openReplyId===n.id;
+const draft=replyDrafts[n.id]||"";
+const replyFormHtml=isOpen?`<div class="reply-form"><input type="text" id="rNick-${esc(n.id)}" maxlength="24" placeholder="${esc(T("nickP"))}" value="${esc(ls.get("sal_nick",""))}" autocomplete="off"><textarea id="rTxt-${esc(n.id)}" rows="2" maxlength="400" placeholder="${esc(T("replyPh"))}">${esc(draft)}</textarea><div class="act-row"><button class="on" data-send-reply="${esc(n.id)}">${T("sendReply")}</button></div></div>`:"";
+
+return `<div class="card" style="margin-bottom:10px">
+<span class="chip k">${esc(n.nick||T("anon"))}</span>
+<span class="meta">${esc(fmtTime(n.ts))}</span>
+<p style="white-space:pre-wrap;margin-top:6px">${esc(n.txt)}</p>
+<div class="act-row">
+<button data-like="${esc(n.id)}">${T("like")} (${likes})</button>
+<button data-reply-toggle="${esc(n.id)}">${T("replyBtn")} (${replies.length})</button>
+</div>
+${repliesHtml}
+${replyFormHtml}
+</div>`;
+}).join("");
+
+box.innerHTML=`<h2>${T("comT")}</h2>${st?`<div class="note">${esc(st)}</div>`:""}
+<label for="nN" style="margin-top:10px">${T("nickL")}</label><input type="text" id="nN" maxlength="24" placeholder="${esc(T("nickP"))}" autocomplete="off">
+<label for="nT" style="margin-top:8px">${T("comP")}</label><textarea id="nT" rows="3" maxlength="600"></textarea>
+<p><button class="on" id="nAdd">${T("add")}</button> <span class="meta" id="nMsg">${esc(nMsg)}</span></p>
+<div class="note">${T("comN")}</div>
+<div style="margin-top:12px">${list||(nState==="ok"?`<p>${T("none")}</p>`:"")}</div>`;
+
+$("nT").value=vT;$("nN").value=vN;
+if(keep&&$(keep))try{$(keep).focus()}catch(_){}
+}
+
+async function loadNotes(){
+if(!window.__SAL_FB__||!window.__SAL_FB__.enabled){
+nState="loading";
+renderNotes();
+return;
+}
+try{
+notes=await window.__SAL_FB__.fetchComments();
+nState="ok";
+}catch(_){
+nState="err";
+}
+if(tab==="com"&&!(document.activeElement&&/^(nT|nN|rTxt-|rNick-)/.test(document.activeElement.id)))renderNotes();
+}
+
+async function addNote(){
+const txt=($("nT").value||"").trim().slice(0,600);
+const nick=($("nN").value||"").trim().slice(0,24)||T("anon");
+if(!txt)return;
+const last=+ls.get("sal_last","0");
+if(Date.now()-last<15000){nMsg=T("wait");renderNotes();return}
+ls.set("sal_nick",nick);ls.set("sal_last",String(Date.now()));nMsg="";
+const item={nick,txt,ts:Date.now(),likes:0,replies:[]};
+try{
+if(window.__SAL_FB__&&window.__SAL_FB__.enabled){
+await window.__SAL_FB__.addComment(item);
+$("nT").value="";
+await loadNotes();
+renderNotes();
+}else{
+nState="err";renderNotes();
+}
+}catch(_){nState="err";renderNotes()}
+}
+
+async function handleLike(docId){
+if(!docId||!window.__SAL_FB__||!window.__SAL_FB__.enabled)return;
+const target=notes.find(x=>x.id===docId);
+if(target)target.likes=(Number(target.likes)||0)+1;
+renderNotes();
+try{
+await window.__SAL_FB__.likeComment(docId);
+await loadNotes();
+renderNotes();
+}catch(_){
+await loadNotes();
+renderNotes();
+}
+}
+
+async function handleSendReply(docId){
+if(!docId||!window.__SAL_FB__||!window.__SAL_FB__.enabled)return;
+const rNickEl=$("rNick-"+docId);
+const rTxtEl=$("rTxt-"+docId);
+const nick=((rNickEl?rNickEl.value:"")||ls.get("sal_nick","")||"").trim().slice(0,24)||T("anon");
+const txt=((rTxtEl?rTxtEl.value:"")||"").trim().slice(0,400);
+if(!txt)return;
+ls.set("sal_nick",nick);
+const replyObj={nick,txt,ts:Date.now()};
+try{
+await window.__SAL_FB__.addReply(docId,replyObj);
+delete replyDrafts[docId];
+openReplyId=null;
+await loadNotes();
+renderNotes();
+}catch(_){
+nState="err";renderNotes();
+}
+}
+
+/* ---------- events ---------- */
+document.addEventListener("input",e=>{
+if(e.target&&e.target.id&&e.target.id.startsWith("rTxt-")){
+const id=e.target.id.slice(5);
+replyDrafts[id]=e.target.value;
+}
+});
+document.addEventListener("click",e=>{
+const t=e.target.closest("[data-t]");
+if(t){tab=t.dataset.t;TABK.forEach(k=>$("p-"+k).classList.toggle("hid",k!==tab));renderStatic();if(tab==="com")loadNotes();return}
+if(e.target.id==="nAdd"){addNote();return}
+const lk=e.target.closest("[data-like]");if(lk){handleLike(lk.dataset.like);return}
+const rt=e.target.closest("[data-reply-toggle]");
+if(rt){
+const id=rt.dataset.replyToggle;
+openReplyId=(openReplyId===id?null:id);
+renderNotes();
+if(openReplyId&&$("rTxt-"+openReplyId))try{$("rTxt-"+openReplyId).focus()}catch(_){}
+return;
+}
+const sr=e.target.closest("[data-send-reply]");if(sr){handleSendReply(sr.dataset.sendReply);return}
+const p=e.target.closest("[data-p]");if(p){$("q").value="";$("res").innerHTML="";pick(+p.dataset.p)}
+});
+$("bLang").onclick=()=>{lang=lang==="ar"?"en":"ar";ls.set("sal_lang",lang);renderStatic();renderAll()};
+$("bTheme").onclick=()=>{const r=document.documentElement,dark=getComputedStyle(r).getPropertyValue("--bg").trim()==="#070b14";const nt=dark?"light":"dark";r.dataset.theme=nt;ls.set("sal_theme",nt)};
+$("mk").onchange=()=>pick(ROWS.findIndex(r=>r[0]===$("mk").value));
+$("md").onchange=()=>pick(+$("md").value);
+$("us").onchange=renderAll;$("km").oninput=renderAll;
+$("q").oninput=()=>{
+const q=$("q").value.trim().toLowerCase();
+if(!q){$("res").innerHTML="";return}
+const hits=ROWS.map((r,i)=>[i,(r[0]+" "+rowName(r)).toLowerCase()]).filter(x=>q.split(/\s+/).every(w=>x[1].includes(w))).slice(0,8);
+$("res").innerHTML=hits.length?hits.map(h=>`<button data-p="${h[0]}">${esc(ROWS[h[0]][0])} — ${esc(rowName(ROWS[h[0]]))}</button>`).join(""):`<p>${T("noRes")}</p>`;
+};
+window.addEventListener("hashchange",()=>{const m=/^#v(\d+)$/.exec(location.hash);if(m&&ROWS[+m[1]]&&+m[1]!==cur)pick(+m[1])});
+window.__SAL_ON_FB_READY__=()=>{loadNotes()};
+
+/* ---------- init ---------- */
+{const th=ls.get("sal_theme","");if(th)document.documentElement.dataset.theme=th;
+const m=/^#v(\d+)$/.exec(location.hash);if(m&&ROWS[+m[1]])cur=+m[1];
+fillMakes();renderStatic();renderAll();loadNotes();
+setInterval(loadNotes,30000);}
 </script>
 </body>
 </html>
