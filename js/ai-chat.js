@@ -4,28 +4,6 @@
   const WORKER_URL = "https://spring-dust-9e2d.umismail0789.workers.dev";
   const STORAGE_KEY = "sal_auto_ai_chat_v1";
 
-  const REFUSAL_AR = "عذراً، أنا مساعد مخصص لأسئلة السيارات فقط ولا أستطيع الإجابة عن مواضيع خارج السيارات.";
-  const REFUSAL_EN = "Sorry, I am a dedicated automotive assistant and cannot answer questions outside of cars.";
-
-  const AUTO_KEYWORDS = [
-    "سيارة", "سيارات", "محرك", "ماتور", "زيت", "فلتر", "بواجي", "شمعات", "بريك", "فرامل",
-    "ديسك", "بلاطات", "جير", "قير", "فتيس", "كلتش", "أكسات", "عكوس", "مقصات", "كفات",
-    "تعليق", "مساعدات", "راديتر", "رديتر", "تبريد", "حرارة", "بطارية", "دينمو", "إنفيرتر",
-    "هايبرد", "كهرباء", "بنزين", "ديزل", "تابلوه", "لمبة", "رمز", "كود", "obd", "dtc",
-    "تقطيع", "تفتفة", "صيانة", "فحص", "إطار", "كفر", "عجل", "جنط", "باور", "دركسون",
-    "مكيف", "كمبروسر", "شمعات احتراق", "بخاخات", "حساس", "سنسور", "تايمنج", "جنزير", "قشاط",
-    "car", "cars", "auto", "automotive", "engine", "motor", "oil", "filter", "brake", "brakes",
-    "transmission", "gearbox", "atf", "cvt", "hybrid", "ev", "battery", "coolant", "radiator",
-    "suspension", "spark", "plugs", "injector", "sensor", "code", "obd", "warning", "lamp", "dashboard",
-    "tire", "tyre", "alignment", "alternator", "starter", "ac", "aircon", "timing", "belt", "chain"
-  ];
-
-  function isAutomotiveQuery(text) {
-    const q = String(text || "").trim().toLowerCase();
-    if (!q) return false;
-    return AUTO_KEYWORDS.some(k => q.includes(k.toLowerCase()));
-  }
-
   function getLang() {
     return document.documentElement.lang === "en" ? "en" : "ar";
   }
@@ -222,8 +200,8 @@
     function syncLabels() {
       const ar = getLang() === "ar";
       document.getElementById("salAiSub").textContent = ar
-        ? "مخصص للسيارات فقط (أعطال، زيوت، رموز، صيانة)"
-        : "Automotive-only assistant (faults, fluids, codes, service)";
+        ? "مساعد تقني للسيارات والصيانة"
+        : "Automotive & maintenance technical assistant";
       document.getElementById("salAiInput").placeholder = ar
         ? "اسأل عن عطل أو زيت أو رمز في السيارة..."
         : "Ask about a car fault, fluid, code, or maintenance...";
@@ -241,8 +219,8 @@
         const welcome = document.createElement("div");
         welcome.className = "sal-ai-msg bot";
         welcome.textContent = ar
-          ? "أهلاً بك. اسألني عن أي شيء يخص السيارات (أعطال، زيوت، فلاتر، هايبرد، أو رموز تابلوه). الأسئلة خارج السيارات مرفوضة تلقائياً."
-          : "Ask me anything about cars (faults, fluids, filters, hybrid, or warning lights). Non-car topics are declined.";
+          ? "أهلاً بك. اسألني عن الأعطال، الزيوت، الفلاتر، الهايبرد، أو رموز الفحص والتابلوه."
+          : "Ask me about faults, fluids, filters, hybrid systems, or diagnostic/warning codes.";
         box.appendChild(welcome);
         return;
       }
@@ -261,7 +239,7 @@
       if (isLoading) {
         const thinking = document.createElement("div");
         thinking.className = "sal-ai-msg bot typing";
-        thinking.textContent = ar ? "جاري التحليل والبحث في بيانات السيارة..." : "Analyzing automotive request...";
+        thinking.textContent = ar ? "جاري التحليل..." : "Analyzing automotive request...";
         box.appendChild(thinking);
       }
 
@@ -294,13 +272,6 @@
       messages.push({ role: "user", text });
       saveHistory(messages);
       input.value = "";
-
-      if (!isAutomotiveQuery(text)) {
-        messages.push({ role: "bot", text: ar ? REFUSAL_AR : REFUSAL_EN });
-        saveHistory(messages);
-        renderMessages();
-        return;
-      }
 
       isLoading = true;
       sendBtn.disabled = true;
