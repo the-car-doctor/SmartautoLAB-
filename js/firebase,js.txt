@@ -1,4 +1,4 @@
-﻿import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
   getFirestore,
   collection,
@@ -7,7 +7,9 @@ import {
   updateDoc,
   doc,
   increment,
-  arrayUnion
+  arrayUnion,
+  query,
+  limit
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -20,6 +22,16 @@ const firebaseConfig = {
   measurementId: "G-GNTT5K3KX0"
 };
 
+const MAX_NICK_LEN = 40;
+const MAX_TXT_LEN = 1000;
+const MAX_REPLY_LEN = 600;
+const MAX_FETCH_DOCS = 200;
+
+function cleanText(val, maxLen) {
+  if (typeof val !== "string") return "";
+  return val.trim().slice(0, maxLen);
+}
+
 try {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
@@ -27,41 +39,73 @@ try {
   window.__SAL_FB__ = {
     enabled: true,
     async fetchComments() {
-      const snap = await getDocs(collection(db, "comments"));
+      const q = query(collection(db, "comments"), limit(MAX_FETCH_DOCS));
+      const snap = await getDocs(q);
       const items = [];
       snap.forEach((d) => {
         const data = d.data() || {};
-        if (typeof data.txt === "string" && data.txt.trim()) {
+        const txt = cleanText(data.txt, MAX_TXT_LEN);
+        if (txt) {
           items.push({
             id: d.id,
-            nick: typeof data.nick === "string" && data.nick.trim() ? data.nick.trim() : "",
-            txt: data.txt,
+            nick: cleanText(data.nick, MAX_NICK_LEN),
+            txt,
             ts: Number(data.ts) || 0,
-            likes: Number(data.likes) || 0,
-            replies: Array.isArray(data.replies) ? data.replies : []
+            likes: Math.max(0, Number(data.likes) || 0),
+            replies: Array.isArray(data.replies) ? data.replies.slice(-50) : []
           });
         }
       });
-      return items.sort((a, b) => (b.likes - a.likes) || (b.ts - a.ts)).slice(0, 200);
+      return items.sort((a, b) => (b.likes - a.likes) || (b.ts - a.ts)).slice(0, MAX_FETCH_DOCS);
     },
     async addComment(item) {
+      if (!item || typeof item !== "object") {
+        throw new Error("Invalid comment payload");
+      }
+      const txt = cleanText(item.txt, MAX_TXT_LEN);
+      if (!txt) {
+        throw new Error("Empty comment text");
+      }
+      const nick = cleanText(item.nick, MAX_NICK_LEN);
+      const ts = Number.isFinite(Number(item.ts)) && Number(item.ts) > 0
+        ? Number(item.ts)
+        : Date.now();
+
       const ref = await addDoc(collection(db, "comments"), {
-        nick: item.nick,
-        txt: item.txt,
-        ts: item.ts,
+        nick,
+        txt,
+        ts,
         likes: 0,
         replies: []
       });
       return ref.id;
     },
     async likeComment(docId, delta = 1) {
-      await updateDoc(doc(db, "comments", docId), {
-        likes: increment(delta)
+      const cleanId = cleanText(docId, 120);
+      if (!cleanId) return;
+      const step = delta === -1 ? -1 : 1;
+      await updateDoc(doc(db, "comments", cleanId), {
+        likes: increment(step)
       });
     },
     async addReply(docId, replyObj) {
-      await updateDoc(doc(db, "comments", docId), {
-        replies: arrayUnion(replyObj)
+      const cleanId = cleanText(docId, 120);
+      if (!cleanId || !replyObj || typeof replyObj !== "object") return;
+
+      const txt = cleanText(replyObj.txt ?? replyObj.text, MAX_REPLY_LEN);
+      if (!txt) return;
+
+      const safeReply = {
+        ...replyObj,
+        nick: cleanText(replyObj.nick, MAX_NICK_LEN),
+        txt,
+        ts: Number.isFinite(Number(replyObj.ts)) && Number(replyObj.ts) > 0
+          ? Number(replyObj.ts)
+          : Date.now()
+      };
+
+      await updateDoc(doc(db, "comments", cleanId), {
+        replies: arrayUnion(safeReply)
       });
     }
   };
