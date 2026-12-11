@@ -1,4 +1,4 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+﻿import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
   getFirestore,
   collection,
@@ -32,6 +32,20 @@ function cleanText(val, maxLen) {
   return val.trim().slice(0, maxLen);
 }
 
+function normalizeReply(replyObj) {
+  if (!replyObj || typeof replyObj !== "object") return null;
+  const txt = cleanText(replyObj.txt ?? replyObj.text ?? replyObj.body, MAX_REPLY_LEN);
+  if (!txt) return null;
+
+  const nick = cleanText(replyObj.nick ?? replyObj.author ?? replyObj.name, MAX_NICK_LEN);
+  const rawTs = replyObj.ts ?? replyObj.time ?? replyObj.createdAt;
+  const ts = Number.isFinite(Number(rawTs)) && Number(rawTs) > 0
+    ? Number(rawTs)
+    : Date.now();
+
+  return { nick, txt, ts };
+}
+
 try {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
@@ -44,15 +58,21 @@ try {
       const items = [];
       snap.forEach((d) => {
         const data = d.data() || {};
-        const txt = cleanText(data.txt, MAX_TXT_LEN);
+        const txt = cleanText(data.txt ?? data.text, MAX_TXT_LEN);
         if (txt) {
+          const rawReplies = Array.isArray(data.replies) ? data.replies : [];
+          const replies = rawReplies
+            .map(normalizeReply)
+            .filter(Boolean)
+            .slice(-50);
+
           items.push({
             id: d.id,
-            nick: cleanText(data.nick, MAX_NICK_LEN),
+            nick: cleanText(data.nick ?? data.author, MAX_NICK_LEN),
             txt,
-            ts: Number(data.ts) || 0,
+            ts: Number(data.ts ?? data.time) || 0,
             likes: Math.max(0, Number(data.likes) || 0),
-            replies: Array.isArray(data.replies) ? data.replies.slice(-50) : []
+            replies
           });
         }
       });
@@ -62,13 +82,14 @@ try {
       if (!item || typeof item !== "object") {
         throw new Error("Invalid comment payload");
       }
-      const txt = cleanText(item.txt, MAX_TXT_LEN);
+      const txt = cleanText(item.txt ?? item.text, MAX_TXT_LEN);
       if (!txt) {
         throw new Error("Empty comment text");
       }
-      const nick = cleanText(item.nick, MAX_NICK_LEN);
-      const ts = Number.isFinite(Number(item.ts)) && Number(item.ts) > 0
-        ? Number(item.ts)
+      const nick = cleanText(item.nick ?? item.author, MAX_NICK_LEN);
+      const rawTs = item.ts ?? item.time;
+      const ts = Number.isFinite(Number(rawTs)) && Number(rawTs) > 0
+        ? Number(rawTs)
         : Date.now();
 
       const ref = await addDoc(collection(db, "comments"), {
@@ -90,19 +111,9 @@ try {
     },
     async addReply(docId, replyObj) {
       const cleanId = cleanText(docId, 120);
-      if (!cleanId || !replyObj || typeof replyObj !== "object") return;
-
-      const txt = cleanText(replyObj.txt ?? replyObj.text, MAX_REPLY_LEN);
-      if (!txt) return;
-
-      const safeReply = {
-        ...replyObj,
-        nick: cleanText(replyObj.nick, MAX_NICK_LEN),
-        txt,
-        ts: Number.isFinite(Number(replyObj.ts)) && Number(replyObj.ts) > 0
-          ? Number(replyObj.ts)
-          : Date.now()
-      };
+      if (!cleanId) return;
+      const safeReply = normalizeReply(replyObj);
+      if (!safeReply) return;
 
       await updateDoc(doc(db, "comments", cleanId), {
         replies: arrayUnion(safeReply)

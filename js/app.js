@@ -51,10 +51,12 @@ function applyPalette() {
   document.body.style.background = isDark ? pal.darkBg : pal.lightBg;
   document.body.style.color = isDark ? "#f8fafc" : "#0f172a";
 
-  $("colorPalette").innerHTML = PALETTES.map(p => {
-    const active = p.id === activePalette;
-    return `<button type="button" data-pal="${p.id}" title="${esc(L(p.name))}" class="w-5 h-5 rounded-full transition ${active ? "ring-2 ring-sky-500" : "opacity-75"}" style="background:${p.swatch};border:1px solid rgba(15,23,42,0.25)"></button>`;
-  }).join("");
+  if ($("colorPalette")) {
+    $("colorPalette").innerHTML = PALETTES.map(p => {
+      const active = p.id === activePalette;
+      return `<button type="button" data-pal="${p.id}" title="${esc(L(p.name))}" class="w-5 h-5 rounded-full transition ${active ? "ring-2 ring-sky-500" : "opacity-75"}" style="background:${p.swatch};border:1px solid rgba(15,23,42,0.25)"></button>`;
+    }).join("");
+  }
 }
 
 const I18N = {
@@ -149,8 +151,8 @@ function navigateTo(route) {
 function goBack() { if (navIndex > 0) { navIndex--; syncNavButtons(); renderRoute(); } }
 function goForward() { if (navIndex < navHistory.length - 1) { navIndex++; syncNavButtons(); renderRoute(); } }
 function syncNavButtons() {
-  $("btnBack").disabled = navIndex <= 0;
-  $("btnForward").disabled = navIndex >= navHistory.length - 1;
+  if ($("btnBack")) $("btnBack").disabled = navIndex <= 0;
+  if ($("btnForward")) $("btnForward").disabled = navIndex >= navHistory.length - 1;
 }
 
 function getBrandModels(brandId = activeBrand) {
@@ -171,12 +173,14 @@ function getSelectedEngine() {
 }
 
 function populateYears() {
+  if (!$("selYear")) return;
   const years = [];
   for (let y = 2026; y >= 1980; y--) years.push(y);
   $("selYear").innerHTML = years.map(y => `<option value="${y}" ${y === selectedYear ? "selected" : ""}>${y}</option>`).join("");
   populateModelsForYear();
 }
 function populateModelsForYear() {
+  if (!$("selYear") || !$("selModel")) return;
   selectedYear = +$("selYear").value || 2025;
   const list = getBrandModels();
   const available = list.filter(m => selectedYear >= m.from && selectedYear <= m.to);
@@ -189,6 +193,7 @@ function populateModelsForYear() {
   populateEnginesForModel();
 }
 function populateEnginesForModel() {
+  if (!$("selModel") || !$("selEng")) return;
   selectedModelId = $("selModel").value || selectedModelId;
   const m = getSelectedModel();
   const engines = (m && Array.isArray(m.engines)) ? m.engines : [];
@@ -197,6 +202,7 @@ function populateEnginesForModel() {
   renderSelectionPreview();
 }
 function renderSelectionPreview() {
+  if (!$("selectedPreview")) return;
   const m = getSelectedModel();
   const e = getSelectedEngine();
   if (!m) {
@@ -210,46 +216,49 @@ function renderStatic() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-  $("tag").textContent = T("tag");
-  $("lBrands").textContent = T("brands");
-  $("lActiveBrandBadge").textContent = T("activeBadge");
-  $("lPickerTitle").textContent = T("pickerTitle");
-  $("lPickerSub").textContent = T("pickerSub");
-  $("lQ").textContent = T("q");
-  $("q").placeholder = T("qPh");
-  $("lYear").textContent = T("yearL");
-  $("lModel").textContent = T("modelL");
-  $("lEng").textContent = T("engL");
-  $("lUs").textContent = T("usL");
-  $("lKm").textContent = T("kmL");
-  $("us").options[0].text = T("normal");
-  $("us").options[1].text = T("severe");
-  $("lEnterBtn").textContent = T("enterBtn");
-  $("bLang").querySelector("span").textContent = T("langBtn");
-  $("bTheme").querySelector("span").textContent = T("themeBtn");
-  $("lDevBy").textContent = T("devBy");
+  if ($("tag")) $("tag").textContent = T("tag");
+  if ($("lBrands")) $("lBrands").textContent = T("brands");
+  if ($("lActiveBrandBadge")) $("lActiveBrandBadge").textContent = T("activeBadge");
+  if ($("lPickerTitle")) $("lPickerTitle").textContent = T("pickerTitle");
+  if ($("lPickerSub")) $("lPickerSub").textContent = T("pickerSub");
+  if ($("lQ")) $("lQ").textContent = T("q");
+  if ($("q")) $("q").placeholder = T("qPh");
+  if ($("lYear")) $("lYear").textContent = T("yearL");
+  if ($("lModel")) $("lModel").textContent = T("modelL");
+  if ($("lEng")) $("lEng").textContent = T("engL");
+  if ($("lUs")) $("lUs").textContent = T("usL");
+  if ($("lKm")) $("lKm").textContent = T("kmL");
+  if ($("us") && $("us").options[0]) $("us").options[0].text = T("normal");
+  if ($("us") && $("us").options[1]) $("us").options[1].text = T("severe");
+  if ($("lEnterBtn")) $("lEnterBtn").textContent = T("enterBtn");
+  if ($("bLang") && $("bLang").querySelector("span")) $("bLang").querySelector("span").textContent = T("langBtn");
+  if ($("bTheme") && $("bTheme").querySelector("span")) $("bTheme").querySelector("span").textContent = T("themeBtn");
+  if ($("lDevBy")) $("lDevBy").textContent = T("devBy");
 
-  $("brandCards").innerHTML = BRANDS.map(b => {
-    const isSel = activeBrand === b.id;
-    const count = getBrandModels(b.id).length;
-    return `
-      <button type="button" data-brand="${b.id}" class="p-4 glass-surface flex flex-col items-center justify-center gap-2 ${isSel ? "ring-2 ring-sky-600" : "opacity-85"}">
-        <span class="font-extrabold text-sm">${esc(L(b.name))}</span>
-        <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${count} ${lang === "ar" ? "موديل" : "models"}</span>
-      </button>
-    `;
-  }).join("");
+  if ($("brandCards")) {
+    $("brandCards").innerHTML = BRANDS.map(b => {
+      const isSel = activeBrand === b.id;
+      const count = getBrandModels(b.id).length;
+      return `
+        <button type="button" data-brand="${b.id}" class="p-4 glass-surface flex flex-col items-center justify-center gap-2 ${isSel ? "ring-2 ring-sky-600" : "opacity-85"}">
+          <span class="font-extrabold text-sm">${esc(L(b.name))}</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${count} ${lang === "ar" ? "موديل" : "models"}</span>
+        </button>
+      `;
+    }).join("");
+  }
 
   applyPalette();
   renderSelectionPreview();
+  if (currentRoute().step !== "selector") renderRoute();
 }
 
 function renderVehicleBanner() {
   const m = getSelectedModel();
-  if (!m) return;
+  if (!m || !$("vehicleBanner")) return;
   const e = getSelectedEngine();
-  const sev = $("us").value === "1";
-  const km = Math.max(0, +$("km").value || 0);
+  const sev = $("us") && $("us").value === "1";
+  const km = Math.max(0, +($("km") && $("km").value) || 0);
   const oilEvery = (Array.isArray(e.oilInt) && e.oilInt[sev ? 1 : 0]) || 10000;
   const fuelLabel = { gas: lang === "ar" ? "بنزين" : "Petrol", hyb: lang === "ar" ? "هايبرد" : "Hybrid", ev: lang === "ar" ? "كهربائي" : "Electric", dsl: lang === "ar" ? "ديزل" : "Diesel" }[e.fuel] || e.fuel || "";
 
@@ -288,8 +297,8 @@ function renderRoute() {
   const route = currentRoute();
   const isSelector = route.step === "selector";
 
-  $("view-selector").classList.toggle("hidden", !isSelector);
-  $("view-vehicle").classList.toggle("hidden", isSelector);
+  if ($("view-selector")) $("view-selector").classList.toggle("hidden", !isSelector);
+  if ($("view-vehicle")) $("view-vehicle").classList.toggle("hidden", isSelector);
   if (isSelector) return;
 
   renderVehicleBanner();
@@ -310,18 +319,20 @@ function renderRoute() {
   if (route.step === "garage") crumbs.push({ label: T("secGarage"), action: "current" });
   if (route.step === "comments") crumbs.push({ label: T("secCom"), action: "current" });
 
-  $("breadcrumbBar").innerHTML = crumbs.map((c, i) => `
-    ${i > 0 ? '<i class="fa-solid fa-chevron-left opacity-40"></i>' : ''}
-    <button type="button" data-crumb="${c.action}" class="px-3 py-1 rounded-lg glass-surface ${i === crumbs.length - 1 ? "ring-1 ring-sky-500 text-sky-600" : ""}">${esc(c.label)}</button>
-  `).join("");
+  if ($("breadcrumbBar")) {
+    $("breadcrumbBar").innerHTML = crumbs.map((c, i) => `
+      ${i > 0 ? '<i class="fa-solid fa-chevron-left opacity-40"></i>' : ''}
+      <button type="button" data-crumb="${c.action}" class="px-3 py-1 rounded-lg glass-surface ${i === crumbs.length - 1 ? "ring-1 ring-sky-500 text-sky-600" : ""}">${esc(c.label)}</button>
+    `).join("");
+  }
 
-  $("hub-main").classList.toggle("hidden", route.step !== "hub");
-  $("hub-parts").classList.toggle("hidden", route.step !== "parts_hub");
-  $("detail-parts-sub").classList.toggle("hidden", route.step !== "parts_sub");
-  $("detail-diagram").classList.toggle("hidden", route.step !== "diagram");
-  $("detail-inspection").classList.toggle("hidden", route.step !== "inspection");
-  $("detail-garage").classList.toggle("hidden", route.step !== "garage");
-  $("detail-comments").classList.toggle("hidden", route.step !== "comments");
+  if ($("hub-main")) $("hub-main").classList.toggle("hidden", route.step !== "hub");
+  if ($("hub-parts")) $("hub-parts").classList.toggle("hidden", route.step !== "parts_hub");
+  if ($("detail-parts-sub")) $("detail-parts-sub").classList.toggle("hidden", route.step !== "parts_sub");
+  if ($("detail-diagram")) $("detail-diagram").classList.toggle("hidden", route.step !== "diagram");
+  if ($("detail-inspection")) $("detail-inspection").classList.toggle("hidden", route.step !== "inspection");
+  if ($("detail-garage")) $("detail-garage").classList.toggle("hidden", route.step !== "garage");
+  if ($("detail-comments")) $("detail-comments").classList.toggle("hidden", route.step !== "comments");
 
   if (route.step === "hub") renderMainHub();
   if (route.step === "parts_hub") renderPartsSubHub();
@@ -333,6 +344,7 @@ function renderRoute() {
 }
 
 function renderMainHub() {
+  if (!$("hub-main")) return;
   const cards = [
     { key: "parts_hub", icon: "fa-gears", accent: "bg-sky-600", title: T("secParts"), desc: T("secPartsDesc") },
     { key: "garage", icon: "fa-warehouse", accent: "bg-amber-600", title: T("secGarage"), desc: T("secGarageDesc") },
@@ -359,8 +371,9 @@ function renderMainHub() {
 }
 
 function renderPartsSubHub() {
-  $("partsHubTitle").innerHTML = `<i class="fa-solid fa-gears text-sky-600"></i> ${T("secParts")}`;
-  $("partsHubSub").textContent = T("secPartsDesc");
+  if ($("partsHubTitle")) $("partsHubTitle").innerHTML = `<i class="fa-solid fa-gears text-sky-600"></i> ${T("secParts")}`;
+  if ($("partsHubSub")) $("partsHubSub").textContent = T("secPartsDesc");
+  if (!$("partsSubCards")) return;
 
   const subs = [
     { id: "oils", icon: "fa-oil-can", color: "text-amber-600 bg-amber-500/15", title: T("subOils"), desc: T("subOilsDesc") },
@@ -384,10 +397,11 @@ function renderPartsSubHub() {
 
 function renderPartsSubDetail(sub) {
   const e = getSelectedEngine();
-  const sev = $("us").value === "1";
-  const km = Math.max(0, +$("km").value || 0);
+  const sev = $("us") && $("us").value === "1";
+  const km = Math.max(0, +($("km") && $("km").value) || 0);
   const oilEvery = (Array.isArray(e.oilInt) && e.oilInt[sev ? 1 : 0]) || 10000;
   const box = $("detail-parts-sub");
+  if (!box) return;
 
   if (sub === "oils") {
     const engineOilCard = e.fuel === "ev"
@@ -513,358 +527,296 @@ function renderPartsSubDetail(sub) {
       </div>
       <div class="p-4 glass-surface space-y-1">
         <div class="font-extrabold text-sm">${lang === "ar" ? "فلتر البنزين (Fuel Filter)" : "Fuel Filter"}</div>
-        <p class="text-xs opacity-80 m-0">${lang === "ar" ? "يُفحص/يُغيّر دورياً؛ الاستحقاق المرجعي القادم" : "Periodic check/replacement; next reference milestone"}: <strong class="font-mono">${nextFuel.toLocaleString()} KM</strong>. ${lang === "ar" ? "علامات التلف: ضعف عزم تحت الدعسة أو تقطيع عند التسارع." : "Signs: acceleration hesitation or fuel delivery drop."}</p>
+        <p class="text-xs opacity-80 m-0">${lang === "ar" ? "يُفحص/يُغيّر دورياً؛ الاستحقاق المرجعي القادم" : "Inspect/replace periodically; next reference milestone"}: <strong class="font-mono">${nextFuel.toLocaleString()} KM</strong>. ${lang === "ar" ? "علامات التلف: ضعف عزم على السرعات أو التسارع، أو تقطيع تحت الحمل." : "Signs: hesitation under load or loss of power at speed."}</p>
       </div>
     </div>
   `;
 }
 
-function renderMediaBadge(item, fallbackIcon = "fa-triangle-exclamation") {
-  if (!item || typeof item !== "object") {
-    return `<div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 text-lg"><i class="fa-solid ${fallbackIcon}"></i></div>`;
-  }
-  if (item.svg && typeof item.svg === "string") {
-    return `<div class="w-12 h-12 rounded-xl bg-slate-900/80 border border-slate-700/60 flex items-center justify-center shrink-0 p-2">${item.svg}</div>`;
-  }
-  const src = item.img || item.image || item.photo || item.iconUrl;
-  if (src) {
-    return `<div class="w-12 h-12 rounded-xl bg-slate-900/80 border border-slate-700/60 overflow-hidden flex items-center justify-center shrink-0">
-      <img src="${esc(src)}" alt="" class="w-full h-full object-contain p-1" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid ${fallbackIcon} text-amber-400 text-lg\\'></i>'">
-    </div>`;
-  }
-  const fa = String(item.icon || fallbackIcon).replace(/^fa-(solid|regular|brands)\s+/, "");
-  return `<div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 text-lg">
-    <i class="fa-solid ${esc(fa)}"></i>
-  </div>`;
-}
-
 function renderDiagramSection() {
-  const lamps = Array.isArray(DASH_LAMPS) ? DASH_LAMPS : [];
-  $("detail-diagram").innerHTML = `
-    <div class="space-y-4">
-      <div class="border-b border-slate-200/70 dark:border-slate-800 pb-3">
-        <h3 class="text-xl font-black m-0">${T("secDiag")}</h3>
-        <p class="text-xs opacity-75 mt-1 mb-0">${T("secDiagDesc")}</p>
-      </div>
-      <div class="sal-grid-2">
-        ${lamps.map(item => `
-          <div class="p-4 glass-surface flex items-start gap-3">
-            ${renderMediaBadge(item, "fa-triangle-exclamation")}
-            <div class="flex-1 min-w-0 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-extrabold text-sm">${esc(item.code ? `${item.code} — ` : "")}${esc(L(item.name || item.title || ["Symbol", "رمز"]))}</span>
-                <span class="text-[11px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 font-bold shrink-0">${esc(L(item.severity) || item.severity || (lang === "ar" ? "تنبيه" : "Alert"))}</span>
-              </div>
-              <p class="text-xs opacity-80 m-0">${esc(L(item.desc || item.meaning || ["", ""]))}</p>
-            </div>
-          </div>
-        `).join("")}
-      </div>
+  const box = $("detail-diagram");
+  if (!box) return;
+  const list = Array.isArray(DASH_LAMPS) ? DASH_LAMPS : [];
+  if (!list.length) {
+    box.innerHTML = `<p class="text-sm opacity-75 m-0">${lang === "ar" ? "لا توجد رموز تابلوه محمّلة حالياً." : "No dashboard warning symbols available."}</p>`;
+    return;
+  }
+  box.innerHTML = `
+    <h3 class="text-xl font-black m-0">${T("secDiag")}</h3>
+    <div class="sal-grid-2">
+      ${list.map(item => `
+        <div class="p-4 glass-surface space-y-1">
+          <div class="font-extrabold text-sm">${esc(L(item.title || item.name) || item.code || "Symbol")}</div>
+          <p class="text-xs opacity-80 m-0">${esc(L(item.desc || item.meaning) || "")}</p>
+        </div>
+      `).join("")}
     </div>
   `;
 }
 
 function renderInspectionSection() {
-  const items = Array.isArray(INSPECTION_ITEMS) ? INSPECTION_ITEMS : [];
-  $("detail-inspection").innerHTML = `
-    <div class="space-y-4">
-      <div class="border-b border-slate-200/70 dark:border-slate-800 pb-3">
-        <h3 class="text-xl font-black m-0">${T("secInsp")}</h3>
-        <p class="text-xs opacity-75 mt-1 mb-0">${T("secInspDesc")}</p>
-      </div>
-      <div class="sal-grid-2">
-        ${items.map(item => `
-          <div class="p-4 glass-surface flex items-start gap-3">
-            ${renderMediaBadge(item, "fa-clipboard-check")}
-            <div class="flex-1 min-w-0 space-y-1.5">
-              <div class="font-extrabold text-sm">${esc(L(item.title || item.name || ["Check Item", "بند فحص"]))}</div>
-              <p class="text-xs opacity-80 m-0">${esc(L(item.desc || item.details || ["", ""]))}</p>
-            </div>
-          </div>
-        `).join("")}
-      </div>
+  const box = $("detail-inspection");
+  if (!box) return;
+  const list = Array.isArray(INSPECTION_ITEMS) ? INSPECTION_ITEMS : [];
+  if (!list.length) {
+    box.innerHTML = `<p class="text-sm opacity-75 m-0">${lang === "ar" ? "لا توجد بنود فحص محمّلة حالياً." : "No inspection checklist items available."}</p>`;
+    return;
+  }
+  box.innerHTML = `
+    <h3 class="text-xl font-black m-0">${T("secInsp")}</h3>
+    <div class="sal-grid-2">
+      ${list.map(item => `
+        <div class="p-4 glass-surface space-y-1">
+          <div class="font-extrabold text-sm">${esc(L(item.title || item.name) || "")}</div>
+          <p class="text-xs opacity-80 m-0">${esc(L(item.desc || item.detail) || "")}</p>
+        </div>
+      `).join("")}
     </div>
   `;
 }
 
 function renderGarageSection() {
-  const m = getSelectedModel();
-  if (!m) return;
-  const e = getSelectedEngine();
-  const sev = $("us").value === "1";
-  const km = Math.max(0, +$("km").value || 0);
-  const garageApi = window.SAL_GARAGE;
-
-  if (!garageApi) {
-    $("detail-garage").innerHTML = `<div class="text-sm font-bold text-rose-600">${lang === "ar" ? "تعذر تحميل وحدة الصيانة garage.js" : "Garage module not loaded."}</div>`;
+  const box = $("detail-garage");
+  if (!box) return;
+  if (typeof window.SAL_RENDER_GARAGE === "function") {
+    window.SAL_RENDER_GARAGE(box, {
+      lang,
+      T,
+      esc,
+      brandLabel: getBrandLabel(),
+      year: selectedYear,
+      model: getSelectedModel(),
+      engine: getSelectedEngine(),
+      km: Math.max(0, +($("km") && $("km").value) || 0),
+      severe: $("us") && $("us").value === "1"
+    });
     return;
   }
+  const e = getSelectedEngine();
+  const km = Math.max(0, +($("km") && $("km").value) || 0);
+  const sev = $("us") && $("us").value === "1";
+  const oilEvery = (Array.isArray(e.oilInt) && e.oilInt[sev ? 1 : 0]) || 10000;
+  const nextOil = (Math.floor(km / oilEvery) + 1) * oilEvery;
+  const remOil = Math.max(0, nextOil - km);
 
-  const safeEngine = {
-    fuel: e.fuel || "gas",
-    oilInt: Array.isArray(e.oilInt) && e.oilInt.length === 2 ? e.oilInt : [10000, 5000],
-    oilGrade: e.oilGrade || "—",
-    oilCap: e.oilCap || "—",
-    atSpec: e.atSpec || "—",
-    brakeSpec: e.brakeSpec || "—",
-    coolant: e.coolant || "—"
-  };
-
-  const key = garageApi.getGarageKey(`${activeBrand}_${m.id}`, selectedYear, selectedEngineIdx, sev);
-  const legacyKey = garageApi.getLegacyGarageKey(m.id, selectedYear, selectedEngineIdx);
-  const items = garageApi.getItems(safeEngine, sev, lang);
-  const state = garageApi.loadState(ls, key, legacyKey, items, km);
-
-  $("detail-garage").innerHTML = `
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 dark:border-slate-800 pb-3">
-      <div>
-        <h3 class="text-xl font-black m-0">${T("secGarage")}</h3>
-        <p class="text-xs opacity-75 mt-1 mb-0">${esc(getBrandLabel())} · ${esc(L(m.name))} (${selectedYear}) · ${km.toLocaleString()} KM</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btnSaveGarage" type="button" class="sal-btn-primary text-xs">${lang === "ar" ? "حفظ حالة الصيانة" : "Save Maintenance"}</button>
-        <button id="btnCopySummary" type="button" class="px-3 py-2 rounded-xl glass-surface text-xs font-bold">${T("copySummary")}</button>
-      </div>
-    </div>
-
+  box.innerHTML = `
+    <h3 class="text-xl font-black m-0">${T("secGarage")}</h3>
     <div class="sal-grid-2">
-      ${items.map(it => {
-        const lastDone = Number(state.lastDone[it.id] ?? km);
-        const used = Math.max(0, km - lastDone);
-        const rem = it.interval - used;
-        const pct = Math.max(0, Math.min(100, Math.round((rem / it.interval) * 100)));
-        return `
-          <div class="p-4 glass-surface space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-extrabold text-sm"><i class="fa-solid ${esc(it.icon)} text-sky-600 me-1"></i>${esc(it.name)}</span>
-              <span class="text-xs font-mono font-bold ${rem <= 0 ? "text-rose-600" : "text-emerald-600"}">${rem.toLocaleString()} KM</span>
-            </div>
-            <div class="text-xs opacity-75">${esc(it.spec)} · ${lang === "ar" ? "الدورة" : "Cycle"}: ${it.interval.toLocaleString()} KM</div>
-            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-              <div class="h-full ${rem <= 0 ? "bg-rose-600" : pct < 25 ? "bg-amber-500" : "bg-emerald-600"}" style="width:${pct}%"></div>
-            </div>
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <label class="text-xs opacity-75">${lang === "ar" ? "آخر تغيير عند (كم):" : "Last done (KM):"}
-                <input type="number" data-last-done="${esc(it.id)}" value="${lastDone}" min="0" step="500" class="w-28 ms-1 px-2 py-1 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent">
-              </label>
-              <button type="button" data-reset-item="${esc(it.id)}" class="px-2.5 py-1 rounded-lg bg-sky-600/15 text-sky-700 dark:text-sky-300 text-xs font-bold">${lang === "ar" ? "تم التغيير الآن" : "Reset Now"}</button>
-            </div>
-          </div>
-        `;
-      }).join("")}
+      <div class="p-4 glass-surface">
+        <div class="text-xs opacity-70">${lang === "ar" ? "العداد الحالي" : "Current Odometer"}</div>
+        <div class="text-lg font-black mt-1">${km.toLocaleString()} KM</div>
+      </div>
+      <div class="p-4 glass-surface">
+        <div class="text-xs opacity-70">${lang === "ar" ? "المتبقي على تغيير الزيت القادم" : "Remaining KM to Next Oil Change"}</div>
+        <div class="text-lg font-black text-emerald-600 mt-1">${remOil.toLocaleString()} KM (${nextOil.toLocaleString()} KM)</div>
+      </div>
     </div>
   `;
+}
 
-  $("detail-garage").querySelectorAll("[data-last-done]").forEach(inp => {
-    inp.addEventListener("change", () => {
-      state.lastDone[inp.dataset.lastDone] = Math.max(0, +inp.value || 0);
-      state.saved = true;
-      garageApi.saveState(ls, key, state);
-      renderGarageSection();
-    });
-  });
+const LIKED_KEY = "sal_liked_comments_v1";
+let commentsCache = [];
+let commentsStatus = "idle";
 
-  $("detail-garage").querySelectorAll("[data-reset-item]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.resetItem;
-      state.lastDone[id] = km;
-      state.saved = true;
-      state.history.unshift({ item: id, km, date: new Date().toISOString().slice(0, 10) });
-      garageApi.saveState(ls, key, state);
-      renderGarageSection();
-    });
-  });
+function getLikedSet() {
+  try {
+    const arr = JSON.parse(ls.get(LIKED_KEY, "[]"));
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (_) {
+    return new Set();
+  }
+}
 
-  $("btnSaveGarage")?.addEventListener("click", () => {
-    state.saved = true;
-    garageApi.saveState(ls, key, state);
-    renderGarageSection();
-  });
-
-  $("btnCopySummary")?.addEventListener("click", () => {
-    const summary = items.map(it => {
-      const lastDone = Number(state.lastDone[it.id] ?? km);
-      const rem = it.interval - Math.max(0, km - lastDone);
-      return `${it.name}: ${rem.toLocaleString()} KM remaining (${it.spec})`;
-    }).join("\n");
-    const fullText = `${getBrandLabel()} ${L(m.name)} (${selectedYear}) @ ${km.toLocaleString()} KM\n${summary}`;
-    navigator.clipboard?.writeText(fullText).catch(() => {});
-    $("btnCopySummary").textContent = T("copiedSummary");
-  });
+function saveLikedSet(set) {
+  ls.set(LIKED_KEY, JSON.stringify([...set]));
 }
 
 function renderNotes() {
-  const m = getSelectedModel();
-  $("detail-comments").innerHTML = `
-    <div class="space-y-4">
-      <div class="border-b border-slate-200/70 dark:border-slate-800 pb-3">
-        <h3 class="text-xl font-black m-0">${T("secCom")}</h3>
-        <p class="text-xs opacity-75 mt-1 mb-0">${T("comInfo")} — ${esc(getBrandLabel())} · ${m ? esc(L(m.name)) : ""}</p>
-      </div>
-      <div class="sal-grid-2">
-        <div>
-          <label class="block text-xs font-bold mb-1">${T("nickL")}</label>
-          <input id="comNick" type="text" placeholder="${esc(T("nickPh"))}" class="w-full">
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">${T("secCom")}</label>
-          <input id="comText" type="text" placeholder="${esc(T("comPh"))}" class="w-full">
-        </div>
-      </div>
-      <div class="flex items-center justify-between gap-3">
-        <span id="comStatus" class="text-xs opacity-75">${T("loadingCom")}</span>
-        <button id="btnPublishCom" type="button" class="sal-btn-primary text-xs">${T("publish")}</button>
-      </div>
-      <div id="comList" class="space-y-3"></div>
+  const box = $("detail-comments");
+  if (!box) return;
+  const liked = getLikedSet();
+
+  const listHtml = commentsStatus === "loading"
+    ? `<p class="text-xs opacity-75">${esc(T("loadingCom"))}</p>`
+    : commentsStatus === "error"
+    ? `<p class="text-xs text-rose-600 font-bold">${esc(T("errCom"))}</p>`
+    : !commentsCache.length
+    ? `<p class="text-xs opacity-75">${esc(T("emptyCom"))}</p>`
+    : commentsCache.map(c => {
+        const replies = Array.isArray(c.replies) ? c.replies : [];
+        const isLiked = liked.has(c.id);
+        return `
+          <div class="p-4 glass-surface space-y-2.5" data-cid="${esc(c.id)}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-sm">${esc(c.nick || (lang === "ar" ? "زائر" : "Guest"))}</div>
+              <button type="button" data-like="${esc(c.id)}" class="px-2.5 py-1 rounded-lg text-xs font-bold ${isLiked ? "bg-rose-600 text-white" : "bg-slate-200/70 dark:bg-slate-800"}">
+                <i class="fa-solid fa-heart"></i> <span>${Number(c.likes) || 0}</span>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm m-0 whitespace-pre-line">${esc(c.txt)}</p>
+            ${replies.length ? `
+              <div class="ps-3 border-s-2 border-sky-500/40 space-y-1.5">
+                ${replies.map(r => `
+                  <div class="text-xs p-2 rounded-lg bg-slate-100/80 dark:bg-slate-800/70">
+                    <span class="font-bold">${esc(r.nick || (lang === "ar" ? "رد" : "Reply"))}:</span>
+                    <span>${esc(r.txt ?? r.text ?? "")}</span>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+            <form data-reply-form="${esc(c.id)}" class="flex gap-2 pt-1">
+              <input type="text" maxlength="600" placeholder="${lang === "ar" ? "اكتب رداً..." : "Write a reply..."}" class="flex-1 text-xs px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent" required />
+              <button type="submit" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-bold">${lang === "ar" ? "رد" : "Reply"}</button>
+            </form>
+          </div>
+        `;
+      }).join("");
+
+  box.innerHTML = `
+    <div class="space-y-1">
+      <h3 class="text-xl font-black m-0">${T("secCom")}</h3>
+      <p class="text-xs opacity-75 m-0">${esc(T("comInfo"))}</p>
     </div>
+    <form id="salCommentForm" class="space-y-3 p-4 glass-surface">
+      <input id="salComNick" type="text" maxlength="40" placeholder="${esc(T("nickPh"))}" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent" />
+      <textarea id="salComTxt" rows="3" maxlength="1000" placeholder="${esc(T("comPh"))}" required class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent"></textarea>
+      <button type="submit" class="sal-btn-primary text-xs">${esc(T("publish"))}</button>
+    </form>
+    <div id="salCommentsList" class="space-y-3">${listHtml}</div>
   `;
 }
 
-function loadNotes() {
-  const statusEl = $("comStatus");
-  const listEl = $("comList");
-  const db = window.SAL_FIREBASE_DB;
-  if (!db) {
-    if (statusEl) statusEl.textContent = T("errCom");
-    if (listEl) listEl.innerHTML = `<div class="p-4 glass-surface text-xs opacity-75">${T("emptyCom")}</div>`;
+async function loadNotes() {
+  if (!window.__SAL_FB__ || !window.__SAL_FB__.enabled) {
+    commentsStatus = "error";
+    renderNotes();
     return;
   }
-  if (statusEl) statusEl.textContent = T("emptyCom");
-  if (listEl) listEl.innerHTML = `<div class="p-4 glass-surface text-xs opacity-75">${T("emptyCom")}</div>`;
+  commentsStatus = "loading";
+  renderNotes();
+  try {
+    commentsCache = await window.__SAL_FB__.fetchComments();
+    commentsStatus = "ready";
+  } catch (_) {
+    commentsStatus = "error";
+  }
+  renderNotes();
 }
 
 function bindEvents() {
-  $("btnBack").addEventListener("click", goBack);
-  $("btnForward").addEventListener("click", goForward);
-  $("brandHomeBtn").addEventListener("click", () => navigateTo({ step: "selector" }));
-
-  $("bLang").addEventListener("click", () => {
-    lang = lang === "ar" ? "en" : "ar";
-    ls.set("sal_lang", lang);
-    renderStatic();
-    populateModelsForYear();
-    if (currentRoute().step !== "selector") renderRoute();
-  });
-
-  $("bTheme").addEventListener("click", () => {
-    document.documentElement.classList.toggle("dark");
-    ls.set("sal_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
-    applyPalette();
-  });
-
-  $("colorPalette").addEventListener("click", e => {
-    const btn = e.target.closest("[data-pal]");
-    if (!btn) return;
-    activePalette = btn.dataset.pal;
-    ls.set("sal_palette", activePalette);
-    applyPalette();
-  });
-
-  $("brandCards").addEventListener("click", e => {
-    const card = e.target.closest("[data-brand]");
-    if (!card) return;
-    activeBrand = card.dataset.brand;
-    const notice = $("brandNotice");
-    const models = getBrandModels(activeBrand);
-    if (!models.length) {
-      notice.textContent = T("noResultsBrand");
-      notice.classList.remove("hidden");
-    } else {
-      notice.classList.add("hidden");
+  document.addEventListener("click", async e => {
+    const brandBtn = e.target.closest("[data-brand]");
+    if (brandBtn) {
+      activeBrand = brandBtn.dataset.brand;
+      selectedEngineIdx = 0;
+      renderStatic();
+      populateModelsForYear();
+      return;
     }
-    const yr = +$("selYear").value || selectedYear;
-    const inYear = models.filter(m => yr >= m.from && yr <= m.to);
-    const chosen = inYear[0] || models[0];
-    selectedModelId = chosen ? chosen.id : "";
-    selectedEngineIdx = 0;
-    renderStatic();
-    populateModelsForYear();
+
+    const palBtn = e.target.closest("[data-pal]");
+    if (palBtn) {
+      activePalette = palBtn.dataset.pal;
+      ls.set("sal_palette", activePalette);
+      applyPalette();
+      return;
+    }
+
+    const stepBtn = e.target.closest("[data-open-step]");
+    if (stepBtn) {
+      const key = stepBtn.dataset.openStep;
+      navigateTo({ step: key === "parts_hub" ? "parts_hub" : key });
+      return;
+    }
+
+    const subBtn = e.target.closest("[data-open-sub]");
+    if (subBtn) {
+      navigateTo({ step: "parts_sub", sub: subBtn.dataset.openSub });
+      return;
+    }
+
+    const crumbBtn = e.target.closest("[data-crumb]");
+    if (crumbBtn) {
+      const act = crumbBtn.dataset.crumb;
+      if (act === "home") navigateTo({ step: "selector" });
+      else if (act === "hub") navigateTo({ step: "hub" });
+      else if (act === "parts_hub") navigateTo({ step: "parts_hub" });
+      return;
+    }
+
+    const likeBtn = e.target.closest("[data-like]");
+    if (likeBtn && window.__SAL_FB__ && window.__SAL_FB__.enabled) {
+      const cid = likeBtn.dataset.like;
+      const liked = getLikedSet();
+      if (liked.has(cid)) return;
+      liked.add(cid);
+      saveLikedSet(liked);
+      await window.__SAL_FB__.likeComment(cid, 1);
+      await loadNotes();
+    }
   });
 
-  $("selYear").addEventListener("change", populateModelsForYear);
-  $("selModel").addEventListener("change", () => { selectedEngineIdx = 0; populateEnginesForModel(); });
-  $("selEng").addEventListener("change", () => { selectedEngineIdx = +$("selEng").value || 0; renderSelectionPreview(); });
-  $("us").addEventListener("change", renderSelectionPreview);
-  $("km").addEventListener("input", renderSelectionPreview);
+  document.addEventListener("submit", async e => {
+    if (e.target && e.target.id === "salCommentForm") {
+      e.preventDefault();
+      if (!window.__SAL_FB__ || !window.__SAL_FB__.enabled) return;
+      const nick = ($("salComNick") && $("salComNick").value || "").trim().slice(0, 40);
+      const txt = ($("salComTxt") && $("salComTxt").value || "").trim().slice(0, 1000);
+      if (!txt) return;
+      await window.__SAL_FB__.addComment({ nick, txt, ts: Date.now() });
+      if ($("salComTxt")) $("salComTxt").value = "";
+      await loadNotes();
+      return;
+    }
 
-  $("q").addEventListener("input", () => {
-    const term = $("q").value.trim().toLowerCase();
-    const res = $("res");
-    if (!term) { res.innerHTML = ""; return; }
-    const pool = getBrandModels(activeBrand);
-    const matches = [];
-    pool.forEach(m => {
-      const mName = `${L(m.name)} ${(m.name && m.name[0]) || ""} ${(m.name && m.name[1]) || ""}`.toLowerCase();
-      (m.engines || []).forEach((eng, idx) => {
-        const hay = `${mName} ${eng.disp || ""} ${eng.code || ""}`.toLowerCase();
-        if (hay.includes(term)) matches.push({ m, eng, idx });
-      });
+    const replyForm = e.target.closest("[data-reply-form]");
+    if (replyForm && window.__SAL_FB__ && window.__SAL_FB__.enabled) {
+      e.preventDefault();
+      const cid = replyForm.dataset.replyForm;
+      const inp = replyForm.querySelector("input");
+      const txt = inp ? inp.value.trim().slice(0, 600) : "";
+      if (!txt) return;
+      const nick = ($("salComNick") && $("salComNick").value || "").trim().slice(0, 40);
+      await window.__SAL_FB__.addReply(cid, { nick, txt, ts: Date.now() });
+      if (inp) inp.value = "";
+      await loadNotes();
+    }
+  });
+
+  if ($("selYear")) $("selYear").addEventListener("change", populateModelsForYear);
+  if ($("selModel")) $("selModel").addEventListener("change", () => { selectedEngineIdx = 0; populateEnginesForModel(); });
+  if ($("selEng")) $("selEng").addEventListener("change", () => { selectedEngineIdx = +$("selEng").value || 0; renderSelectionPreview(); });
+  if ($("us")) $("us").addEventListener("change", () => { if (currentRoute().step !== "selector") renderRoute(); });
+  if ($("km")) $("km").addEventListener("input", () => { renderSelectionPreview(); if (currentRoute().step !== "selector") renderVehicleBanner(); });
+
+  if ($("btnEnterVehicle")) {
+    $("btnEnterVehicle").addEventListener("click", () => navigateTo({ step: "hub" }));
+  }
+  if ($("brandHomeBtn")) {
+    $("brandHomeBtn").addEventListener("click", () => navigateTo({ step: "selector" }));
+  }
+  if ($("btnBack")) $("btnBack").addEventListener("click", goBack);
+  if ($("btnForward")) $("btnForward").addEventListener("click", goForward);
+
+  if ($("bLang")) {
+    $("bLang").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      ls.set("sal_lang", lang);
+      renderStatic();
     });
-    if (!matches.length) {
-      res.innerHTML = `<div class="p-2.5 rounded-xl glass-surface text-xs opacity-75">${T("noRes")}</div>`;
-      return;
-    }
-    res.innerHTML = matches.slice(0, 8).map(({ m, eng, idx }) => `
-      <button type="button" data-pick-model="${esc(m.id)}" data-pick-eng="${idx}" data-from-yr="${m.from}" class="w-full text-start p-2.5 rounded-xl glass-surface text-xs flex items-center justify-between gap-2">
-        <span><strong>${esc(L(m.name))}</strong> · ${esc(eng.disp || "—")} (${esc(eng.code || "—")})</span>
-        <span class="font-mono opacity-70">${m.from}–${m.to}</span>
-      </button>
-    `).join("");
-  });
+  }
 
-  $("res").addEventListener("click", e => {
-    const btn = e.target.closest("[data-pick-model]");
-    if (!btn) return;
-    selectedModelId = btn.dataset.pickModel;
-    selectedEngineIdx = +btn.dataset.pickEng || 0;
-    const fromYr = +btn.dataset.fromYr || selectedYear;
-    if (selectedYear < fromYr) selectedYear = fromYr;
-    $("selYear").value = String(selectedYear);
-    populateModelsForYear();
-    $("res").innerHTML = "";
-    $("q").value = "";
-  });
-
-  $("btnEnterVehicle").addEventListener("click", () => {
-    const models = getBrandModels(activeBrand);
-    if (!models.length) {
-      const notice = $("brandNotice");
-      notice.textContent = T("noResultsBrand");
-      notice.classList.remove("hidden");
-      return;
-    }
-    navigateTo({ step: "hub" });
-  });
-
-  $("breadcrumbBar").addEventListener("click", e => {
-    const btn = e.target.closest("[data-crumb]");
-    if (!btn) return;
-    const act = btn.dataset.crumb;
-    if (act === "home") navigateTo({ step: "selector" });
-    if (act === "hub") navigateTo({ step: "hub" });
-    if (act === "parts_hub") navigateTo({ step: "parts_hub" });
-  });
-
-  $("hub-main").addEventListener("click", e => {
-    const btn = e.target.closest("[data-open-step]");
-    if (!btn) return;
-    navigateTo({ step: btn.dataset.openStep });
-  });
-
-  $("partsSubCards").addEventListener("click", e => {
-    const btn = e.target.closest("[data-open-sub]");
-    if (!btn) return;
-    navigateTo({ step: "parts_sub", sub: btn.dataset.openSub });
-  });
+  if ($("bTheme")) {
+    $("bTheme").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      applyPalette();
+    });
+  }
 }
 
-(function init() {
-  if (ls.get("sal_theme", "light") === "dark") {
-    document.documentElement.classList.add("dark");
-  }
-  bindEvents();
+document.addEventListener("DOMContentLoaded", () => {
   renderStatic();
   populateYears();
+  bindEvents();
   syncNavButtons();
-  renderRoute();
-})();
+});
