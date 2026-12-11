@@ -1,8 +1,9 @@
-﻿"use strict";
+"use strict";
 
 (function () {
   const WORKER_URL = "https://spring-dust-9e2d.umismail0789.workers.dev";
   const STORAGE_KEY = "sal_auto_ai_chat_v1";
+  const MAX_INPUT_CHARS = 1500;
 
   function getLang() {
     return document.documentElement.lang === "en" ? "en" : "ar";
@@ -12,10 +13,14 @@
     const previewEl = document.getElementById("selectedPreview");
     const kmEl = document.getElementById("km");
     const usEl = document.getElementById("us");
-    const previewText = previewEl ? previewEl.textContent.trim() : "";
-    const kmVal = kmEl ? kmEl.value : "";
-    const usageVal = usEl && usEl.options[usEl.selectedIndex] ? usEl.options[usEl.selectedIndex].text : "";
-    return [previewText, kmVal ? `KM: ${kmVal}` : "", usageVal ? `Usage: ${usageVal}` : ""].filter(Boolean).join(" | ");
+    const previewText = previewEl ? previewEl.textContent.trim().slice(0, 180) : "";
+    const kmVal = kmEl && kmEl.value ? String(kmEl.value).slice(0, 7) : "";
+    const usageVal = usEl && usEl.options[usEl.selectedIndex]
+      ? usEl.options[usEl.selectedIndex].text.trim().slice(0, 80)
+      : "";
+    return [previewText, kmVal ? `KM: ${kmVal}` : "", usageVal ? `Usage: ${usageVal}` : ""]
+      .filter(Boolean)
+      .join(" | ");
   }
 
   function loadHistory() {
@@ -44,7 +49,8 @@
   }
 
   function formatBotText(rawText) {
-    const safe = escapeHtml(rawText);
+    const cleanRaw = String(rawText || "").replace(/\*\*(?!.*?\*\*)/g, "");
+    const safe = escapeHtml(cleanRaw);
     const withBold = safe.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
     return withBold.replace(/\n/g, "<br>");
   }
@@ -186,7 +192,7 @@
       </div>
       <div id="salAiMsgs" class="sal-ai-msgs"></div>
       <form id="salAiForm" class="sal-ai-form">
-        <input id="salAiInput" class="sal-ai-input" type="text" autocomplete="off" required />
+        <input id="salAiInput" class="sal-ai-input" type="text" maxlength="${MAX_INPUT_CHARS}" autocomplete="off" required />
         <button id="salAiSend" class="sal-ai-send" type="submit"></button>
       </form>
     `;
@@ -206,7 +212,7 @@
         ? "اسأل عن عطل أو زيت أو رمز في السيارة..."
         : "Ask about a car fault, fluid, code, or maintenance...";
       document.getElementById("salAiSend").textContent = isLoading
-        ? (ar ? "..." : "...")
+        ? "..."
         : (ar ? "إرسال" : "Send");
     }
 
@@ -266,9 +272,21 @@
       const input = document.getElementById("salAiInput");
       const sendBtn = document.getElementById("salAiSend");
       const text = input.value.trim();
-      if (!text) return;
-
       const ar = getLang() === "ar";
+
+      if (!text) return;
+      if (text.length > MAX_INPUT_CHARS) {
+        messages.push({
+          role: "bot",
+          text: ar
+            ? `الرسالة طويلة جداً. الحد الأقصى ${MAX_INPUT_CHARS} حرفاً.`
+            : `Message is too long. Maximum is ${MAX_INPUT_CHARS} characters.`
+        });
+        saveHistory(messages);
+        renderMessages();
+        return;
+      }
+
       messages.push({ role: "user", text });
       saveHistory(messages);
       input.value = "";
@@ -288,11 +306,25 @@
             lang: getLang()
           })
         });
-        const data = await res.json();
-        const replyText = data && data.reply
-          ? String(data.reply)
-          : (ar ? "تعذر الحصول على رد من الخادم حالياً." : "Could not get a response from the server.");
-        messages.push({ role: "bot", text: replyText });
+
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (_) {
+          data = null;
+        }
+
+        if (!res.ok) {
+          const serverMsg = data && typeof data.error === "string" && data.error.trim()
+            ? data.error.trim()
+            : (ar ? "تعذر إكمال الطلب من الخادم حالياً." : "Unable to complete request from server right now.");
+          messages.push({ role: "bot", text: serverMsg });
+        } else {
+          const replyText = data && data.reply
+            ? String(data.reply)
+            : (ar ? "تعذر الحصول على رد من الخادم حالياً." : "Could not get a response from the server.");
+          messages.push({ role: "bot", text: replyText });
+        }
       } catch (_) {
         messages.push({
           role: "bot",
